@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>10isConnect — Pro Tennis</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+
+:root{
+  --navy:#0A1628;--navy2:#0d1e38;--navy3:#122347;
+  --teal:#00B09B;--teall:#00c4ad;--lime:#A8CC38;--limed:#8aaa20;
+  --white:#fff;--off:#F7F8FA;
+  --g50:#f8fafc;--g100:#f1f5f9;--g200:#e2e8f0;--g300:#cbd5e1;
+  --g500:#64748b;--g700:#334155;--g900:#0f172a;
+  --fh:'Poppins',sans-serif;--fb:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--fb);background:#f0f4f8;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:20px 16px 40px;}
+/* PAGE HEADER */
+.ph-banner{text-align:center;margin-bottom:20px;}
+.ph-banner h1{font-family:var(--fh);font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.ph-banner p{font-size:.75rem;color:var(--g500);}
+.ph-banner .tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
+.tag{padding:3px 10px;border-radius:50px;font-size:.65rem;font-weight:600;}
+.tag-t{background:rgba(0,176,155,.12);color:var(--teal);}
+.tag-l{background:rgba(168,204,56,.12);color:var(--limed);}
+.tag-n{background:rgba(10,22,40,.08);color:var(--navy);}
+
+/* PHONE */
+.phone{position:relative;width:390px;height:780px;background:var(--navy);border-radius:48px;overflow:hidden;box-shadow:0 30px 80px rgba(10,22,40,.35),0 0 0 1px rgba(255,255,255,.05);display:flex;flex-direction:column;}
+.p-notch{width:120px;height:30px;background:var(--navy);border-radius:0 0 18px 18px;position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:100;}
+.p-status{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 4px;font-size:.62rem;font-weight:600;color:rgba(255,255,255,.5);z-index:99;flex-shrink:0;}
+.p-vp{flex:1;position:relative;overflow:hidden;background:var(--off);}
+/* SCREENS */
+.sc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--off);transform:translateX(100%);scrollbar-width:none;}
+.sc::-webkit-scrollbar{display:none;}
+.sc.active{transform:translateX(0);}
+/* BOTTOM NAV */
+.bnav{display:flex;background:var(--white);border-top:1px solid var(--g100);padding:8px 0 4px;flex-shrink:0;z-index:50;}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;transition:.2s;}
+.bn svg{width:20px;height:20px;stroke:var(--g500);}
+.bn-lbl{font-size:.55rem;font-weight:600;color:var(--g500);}
+.bn.on svg{stroke:var(--teal);}
+.bn.on .bn-lbl{color:var(--teal);}
+.hi{height:10px;background:var(--white);flex-shrink:0;}
+/* COMPONENTS */
+.ah{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 10px;background:var(--white);border-bottom:1px solid var(--g100);}
+.ah-l{display:flex;align-items:center;gap:10px;}
+.ah-t{font-family:var(--fh);font-size:.88rem;font-weight:700;color:var(--g900);}
+.bk{width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;background:var(--g100);color:var(--g700);}
+.btn{display:block;width:100%;padding:13px;border-radius:13px;font-family:var(--fh);font-size:.82rem;font-weight:700;text-align:center;cursor:pointer;border:1.5px solid transparent;transition:.2s;}
+.bt{background:var(--teal);color:#fff;}
+.bg{background:var(--white);border-color:var(--g200);color:var(--g700);}
+.bdg{display:inline-flex;align-items:center;padding:3px 9px;border-radius:50px;font-size:.62rem;font-weight:700;white-space:nowrap;}
+.bdg-t{background:rgba(0,176,155,.1);color:var(--teal);}
+.bdg-l{background:rgba(168,204,56,.1);color:var(--limed);}
+.bdg-g{background:rgba(34,197,94,.1);color:#16a34a;}
+.bdg-o{background:rgba(234,179,8,.1);color:#b45309;}
+.bdg-r{background:rgba(239,68,68,.1);color:#dc2626;}
+.bdg-n{background:rgba(99,102,241,.1);color:#4f46e5;}
+.wtn-c{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 16px;color:#fff;}
+.wtn-lbl{font-size:.65rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px;}
+.wtn-num{font-family:var(--fh);font-size:2.2rem;font-weight:800;color:var(--teall);line-height:1;}
+.wtn-tr{font-size:.68rem;color:rgba(255,255,255,.5);margin-top:2px;}
+.wtn-st{display:flex;gap:16px;margin-top:10px;}
+.ws{text-align:center;}
+.ws-n{font-family:var(--fh);font-size:1rem;font-weight:800;color:#fff;}
+.ws-l{font-size:.58rem;color:rgba(255,255,255,.35);}
+.sec-h{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 8px;}
+.sec-ht{font-family:var(--fh);font-size:.82rem;font-weight:700;color:var(--g900);}
+.sec-lk{font-size:.7rem;font-weight:600;color:var(--teal);cursor:pointer;}
+.dbs{font-size:.62rem;font-weight:600;color:var(--g500);}
+.sess{display:flex;align-items:center;gap:10px;padding:11px 18px;background:var(--white);border-bottom:1px solid var(--g100);cursor:pointer;}
+.sess-ic{width:36px;height:36px;background:var(--g50);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.sess-i{flex:1;}
+.sess-t{font-size:.78rem;font-weight:600;color:var(--g900);}
+.sess-s{font-size:.67rem;color:var(--g500);margin-top:2px;}
+.chips{display:flex;gap:6px;padding:10px 18px;overflow-x:auto;scrollbar-width:none;}
+.chip{padding:6px 14px;border-radius:50px;font-size:.72rem;font-weight:600;white-space:nowrap;cursor:pointer;border:1.5px solid var(--g200);color:var(--g500);background:var(--white);}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+.pc{display:flex;align-items:center;gap:10px;padding:11px 18px;background:var(--white);border-bottom:1px solid var(--g100);cursor:pointer;}
+.pc-i{flex:1;}
+.pc-n{font-size:.82rem;font-weight:700;color:var(--g900);}
+.pc-m{display:flex;align-items:center;gap:5px;font-size:.67rem;color:var(--g500);margin-top:3px;flex-wrap:wrap;}
+.dot{width:3px;height:3px;background:var(--g300);border-radius:50%;flex-shrink:0;}
+.mr{display:flex;align-items:center;gap:10px;padding:10px 18px;background:var(--white);border-bottom:1px solid var(--g100);}
+.mr-r{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0;}
+.mr-w{background:rgba(0,176,155,.1);color:var(--teal);}
+.mr-l{background:rgba(239,68,68,.1);color:#dc2626;}
+.mr-i{flex:1;}
+.mr-o{font-size:.78rem;font-weight:600;color:var(--g900);}
+.mr-s{font-size:.65rem;color:var(--g500);margin-top:2px;}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:800;}
+.av-t{background:linear-gradient(135deg,var(--teal),var(--teall));color:#fff;}
+.av-n{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;}
+.av-l{background:linear-gradient(135deg,var(--lime),var(--limed));color:var(--navy);}
+.av-p{background:linear-gradient(135deg,#ec4899,#f43f5e);color:#fff;}
+.cc{display:flex;align-items:flex-start;gap:10px;padding:12px 18px;background:var(--white);border-bottom:1px solid var(--g100);cursor:pointer;}
+.cc-i{flex:1;}
+.cc-n{font-size:.82rem;font-weight:700;color:var(--g900);display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.cc-q{font-size:.68rem;color:var(--g500);margin-top:2px;}
+.cc-st{font-size:.67rem;color:#f59e0b;margin-top:3px;}
+.cc-pr{font-size:.67rem;color:var(--teal);font-weight:600;margin-top:2px;}
+.ph-hero{background:linear-gradient(160deg,var(--navy),#122347);padding:18px 18px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.ph-n{font-family:var(--fh);font-size:1.05rem;font-weight:800;color:#fff;margin-top:8px;}
+.ph-s{font-size:.72rem;color:rgba(255,255,255,.45);margin-top:2px;}
+.ph-w{background:rgba(255,255,255,.06);border-radius:10px;padding:8px 16px;margin-top:10px;text-align:center;}
+.ph-wn{font-family:var(--fh);font-size:1.6rem;font-weight:800;color:var(--teall);}
+.ph-wl{font-size:.6rem;color:rgba(255,255,255,.4);}
+.ph-bds{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;justify-content:center;}
+.ir{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--g100);}
+.ir-l{font-size:.72rem;color:var(--g500);}
+.ir-v{font-size:.78rem;font-weight:600;color:var(--g900);text-align:right;}
+.suc{background:linear-gradient(160deg,var(--navy),#122347);display:flex;flex-direction:column;align-items:center;padding:40px 20px 30px;text-align:center;gap:12px;}
+.suc-ic{width:64px;height:64px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.suc-ic.lime{background:var(--lime);}
+.suc-t{font-family:var(--fh);font-size:1.2rem;font-weight:800;color:#fff;}
+.suc-s{font-size:.8rem;color:rgba(255,255,255,.5);line-height:1.6;}
+.suc-cd{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;width:100%;text-align:left;}
+.scd-r{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);}
+.scd-r:last-child{border:none;}
+.scd-lb{font-size:.68rem;color:rgba(255,255,255,.4);}
+.scd-v{font-size:.75rem;font-weight:600;color:#fff;text-align:right;}
+.ref{font-family:monospace;font-size:.72rem;background:rgba(255,255,255,.06);padding:2px 7px;border-radius:5px;}
+.form-group{padding:0 18px 12px;}
+.form-lbl{font-size:.72rem;font-weight:600;color:var(--g700);margin-bottom:5px;}
+.form-inp{width:100%;padding:11px 14px;border-radius:10px;border:1.5px solid var(--g200);font-size:.82rem;color:var(--g900);background:var(--white);outline:none;}
+.form-inp.filled{background:var(--g50);color:var(--g700);}
+.form-sel{display:flex;gap:6px;flex-wrap:wrap;}
+.form-sel-opt{padding:6px 13px;border-radius:50px;border:1.5px solid var(--g200);font-size:.72rem;font-weight:600;color:var(--g500);cursor:pointer;}
+.form-sel-opt.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+.ob-step{display:flex;gap:6px;justify-content:center;}
+.ob-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);}
+.ob-dot.on{background:var(--teal);}
+.jcard:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.2);}
+.jcard{transition:.2s;}
+/* Court grid */
+.crt-grid{padding:0 18px;}
+.crt-row{display:flex;gap:6px;margin-bottom:6px;align-items:center;}
+.crt-time{width:52px;font-size:.65rem;color:var(--g500);flex-shrink:0;}
+.crt-slot{flex:1;padding:8px 4px;text-align:center;border-radius:8px;font-size:.65rem;font-weight:600;cursor:pointer;}
+.crt-slot.av{background:rgba(0,176,155,.08);color:var(--teal);border:1px solid rgba(0,176,155,.2);}
+.crt-slot.tk{background:var(--g100);color:var(--g300);cursor:default;}
+.crt-slot.sel{background:var(--teal);color:#fff;}
+/* Wellness */
+.well-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 18px 4px;}
+.well-c{background:var(--white);border:1px solid var(--g100);border-radius:14px;padding:12px;text-align:center;}
+.well-ic{font-size:1.2rem;margin-bottom:4px;}
+.well-nm{font-family:var(--fh);font-size:1.1rem;font-weight:800;}
+.well-lb{font-size:.62rem;color:var(--g500);margin-top:2px;}
+.well-bar{height:4px;background:var(--g100);border-radius:2px;margin-top:6px;overflow:hidden;}
+.well-fill{height:100%;border-radius:2px;}
+.wf-t{background:var(--teal);}
+.wf-r{background:#EF4444;}
+.wf-p{background:#7C3AED;}
+.wf-l{background:var(--lime);}
+/* League */
+.lg-row{display:flex;align-items:center;padding:9px 12px;border-bottom:1px solid var(--g100);}
+.lg-pos{width:20px;font-size:.72rem;font-weight:700;color:var(--g500);}
+.lg-pos.top{color:var(--teal);}
+.lg-pos.my{color:var(--navy);}
+.lg-n{flex:1;font-size:.75rem;font-weight:600;color:var(--g900);}
+.lg-n.my{color:var(--teal);}
+.lg-s{display:flex;gap:4px;align-items:center;}
+.lgs-g,.lgs-w,.lgs-l{width:24px;text-align:center;font-size:.7rem;font-weight:600;}
+.lgs-g{color:var(--g500);}
+.lgs-w{color:var(--teal);}
+.lgs-l{color:#EF4444;}
+/* Tournament */
+.tc{padding:12px 18px;background:var(--white);border-bottom:1px solid var(--g100);cursor:pointer;}
+.tc-t{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;}
+.tc-i{flex:1;}
+.tc-n{font-size:.82rem;font-weight:700;color:var(--g900);}
+.tc-m{font-size:.67rem;color:var(--g500);margin-top:2px;}
+.tc-b{display:flex;align-items:center;justify-content:space-between;}
+.tc-p{font-size:.68rem;color:var(--g500);}
+.gb{padding:4px 10px;border-radius:50px;font-size:.62rem;font-weight:700;}
+.g3{background:rgba(0,176,155,.1);color:var(--teal);}
+.g4{background:rgba(168,204,56,.1);color:var(--limed);}
+.g5{background:rgba(239,68,68,.1);color:#dc2626;}
+/* RPE */
+.rpe-wrap{padding:10px 24px 14px;text-align:center;}
+.rpe-num{font-family:var(--fh);font-size:4rem;font-weight:900;color:var(--teal);line-height:1;}
+.rpe-emoji{font-size:2rem;margin:6px 0;}
+.rpe-lbl{font-size:.85rem;font-weight:700;color:var(--g700);margin-bottom:12px;}
+.rpe-slider{width:100%;accent-color:var(--teal);height:6px;cursor:pointer;-webkit-appearance:none;background:var(--g200);border-radius:3px;outline:none;}
+.rpe-slider::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--teal);cursor:pointer;box-shadow:0 2px 6px rgba(0,176,155,.4);}
+.rpe-scale{display:flex;justify-content:space-between;font-size:.6rem;color:var(--g500);margin-top:6px;}
+/* Rankings */
+.rk-row{display:flex;align-items:center;gap:8px;padding:10px 18px;border-bottom:1px solid var(--g100);}
+.rk-pos{width:20px;font-size:.75rem;font-weight:800;color:var(--g300);}
+.rk-pos.top{color:var(--teal);}
+.rk-n{flex:1;}
+.rk-na{font-size:.78rem;font-weight:700;color:var(--g900);}
+.rk-nat{font-size:.63rem;color:var(--g500);margin-top:1px;}
+.rk-pts{font-family:var(--fh);font-size:.8rem;font-weight:700;color:var(--g700);}
+/* Pro tennis card */
+.pro-card{margin:0 18px 10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:14px 16px;cursor:pointer;transition:.2s;}
+.pro-card:hover{background:rgba(255,255,255,.07);}
+.pro-card-ic{font-size:1.5rem;margin-bottom:6px;}
+.pro-card-t{font-family:var(--fh);font-size:.88rem;font-weight:700;color:#fff;}
+.pro-card-s{font-size:.7rem;color:rgba(255,255,255,.4);margin-top:3px;}
+/* SwingVision */
+.sv-stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 18px 12px;}
+.sv-c{background:var(--white);border:1px solid var(--g100);border-radius:12px;padding:10px;text-align:center;}
+.sv-n{font-family:var(--fh);font-size:1rem;font-weight:800;color:var(--g900);}
+.sv-l{font-size:.58rem;color:var(--g500);margin-top:2px;}
+.sv-bar{height:3px;background:var(--g100);border-radius:2px;margin-top:6px;overflow:hidden;}
+.sv-f{height:100%;background:var(--teal);border-radius:2px;}
+/* Notification */
+.ni{display:flex;align-items:flex-start;gap:10px;padding:12px 18px;background:var(--white);border-bottom:1px solid var(--g100);}
+.ni.unread{background:#f0faf9;}
+.ni-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.ni-i{flex:1;}
+.ni-t{font-size:.73rem;color:var(--g700);line-height:1.5;}
+.ni-tm{font-size:.62rem;color:var(--g500);margin-top:4px;}
+.ni-dot{width:8px;height:8px;background:var(--teal);border-radius:50%;flex-shrink:0;margin-top:4px;}
+/* Network post */
+.np{padding:14px 18px;background:var(--white);border-bottom:1px solid var(--g100);}
+.np-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.np-n{font-size:.78rem;font-weight:700;color:var(--g900);}
+.np-r{font-size:.63rem;color:var(--g500);}
+.np-t{font-size:.78rem;color:var(--g700);line-height:1.6;margin-bottom:8px;}
+.np-act{display:flex;gap:14px;}
+.np-a{font-size:.68rem;color:var(--g500);font-weight:600;cursor:pointer;}
+/* Training */
+.tr-sess{display:flex;align-items:center;gap:10px;padding:11px 18px;background:var(--white);border-bottom:1px solid var(--g100);}
+.tr-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.tr-i{flex:1;}
+.tr-t{font-size:.78rem;font-weight:600;color:var(--g900);}
+.tr-s{font-size:.67rem;color:var(--g500);margin-top:2px;}
+.tr-badge{margin-left:auto;}
+/* Week grid */
+.wk-grid{display:flex;gap:4px;padding:0 18px;}
+.wk-day{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.wk-dl{font-size:.58rem;font-weight:600;color:var(--g500);}
+.wk-dn{font-size:.75rem;font-weight:700;color:var(--g900);width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;}
+.wk-dn.tod{background:var(--teal);color:#fff;}
+.wk-dot{width:5px;height:5px;border-radius:50%;}
+.wk-dot.ct{background:var(--teal);}
+.wk-dot.sc{background:var(--lime);}
+.wk-dot.rs{background:#f59e0b;}
+/* voice */
+.voice-btn{width:72px;height:72px;border-radius:50%;background:var(--teal);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 0 0 12px rgba(0,176,155,.1);}
+.voice-btn.rec{animation:pulse-r 1.2s infinite;}
+@keyframes pulse-r{0%,100%{box-shadow:0 0 0 12px rgba(0,176,155,.1);}50%{box-shadow:0 0 0 18px rgba(0,176,155,.2);}}
+.wave-bars{display:flex;align-items:center;justify-content:center;gap:3px;height:30px;margin-bottom:8px;}
+.wb{width:3px;background:var(--teal);border-radius:2px;animation:wb .9s ease-in-out infinite;}
+.wb:nth-child(1){animation-delay:0s;height:10px;}
+.wb:nth-child(2){animation-delay:.1s;height:20px;}
+.wb:nth-child(3){animation-delay:.2s;height:28px;}
+.wb:nth-child(4){animation-delay:.3s;height:22px;}
+.wb:nth-child(5){animation-delay:.2s;height:28px;}
+.wb:nth-child(6){animation-delay:.1s;height:18px;}
+.wb:nth-child(7){animation-delay:0s;height:10px;}
+@keyframes wb{0%,100%{transform:scaleY(1);}50%{transform:scaleY(.4);}}
+/* Stat bar */
+.str{display:flex;gap:0;background:var(--white);border:1px solid var(--g100);border-radius:14px;overflow:hidden;}
+.stb{flex:1;text-align:center;padding:12px;border-right:1px solid var(--g100);}
+.stb:last-child{border:none;}
+.stb-n{font-family:var(--fh);font-size:1.1rem;font-weight:800;color:var(--g900);}
+.stb-l{font-size:.58rem;color:var(--g500);}
+/* Coach dashboard */
+.cd-player{display:flex;align-items:center;gap:10px;padding:11px 18px;background:var(--white);border-bottom:1px solid var(--g100);}
+.cd-i{flex:1;}
+.cd-n{font-size:.82rem;font-weight:700;color:var(--g900);}
+.cd-s{font-size:.68rem;color:var(--g500);margin-top:2px;}
+.cd-r{margin-left:auto;}
+/* qa */
+.qa{display:flex;gap:8px;padding:0 18px 4px;overflow-x:auto;scrollbar-width:none;}
+.qa-b{flex:1;min-width:60px;background:var(--white);border:1px solid var(--g100);border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;}
+.qa-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin:0 auto 5px;}
+.qa-lb{font-size:.6rem;font-weight:600;color:var(--g700);}
+
+</style>
+</head>
+<body>
+<div class="ph-banner">
+  <h1>10isConnect · Pro Tennis</h1>
+  <p>ATP Tour · WTA · SwingVision AI Analysis</p>
+  <div class="tags"><span class="tag tag-t">TA-158</span><span class="tag tag-t">TA-160</span><span class="tag tag-l">TA-161</span><span class="tag tag-n">4 Screens</span></div>
+</div>
+<div class="phone">
+  <div class="p-notch"></div>
+  <div class="p-status"><span>9:41</span><span>●●● ⚡ 100%</span></div>
+  <div class="p-vp">
+
+    <div class="sc" id="s-pro" style="background:var(--navy);">
+      <div style="padding:18px 18px 14px;">
+        <div style="font-family:var(--fh);font-size:1rem;font-weight:800;color:#fff;margin-bottom:3px;">Pro Tennis</div>
+        <div style="font-size:.72rem;color:rgba(255,255,255,.4);">ATP · WTA · SwingVision · Resources</div>
+      </div>
+      <div class="pro-card" onclick="nav('s-atp')"><div class="pro-card-ic">🎾</div><div class="pro-card-t">ATP Tour</div><div class="pro-card-s">Live rankings · Schedule · Match results</div><div style="margin-top:10px;"><span class="bdg" style="background:rgba(0,176,155,.15);color:var(--teall);font-size:.6rem;">TA-161 · LIVE DATA</span></div></div>
+      <div class="pro-card" onclick="nav('s-wta')"><div class="pro-card-ic">🏸</div><div class="pro-card-t">WTA Tour</div><div class="pro-card-s">Women's rankings · Calendar · Results</div><div style="margin-top:10px;"><span class="bdg" style="background:rgba(168,204,56,.15);color:var(--lime);font-size:.6rem;">TA-160 · LIVE DATA</span></div></div>
+      <div class="pro-card" onclick="nav('s-swingvision')"><div class="pro-card-ic">📹</div><div class="pro-card-t">SwingVision</div><div class="pro-card-s">AI match video · Shot tracking · Stats</div><div style="margin-top:10px;"><span class="bdg" style="background:rgba(0,176,155,.15);color:var(--teall);font-size:.6rem;">TA-158 · INTEGRATION</span></div></div>
+      <div class="pro-card" style="border-color:rgba(255,255,255,.04);opacity:.7;"><div class="pro-card-ic">🎾</div><div class="pro-card-t">Fuzzy Yellow Balls</div><div class="pro-card-s">Lessons, drills &amp; coaching resources</div><div style="margin-top:10px;"><span class="bdg" style="background:rgba(255,255,255,.06);color:rgba(255,255,255,.35);font-size:.6rem;">TA-159 · Coming Soon</span></div></div>
+      <div style="height:14px"></div>
+    </div>
+    <div class="sc" id="s-atp" style="background:var(--off);">
+      <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">ATP Rankings</div></div><span class="bdg bdg-t">TA-161</span></div>
+      <div class="chips"><div class="chip on">Singles</div><div class="chip">Doubles</div><div class="chip">Race</div></div>
+      <div style="padding:8px 18px 4px;font-size:.7rem;font-weight:600;color:var(--g500);">Updated: 30 June 2025</div>
+      <div class="rk-row"><div class="rk-pos top">1</div><div style="width:32px;height:32px;background:rgba(0,176,155,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇮🇹</div><div class="rk-n"><div class="rk-na">Jannik Sinner</div><div class="rk-nat">Italy · Age 23</div></div><div class="rk-pts">11,830</div></div>
+      <div class="rk-row"><div class="rk-pos top">2</div><div style="width:32px;height:32px;background:rgba(168,204,56,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇩🇪</div><div class="rk-n"><div class="rk-na">Alexander Zverev</div><div class="rk-nat">Germany · Age 28</div></div><div class="rk-pts">8,640</div></div>
+      <div class="rk-row"><div class="rk-pos top">3</div><div style="width:32px;height:32px;background:rgba(0,176,155,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇷🇸</div><div class="rk-n"><div class="rk-na">Novak Djokovic</div><div class="rk-nat">Serbia · Age 37</div></div><div class="rk-pts">7,220</div></div>
+      <div class="rk-row"><div class="rk-pos">4</div><div style="width:32px;height:32px;background:rgba(168,204,56,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇪🇸</div><div class="rk-n"><div class="rk-na">Carlos Alcaraz</div><div class="rk-nat">Spain · Age 22</div></div><div class="rk-pts">7,100</div></div>
+      <div class="rk-row"><div class="rk-pos">5</div><div style="width:32px;height:32px;background:rgba(0,176,155,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇷🇺</div><div class="rk-n"><div class="rk-na">Daniil Medvedev</div><div class="rk-nat">Russia · Age 29</div></div><div class="rk-pts">6,580</div></div>
+      <div class="rk-row"><div class="rk-pos">6</div><div style="width:32px;height:32px;background:rgba(168,204,56,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇬🇧</div><div class="rk-n"><div class="rk-na">Jack Draper</div><div class="rk-nat">Great Britain · Age 23</div></div><div class="rk-pts">3,920</div></div>
+      <div class="sec-h"><div class="sec-ht">Live — Wimbledon 2025</div><div class="bdg bdg-r">● LIVE</div></div>
+      <div class="sess"><div class="sess-ic">🏆</div><div class="sess-i"><div class="sess-t">Wimbledon 2025</div><div class="sess-s">30 Jun – 13 Jul · All England Club · Grass</div></div><div class="bdg bdg-r">LIVE</div></div>
+    </div>
+    <div class="sc" id="s-wta" style="background:var(--off);">
+      <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">WTA Rankings</div></div><span class="bdg bdg-l">TA-160</span></div>
+      <div class="chips"><div class="chip on">Rankings</div><div class="chip">Calendar</div><div class="chip">Results</div></div>
+      <div style="padding:8px 18px 4px;font-size:.7rem;font-weight:600;color:var(--g500);">Updated: 30 June 2025</div>
+      <div class="rk-row"><div class="rk-pos top">1</div><div style="width:32px;height:32px;background:rgba(0,176,155,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇧🇾</div><div class="rk-n"><div class="rk-na">Aryna Sabalenka</div><div class="rk-nat">Belarus · Age 27</div></div><div class="rk-pts">10,245</div></div>
+      <div class="rk-row"><div class="rk-pos top">2</div><div style="width:32px;height:32px;background:rgba(168,204,56,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇵🇱</div><div class="rk-n"><div class="rk-na">Iga Swiatek</div><div class="rk-nat">Poland · Age 24</div></div><div class="rk-pts">9,110</div></div>
+      <div class="rk-row"><div class="rk-pos top">3</div><div style="width:32px;height:32px;background:rgba(0,176,155,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇺🇸</div><div class="rk-n"><div class="rk-na">Coco Gauff</div><div class="rk-nat">USA · Age 21</div></div><div class="rk-pts">7,060</div></div>
+      <div class="rk-row"><div class="rk-pos">4</div><div style="width:32px;height:32px;background:rgba(168,204,56,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇬🇧</div><div class="rk-n"><div class="rk-na">Emma Raducanu</div><div class="rk-nat">Great Britain · Age 22</div></div><div class="rk-pts">4,240</div></div>
+      <div class="sec-h"><div class="sec-ht">Current Tournament</div></div>
+      <div class="sess"><div class="sess-ic">🏆</div><div class="sess-i"><div class="sess-t">Wimbledon 2025</div><div class="sess-s">30 Jun – 13 Jul · All England Club · Grass</div></div><div class="bdg bdg-r">LIVE</div></div>
+    </div>
+    <div class="sc" id="s-swingvision" style="background:var(--off);">
+      <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">SwingVision</div></div><span class="bdg bdg-t">TA-158</span></div>
+      <div style="margin:12px 18px;background:var(--navy);border-radius:14px;padding:16px;">
+        <div style="font-size:.65rem;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;">Last Match Analysis</div>
+        <div style="font-family:var(--fh);font-size:.95rem;font-weight:800;color:#fff;">vs. Raj Mehta</div>
+        <div style="font-size:.72rem;color:rgba(255,255,255,.4);margin-top:2px;">Friendly · Surrey LTC · 28 Jun 2025</div>
+        <div style="display:flex;gap:6px;margin-top:8px;"><span class="bdg bdg-t">6-3, 6-4</span><span class="bdg" style="background:rgba(168,204,56,.15);color:var(--lime);">Win</span><span class="bdg" style="background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);">1h 12m</span></div>
+      </div>
+      <div class="sv-stat" style="margin-bottom:12px;">
+        <div class="sv-c"><div class="sv-n">127</div><div class="sv-l">km/h Avg Serve</div><div class="sv-bar"><div class="sv-f" style="width:72%;"></div></div></div>
+        <div class="sv-c"><div class="sv-n">68%</div><div class="sv-l">1st Serve In</div><div class="sv-bar"><div class="sv-f" style="width:68%;"></div></div></div>
+        <div class="sv-c"><div class="sv-n">82%</div><div class="sv-l">FH Win %</div><div class="sv-bar"><div class="sv-f" style="width:82%;"></div></div></div>
+        <div class="sv-c"><div class="sv-n">58%</div><div class="sv-l">BH Win %</div><div class="sv-bar"><div class="sv-f" style="width:58%;"></div></div></div>
+        <div class="sv-c"><div class="sv-n">4</div><div class="sv-l">Aces</div><div class="sv-bar"><div class="sv-f" style="width:40%;"></div></div></div>
+        <div class="sv-c"><div class="sv-n">2</div><div class="sv-l">Double Faults</div><div class="sv-bar"><div class="sv-f" style="width:20%;"></div></div></div>
+      </div>
+      <div style="padding:0 18px 18px;"><div style="background:rgba(0,176,155,.06);border:1px solid rgba(0,176,155,.15);border-radius:12px;padding:12px;"><div style="font-size:.72rem;font-weight:700;color:var(--teal);margin-bottom:4px;">🤖 AI Coaching Tip</div><div style="font-size:.75rem;color:var(--g700);line-height:1.6;">Backhand win rate is 24% below forehand. More backhand cross-court drills recommended. 1st serve % drops after game 5 — focus on consistency in long matches.</div></div></div>
+    </div>
+
+  </div>
+
+  <div class="hi"></div>
+</div>
+<script>
+
+const stack=[];
+let cur='';
+
+function init(startId){
+  cur=startId;
+  const el=document.getElementById(startId);
+  if(el){el.classList.add('active');el.style.transform='translateX(0)';}
+}
+
+function nav(to){
+  if(to===cur)return;
+  const from=document.getElementById(cur);
+  const toEl=document.getElementById(to);
+  if(!toEl)return;
+  stack.push(cur);
+  if(from){from.style.transition='transform .28s ease';from.style.transform='translateX(-28%)';}
+  toEl.style.transform='translateX(100%)';
+  toEl.classList.add('active');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    toEl.style.transition='transform .28s ease';
+    toEl.style.transform='translateX(0)';
+  }));
+  setTimeout(()=>{
+    if(from){from.classList.remove('active');from.style.transform='';from.style.transition='';}
+    toEl.style.transition='';
+    cur=to;
+  },300);
+}
+
+function back(){
+  if(!stack.length)return;
+  const prev=stack.pop();
+  const from=document.getElementById(cur);
+  const toEl=document.getElementById(prev);
+  if(!toEl)return;
+  if(from){from.style.transition='transform .28s ease';from.style.transform='translateX(100%)';}
+  toEl.classList.add('active');
+  toEl.style.transform='translateX(-28%)';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    toEl.style.transition='transform .28s ease';
+    toEl.style.transform='translateX(0)';
+  }));
+  setTimeout(()=>{
+    if(from){from.classList.remove('active');from.style.transform='';from.style.transition='';}
+    toEl.style.transition='';
+    cur=prev;
+  },300);
+}
+
+function updateRPE(v){
+  const n=parseInt(v);
+  document.getElementById('rpe-display').textContent=n;
+  const emojis=['','😴','🥱','😊','🙂','😐','😤','😤','🥵','🔥','💀'];
+  const labels=['','Very Easy','Easy','Light','Moderate','Somewhat Hard','Hard','Very Hard','Very Hard','Extremely Hard','Maximum Effort'];
+  document.getElementById('rpe-emoji').textContent=emojis[n];
+  document.getElementById('rpe-label').textContent=labels[n];
+}
+
+
+window.addEventListener('load',()=>init('s-pro'));
+</script>
+</body>
+</html>

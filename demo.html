@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>10isConnect — Investor Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#0A1628;--navy2:#0D2040;--navy3:#132650;
+  --teal:#00B09B;--teald:#008F7A;--teall:#00D4BC;
+  --lime:#A8CC38;--limedark:#8aac28;
+  --white:#fff;--offwhite:#F8FAFC;
+  --g50:#F1F5F9;--g100:#E2E8F0;--g300:#CBD5E1;
+  --g500:#64748B;--g700:#334155;--g900:#0F172A;
+  --fh:'Poppins',sans-serif;--fb:'Inter',sans-serif;
+  --r8:8px;--r12:12px;--r16:16px;--r20:20px;--r50:50px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--navy);min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:var(--fb);overflow:hidden}
+
+/* ── DESKTOP WRAPPER ── */
+.demo-outer{
+  display:flex;align-items:center;justify-content:center;
+  gap:40px;padding:24px;min-height:100vh;width:100%;
+}
+.demo-sidebar{
+  width:240px;flex-shrink:0;color:var(--white);
+  display:flex;flex-direction:column;gap:20px;
+}
+.ds-logo{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ds-logo svg{flex-shrink:0}
+.ds-logo span{font-family:var(--fh);font-size:1.1rem;font-weight:800;color:var(--white)}
+.ds-logo span em{color:var(--teal);font-style:normal}
+.ds-title{font-family:var(--fh);font-size:1.5rem;font-weight:800;line-height:1.3;color:var(--white)}
+.ds-sub{font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.6}
+.ds-journeys{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.ds-j{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;border-radius:var(--r12);
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);
+  font-size:0.8rem;color:rgba(255,255,255,0.5);cursor:pointer;
+  transition:all .2s;
+}
+.ds-j:hover{background:rgba(0,176,155,0.1);border-color:rgba(0,176,155,0.2);color:var(--white)}
+.ds-j.active{background:rgba(0,176,155,0.12);border-color:rgba(0,176,155,0.3);color:var(--teall)}
+.ds-j-icon{font-size:1rem}
+.ds-note{font-size:0.72rem;color:rgba(255,255,255,0.25);line-height:1.5;margin-top:8px}
+
+/* ── PHONE SHELL ── */
+.phone-shell{
+  width:390px;height:844px;flex-shrink:0;
+  background:var(--navy2);
+  border-radius:44px;
+  border:2px solid rgba(255,255,255,0.1);
+  box-shadow:0 40px 100px rgba(0,0,0,0.6),0 0 0 1px rgba(255,255,255,0.04),inset 0 1px 0 rgba(255,255,255,0.08);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  position:relative;
+}
+.phone-notch{
+  width:120px;height:28px;
+  background:var(--navy);
+  border-radius:0 0 18px 18px;
+  margin:0 auto;flex-shrink:0;
+  position:relative;z-index:10;
+}
+
+/* ── STATUS BAR ── */
+.status-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:4px 24px 0;
+  font-family:var(--fh);font-size:0.72rem;font-weight:700;
+  color:var(--white);flex-shrink:0;height:20px;
+  position:relative;z-index:9;
+}
+.sb-time{letter-spacing:0.02em}
+.sb-icons{display:flex;align-items:center;gap:6px}
+
+/* ── SCREEN VIEWPORT ── */
+.screen-vp{
+  flex:1;overflow:hidden;position:relative;
+}
+
+/* ── SCREENS ── */
+.screen{
+  position:absolute;inset:0;
+  overflow-y:auto;overflow-x:hidden;
+  background:var(--offwhite);
+  transform:translateX(100%);
+  transition:transform .32s cubic-bezier(.4,0,.2,1);
+  -webkit-overflow-scrolling:touch;
+}
+.screen.active{transform:translateX(0)}
+.screen.exit{transform:translateX(-30%)}
+.screen.dark{background:var(--navy)}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{
+  height:72px;flex-shrink:0;
+  background:var(--white);
+  border-top:1px solid var(--g100);
+  display:flex;align-items:center;justify-content:space-around;
+  padding:0 8px 8px;
+}
+.bn-item{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  flex:1;padding:6px 0;cursor:pointer;
+  color:var(--g300);transition:color .2s;
+}
+.bn-item.active{color:var(--teal)}
+.bn-item svg{width:22px;height:22px}
+.bn-label{font-size:0.6rem;font-weight:600;letter-spacing:0.02em}
+.home-indicator{
+  height:4px;width:100px;background:var(--g900);
+  border-radius:3px;margin:0 auto 4px;opacity:0.15;
+}
+
+/* ── APP HEADER ── */
+.app-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px 12px;background:var(--white);
+  border-bottom:1px solid var(--g100);
+  position:sticky;top:0;z-index:5;
+}
+.ah-left{display:flex;align-items:center;gap:8px}
+.ah-title{font-family:var(--fh);font-size:1rem;font-weight:700;color:var(--g900)}
+.ah-back{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--g50);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--g700);
+}
+.ah-action{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--g50);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--g700);
+}
+.ah-notif{position:relative}
+.notif-dot{
+  position:absolute;top:8px;right:8px;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--teal);border:2px solid var(--white);
+}
+
+/* ── CARDS ── */
+.card{
+  background:var(--white);border-radius:var(--r16);
+  border:1px solid var(--g100);
+  box-shadow:0 1px 3px rgba(0,0,0,0.05);
+  overflow:hidden;
+}
+.card-pad{padding:16px}
+
+/* ── AVATAR ── */
+.avatar{
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--fh);font-weight:700;color:var(--white);flex-shrink:0;
+}
+.av-teal{background:linear-gradient(135deg,var(--teal),var(--teald))}
+.av-lime{background:linear-gradient(135deg,var(--limedark),var(--lime));color:var(--navy)}
+.av-navy{background:linear-gradient(135deg,var(--navy3),var(--navy2))}
+.av-purple{background:linear-gradient(135deg,#7C3AED,#5B21B6)}
+
+/* ── BUTTONS ── */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:15px;border-radius:var(--r50);
+  font-family:var(--fb);font-size:0.95rem;font-weight:600;
+  border:none;cursor:pointer;transition:all .2s;
+}
+.btn-teal{background:linear-gradient(135deg,var(--teal),var(--teald));color:var(--white);box-shadow:0 4px 16px rgba(0,176,155,0.3)}
+.btn-teal:active{transform:scale(0.97)}
+.btn-lime{background:linear-gradient(135deg,var(--limedark),var(--lime));color:var(--navy);box-shadow:0 4px 16px rgba(168,204,56,0.3)}
+.btn-lime:active{transform:scale(0.97)}
+.btn-ghost{background:var(--g50);color:var(--g700);border:1.5px solid var(--g100)}
+.btn-ghost:active{transform:scale(0.97)}
+.btn-sm{padding:10px 20px;width:auto;font-size:0.85rem;border-radius:var(--r50)}
+
+/* ── BADGE ── */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 10px;border-radius:var(--r50);
+  font-size:0.68rem;font-weight:700;
+}
+.badge-teal{background:rgba(0,176,155,0.1);color:var(--teal)}
+.badge-lime{background:rgba(168,204,56,0.15);color:var(--limedark)}
+.badge-red{background:rgba(239,68,68,0.1);color:#DC2626}
+.badge-orange{background:rgba(234,179,8,0.1);color:#B45309}
+.badge-gray{background:var(--g50);color:var(--g500)}
+.badge-navy{background:rgba(10,22,40,0.08);color:var(--navy)}
+
+/* ── FILTER CHIPS ── */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex-shrink:0;padding:7px 14px;border-radius:var(--r50);
+  font-size:0.78rem;font-weight:600;cursor:pointer;transition:all .2s;
+  border:1.5px solid var(--g100);background:var(--white);color:var(--g500);
+}
+.chip.on{background:var(--teal);color:var(--white);border-color:var(--teal)}
+
+/* ── WTN CARD ── */
+.wtn-card{
+  background:linear-gradient(135deg,var(--navy),var(--navy3));
+  border-radius:var(--r16);padding:20px;color:var(--white);
+  position:relative;overflow:hidden;margin:0 20px;
+}
+.wtn-card::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:180px;height:180px;border-radius:50%;
+  background:rgba(0,176,155,0.12);
+}
+.wtn-card::after{
+  content:'';position:absolute;bottom:-20px;left:-20px;
+  width:100px;height:100px;border-radius:50%;
+  background:rgba(168,204,56,0.08);
+}
+.wtn-label{font-size:0.7rem;font-weight:600;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px}
+.wtn-num{font-family:var(--fh);font-size:2.6rem;font-weight:800;color:var(--lime);line-height:1;position:relative;z-index:1}
+.wtn-trend{font-size:0.72rem;color:var(--teall);margin-top:4px;position:relative;z-index:1}
+.wtn-stats{display:flex;gap:0;margin-top:16px;position:relative;z-index:1}
+.wtn-stat{flex:1;text-align:center;padding:10px 0;background:rgba(255,255,255,0.06);border-radius:var(--r8)}
+.wtn-stat:first-child{border-radius:var(--r8) 0 0 var(--r8);border-right:1px solid rgba(255,255,255,0.06)}
+.wtn-stat:last-child{border-radius:0 var(--r8) var(--r8) 0;border-left:1px solid rgba(255,255,255,0.06)}
+.wtn-stat:nth-child(2){border-radius:0}
+.ws-num{font-family:var(--fh);font-size:1.2rem;font-weight:700;color:var(--white)}
+.ws-lbl{font-size:0.6rem;color:rgba(255,255,255,0.45);margin-top:2px}
+
+/* ── QUICK ACTIONS ── */
+.quick-actions{display:flex;gap:10px;padding:16px 20px 0}
+.qa-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;
+  background:var(--white);border:1.5px solid var(--g100);
+  border-radius:var(--r16);padding:14px 8px;cursor:pointer;
+  transition:all .2s;
+}
+.qa-btn:active{transform:scale(0.96);border-color:var(--teal)}
+.qa-icon{
+  width:44px;height:44px;border-radius:var(--r12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;
+}
+.qa-lbl{font-size:0.7rem;font-weight:600;color:var(--g700);text-align:center;line-height:1.3}
+
+/* ── SECTION HEADER ── */
+.sec-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 20px 10px;
+}
+.sec-title{font-family:var(--fh);font-size:0.9rem;font-weight:700;color:var(--g900)}
+.sec-link{font-size:0.78rem;font-weight:600;color:var(--teal)}
+
+/* ── SESSION CARD ── */
+.session-card{
+  margin:0 20px 10px;background:var(--white);
+  border-radius:var(--r16);border:1px solid var(--g100);
+  padding:14px;display:flex;align-items:center;gap:12px;
+  cursor:pointer;transition:all .2s;
+}
+.session-card:active{transform:scale(0.98)}
+.sc-icon{
+  width:44px;height:44px;border-radius:var(--r12);
+  background:rgba(0,176,155,0.08);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  flex-shrink:0;
+}
+.sc-info{flex:1}
+.sc-title{font-size:0.85rem;font-weight:600;color:var(--g900)}
+.sc-sub{font-size:0.72rem;color:var(--g500);margin-top:2px}
+.sc-badge{flex-shrink:0}
+
+/* ── PLAYER CARD ── */
+.player-card{
+  margin:0 20px 12px;background:var(--white);
+  border-radius:var(--r16);border:1px solid var(--g100);
+  padding:14px;display:flex;align-items:center;gap:12px;
+  cursor:pointer;transition:all .2s;
+}
+.player-card:active{transform:scale(0.98);border-color:var(--teal)}
+.pc-info{flex:1}
+.pc-name{font-size:0.9rem;font-weight:700;color:var(--g900)}
+.pc-meta{font-size:0.72rem;color:var(--g500);margin-top:2px;display:flex;gap:8px;align-items:center}
+.pc-dot{width:3px;height:3px;border-radius:50%;background:var(--g300)}
+.pc-right{text-align:right;flex-shrink:0}
+.pc-match{font-family:var(--fh);font-size:1rem;font-weight:800;color:var(--teal)}
+.pc-match-lbl{font-size:0.6rem;color:var(--g500)}
+.pc-avail{font-size:0.68rem;font-weight:600;margin-top:4px}
+
+/* ── PROFILE HEADER ── */
+.profile-hero{
+  background:linear-gradient(135deg,var(--navy),var(--navy3));
+  padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;
+  position:relative;overflow:hidden;
+}
+.profile-hero::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:200px;height:200px;border-radius:50%;
+  background:rgba(0,176,155,0.1);
+}
+.ph-name{font-family:var(--fh);font-size:1.3rem;font-weight:800;color:var(--white);position:relative;z-index:1}
+.ph-sub{font-size:0.78rem;color:rgba(255,255,255,0.55);position:relative;z-index:1}
+.ph-wtn{
+  display:flex;align-items:center;gap:8px;margin-top:4px;position:relative;z-index:1;
+}
+.ph-wtn-num{font-family:var(--fh);font-size:1.4rem;font-weight:800;color:var(--lime)}
+.ph-wtn-lbl{font-size:0.72rem;color:rgba(255,255,255,0.4)}
+.ph-badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1}
+
+/* ── STATS ROW ── */
+.stats-row{
+  display:flex;gap:0;margin:0 20px;
+  background:var(--white);border-radius:var(--r16);
+  border:1px solid var(--g100);overflow:hidden;
+}
+.stat-box{
+  flex:1;text-align:center;padding:14px 8px;
+  border-right:1px solid var(--g100);
+}
+.stat-box:last-child{border-right:none}
+.sb-num{font-family:var(--fh);font-size:1.3rem;font-weight:800;color:var(--g900)}
+.sb-lbl{font-size:0.62rem;color:var(--g500);margin-top:2px}
+
+/* ── PREFERENCES ── */
+.prefs{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px}
+.pref-tag{
+  padding:6px 12px;border-radius:var(--r50);
+  background:var(--g50);border:1px solid var(--g100);
+  font-size:0.72rem;font-weight:500;color:var(--g700);
+}
+
+/* ── RECENT MATCHES ── */
+.match-row{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 20px;border-bottom:1px solid var(--g50);
+}
+.mr-result{
+  width:28px;height:28px;border-radius:var(--r8);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.7rem;font-weight:800;flex-shrink:0;
+}
+.mr-win{background:rgba(0,176,155,0.12);color:var(--teal)}
+.mr-loss{background:rgba(239,68,68,0.1);color:#DC2626}
+.mr-info{flex:1}
+.mr-opp{font-size:0.82rem;font-weight:600;color:var(--g900)}
+.mr-score{font-size:0.68rem;color:var(--g500);margin-top:1px}
+.mr-date{font-size:0.68rem;color:var(--g500);flex-shrink:0}
+
+/* ── COACH CARD ── */
+.coach-card{
+  margin:0 20px 12px;background:var(--white);
+  border-radius:var(--r16);border:1px solid var(--g100);
+  padding:16px;display:flex;align-items:flex-start;gap:12px;
+  cursor:pointer;transition:all .2s;
+}
+.coach-card:active{transform:scale(0.98);border-color:var(--teal)}
+.cc-info{flex:1}
+.cc-name{font-size:0.9rem;font-weight:700;color:var(--g900);display:flex;align-items:center;gap:6px}
+.cc-qual{font-size:0.72rem;color:var(--g500);margin-top:2px}
+.cc-stars{font-size:0.72rem;color:#F59E0B;margin-top:4px}
+.cc-stars span{color:var(--g500);margin-left:4px}
+.cc-price{font-size:0.78rem;font-weight:600;color:var(--teal);margin-top:4px}
+.cc-right{text-align:right;flex-shrink:0}
+
+/* ── AVAILABILITY SLOTS ── */
+.slot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:0 20px}
+.slot{
+  padding:12px;border-radius:var(--r12);
+  border:1.5px solid var(--g100);background:var(--white);
+  cursor:pointer;transition:all .2s;text-align:center;
+}
+.slot:active{transform:scale(0.97)}
+.slot.selected{border-color:var(--teal);background:rgba(0,176,155,0.06)}
+.slot-day{font-size:0.72rem;font-weight:600;color:var(--g500)}
+.slot-time{font-family:var(--fh);font-size:1rem;font-weight:700;color:var(--g900);margin-top:2px}
+.slot-price{font-size:0.68rem;color:var(--teal);margin-top:2px}
+
+/* ── REVIEW ── */
+.review{
+  padding:14px 20px;border-bottom:1px solid var(--g50);
+}
+.rv-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.rv-stars{font-size:0.72rem;color:#F59E0B;margin-left:auto}
+.rv-text{font-size:0.82rem;color:var(--g700);line-height:1.55}
+.rv-date{font-size:0.68rem;color:var(--g500);margin-top:4px}
+
+/* ── TOURNAMENT CARD ── */
+.tourn-card{
+  margin:0 20px 12px;background:var(--white);
+  border-radius:var(--r16);border:1px solid var(--g100);
+  overflow:hidden;cursor:pointer;transition:all .2s;
+}
+.tourn-card:active{transform:scale(0.98)}
+.tc-top{
+  padding:14px 16px;display:flex;align-items:flex-start;gap:10px;
+}
+.tc-info{flex:1}
+.tc-name{font-size:0.9rem;font-weight:700;color:var(--g900)}
+.tc-meta{font-size:0.72rem;color:var(--g500);margin-top:4px}
+.tc-bottom{
+  padding:10px 16px;background:var(--g50);
+  border-top:1px solid var(--g100);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.tc-price{font-size:0.82rem;font-weight:600;color:var(--g700)}
+.grade-badge{
+  padding:4px 10px;border-radius:var(--r50);
+  font-size:0.65rem;font-weight:800;
+  font-family:var(--fh);letter-spacing:0.04em;
+  flex-shrink:0;
+}
+.g3{background:rgba(168,204,56,0.15);color:var(--limedark)}
+.g4{background:rgba(0,176,155,0.12);color:var(--teald)}
+.g5{background:var(--g50);color:var(--g500)}
+
+/* ── TOURN DETAIL ── */
+.td-hero{
+  background:linear-gradient(135deg,var(--navy),var(--navy3));
+  padding:24px 20px;
+}
+.td-grade{margin-bottom:10px}
+.td-name{font-family:var(--fh);font-size:1.3rem;font-weight:800;color:var(--white);line-height:1.25}
+.td-venue{font-size:0.78rem;color:rgba(255,255,255,0.55);margin-top:8px;display:flex;align-items:center;gap:6px}
+
+.info-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px;border-bottom:1px solid var(--g50);
+}
+.ir-label{font-size:0.8rem;color:var(--g500)}
+.ir-value{font-size:0.82rem;font-weight:600;color:var(--g900)}
+
+/* ── SUCCESS SCREEN ── */
+.success-screen{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:100%;padding:40px 24px;text-align:center;
+  background:var(--offwhite);
+}
+.success-icon{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),var(--teald));
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 24px;
+  box-shadow:0 8px 32px rgba(0,176,155,0.3);
+  animation:popIn .5s cubic-bezier(.175,.885,.32,1.275);
+}
+@keyframes popIn{
+  0%{transform:scale(0);opacity:0}
+  100%{transform:scale(1);opacity:1}
+}
+.success-title{font-family:var(--fh);font-size:1.4rem;font-weight:800;color:var(--g900);margin-bottom:8px}
+.success-sub{font-size:0.88rem;color:var(--g500);line-height:1.6;margin-bottom:28px;max-width:280px}
+.success-card{
+  width:100%;background:var(--white);border-radius:var(--r16);
+  border:1px solid var(--g100);padding:18px;margin-bottom:24px;text-align:left;
+}
+.sc2-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sc2-row:last-child{margin-bottom:0}
+.sc2-label{font-size:0.72rem;color:var(--g500);min-width:72px;flex-shrink:0}
+.sc2-value{font-size:0.82rem;font-weight:600;color:var(--g900)}
+.ref-num{
+  display:inline-block;font-family:monospace;font-size:0.75rem;
+  background:var(--g50);padding:4px 10px;border-radius:var(--r8);
+  color:var(--teal);font-weight:700;margin-top:8px;
+}
+
+/* ── JOURNEY SELECT SCREEN ── */
+.journey-screen{
+  min-height:100%;background:var(--navy);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:32px 20px;
+}
+.js-logo{margin-bottom:28px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.js-tagline{font-family:var(--fh);font-size:1.5rem;font-weight:800;color:var(--white);text-align:center;line-height:1.3;margin-bottom:6px}
+.js-sub{font-size:0.82rem;color:rgba(255,255,255,0.45);text-align:center;margin-bottom:32px}
+.journey-cards{width:100%;display:flex;flex-direction:column;gap:12px}
+.j-card{
+  background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:var(--r16);padding:18px 16px;
+  display:flex;align-items:center;gap:14px;cursor:pointer;
+  transition:all .25s;
+}
+.j-card:active{transform:scale(0.98)}
+.j-card:hover{background:rgba(0,176,155,0.1);border-color:rgba(0,176,155,0.3)}
+.jc-icon{
+  width:52px;height:52px;border-radius:var(--r12);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+}
+.jc-1{background:linear-gradient(135deg,rgba(0,176,155,0.2),rgba(0,176,155,0.05))}
+.jc-2{background:linear-gradient(135deg,rgba(168,204,56,0.2),rgba(168,204,56,0.05))}
+.jc-3{background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(124,58,237,0.05))}
+.jc-info{flex:1}
+.jc-title{font-family:var(--fh);font-size:0.95rem;font-weight:700;color:var(--white)}
+.jc-sub{font-size:0.75rem;color:rgba(255,255,255,0.45);margin-top:3px}
+.jc-arr{color:rgba(255,255,255,0.25)}
+
+/* ── MY PROFILE SCREEN ── */
+.my-prof-hero{
+  background:linear-gradient(135deg,var(--navy),var(--navy3));
+  padding:24px 20px 28px;text-align:center;position:relative;overflow:hidden;
+}
+.my-prof-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(0,176,155,0.1)}
+.mpa-name{font-family:var(--fh);font-size:1.2rem;font-weight:800;color:var(--white);margin-top:12px;position:relative;z-index:1}
+.mpa-lta{font-size:0.72rem;color:rgba(255,255,255,0.4);margin-top:2px;position:relative;z-index:1}
+.mpa-wtn{font-family:var(--fh);font-size:2rem;font-weight:800;color:var(--lime);margin-top:8px;position:relative;z-index:1}
+.mpa-wtn-lbl{font-size:0.7rem;color:rgba(255,255,255,0.4);position:relative;z-index:1}
+
+.achiev-grid{display:flex;gap:10px;padding:0 20px;overflow-x:auto;scrollbar-width:none}
+.achiev-grid::-webkit-scrollbar{display:none}
+.ach-item{
+  flex-shrink:0;text-align:center;
+  background:var(--white);border-radius:var(--r16);border:1px solid var(--g100);
+  padding:14px 16px;width:100px;
+}
+.ach-icon{font-size:1.5rem;margin-bottom:6px}
+.ach-name{font-size:0.62rem;font-weight:700;color:var(--g700);line-height:1.3}
+
+/* ── DBS BADGE ── */
+.dbs-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 8px;border-radius:var(--r50);
+  background:rgba(0,176,155,0.1);border:1px solid rgba(0,176,155,0.2);
+  font-size:0.62rem;font-weight:700;color:var(--teal);
+}
+
+/* Mobile adjustments */
+@media(max-width:480px){
+  .demo-outer{padding:0}
+  .demo-sidebar{display:none}
+  .phone-shell{width:100vw;height:100dvh;border-radius:0;border:none}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-outer">
+
+<!-- ── SIDEBAR ── -->
+<div class="demo-sidebar">
+  <div class="ds-logo">
+    <svg viewBox="0 0 36 36" width="36" height="36"><circle cx="18" cy="18" r="16" fill="#A8CC38"/><path d="M4 18Q18 4 32 18" stroke="white" stroke-width="3" fill="none"/><path d="M4 18Q18 32 32 18" stroke="white" stroke-width="3" fill="none"/></svg>
+    <span>10is<em>Connect</em></span>
+  </div>
+  <div class="ds-title">Investor<br/>Demo</div>
+  <div class="ds-sub">Experience 10isConnect as a real player, parent, or club member would — before the app ships.</div>
+  <div class="ds-journeys">
+    <div class="ds-j active" id="dj-1" onclick="startJourney(1)">
+      <span class="ds-j-icon">🎾</span>Find a Player &amp; Match
+    </div>
+    <div class="ds-j" id="dj-2" onclick="startJourney(2)">
+      <span class="ds-j-icon">👨‍🏫</span>Find &amp; Book a Coach
+    </div>
+    <div class="ds-j" id="dj-3" onclick="startJourney(3)">
+      <span class="ds-j-icon">🏆</span>Enter a Tournament
+    </div>
+    <div class="ds-j" id="dj-0" onclick="goHome()">
+      <span class="ds-j-icon">🏠</span>View Dashboard
+    </div>
+  </div>
+  <div class="ds-note">Tap the phone to navigate. All data is realistic — this is how the live app will feel.</div>
+</div>
+
+<!-- ── PHONE ── -->
+<div class="phone-shell">
+  <div class="phone-notch"></div>
+  <div class="status-bar">
+    <span class="sb-time">9:41</span>
+    <div class="sb-icons">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="white" opacity=".8"><rect x="0" y="3" width="3" height="9" rx="1"/><rect x="4" y="2" width="3" height="10" rx="1"/><rect x="8" y="1" width="3" height="11" rx="1"/><rect x="12" y="0" width="3" height="12" rx="1"/></svg>
+      <svg width="16" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" opacity=".8"><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M10.28 16.17a6 6 0 0 1 3.44 0"/><circle cx="12" cy="20" r="1" fill="white"/></svg>
+      <svg width="24" height="12" viewBox="0 0 24 12" fill="white" opacity=".9"><rect x="0" y="1" width="20" height="10" rx="2" stroke="white" stroke-width="1.5" fill="none"/><rect x="21" y="3.5" width="2" height="5" rx="1"/><rect x="1.5" y="2.5" width="15" height="7" rx="1"/></svg>
+    </div>
+  </div>
+
+  <div class="screen-vp" id="screenVp">
+
+    <!-- ═══ JOURNEY SELECT ═══ -->
+    <div class="screen dark active" id="s-journey">
+      <div class="journey-screen">
+        <div class="js-logo">
+          <svg viewBox="0 0 56 56" width="64" height="64"><circle cx="28" cy="28" r="26" fill="#A8CC38"/><path d="M6 28Q28 6 50 28" stroke="white" stroke-width="4" fill="none"/><path d="M6 28Q28 50 50 28" stroke="white" stroke-width="4" fill="none"/></svg>
+        </div>
+        <div class="js-tagline">Welcome to<br/>10isConnect</div>
+        <div class="js-sub">Choose a journey to explore</div>
+        <div class="journey-cards">
+          <div class="j-card" onclick="nav('s-home');activeDJ(1)">
+            <div class="jc-icon jc-1">🎾</div>
+            <div class="jc-info">
+              <div class="jc-title">I'm a Player</div>
+              <div class="jc-sub">Find a match near me this weekend</div>
+            </div>
+            <div class="jc-arr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+          </div>
+          <div class="j-card" onclick="nav('s-coaches');activeDJ(2)">
+            <div class="jc-icon jc-2">👨‍🏫</div>
+            <div class="jc-info">
+              <div class="jc-title">I Need a Coach</div>
+              <div class="jc-sub">Find a verified DBS-checked coach</div>
+            </div>
+            <div class="jc-arr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+          </div>
+          <div class="j-card" onclick="nav('s-tournaments');activeDJ(3)">
+            <div class="jc-icon jc-3">🏆</div>
+            <div class="jc-info">
+              <div class="jc-title">I Want to Compete</div>
+              <div class="jc-sub">Enter a tournament near me</div>
+            </div>
+            <div class="jc-arr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ HOME DASHBOARD ═══ -->
+    <div class="screen" id="s-home">
+      <div class="app-header">
+        <div class="ah-left">
+          <svg viewBox="0 0 28 28" width="28" height="28"><circle cx="14" cy="14" r="13" fill="#A8CC38"/><path d="M3 14Q14 3 25 14" stroke="white" stroke-width="2.5" fill="none"/><path d="M3 14Q14 25 25 14" stroke="white" stroke-width="2.5" fill="none"/></svg>
+          <span style="font-family:var(--fh);font-size:0.9rem;font-weight:800;color:var(--navy)">10is<span style="color:var(--teal)">Connect</span></span>
+        </div>
+        <button class="ah-action ah-notif" style="background:none;border:none">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <div class="notif-dot"></div>
+        </button>
+      </div>
+
+      <div style="padding:16px 20px 12px">
+        <div style="font-size:0.82rem;color:var(--g500)">Good morning,</div>
+        <div style="font-family:var(--fh);font-size:1.25rem;font-weight:800;color:var(--g900)">Alex Thompson 👋</div>
+      </div>
+
+      <div class="wtn-card">
+        <div class="wtn-label">World Tennis Number</div>
+        <div class="wtn-num">8.4</div>
+        <div class="wtn-trend">↑ +0.3 this month · Surrey County #42</div>
+        <div class="wtn-stats">
+          <div class="wtn-stat"><div class="ws-num">24</div><div class="ws-lbl">Matches</div></div>
+          <div class="wtn-stat"><div class="ws-num">14W</div><div class="ws-lbl">Wins</div></div>
+          <div class="wtn-stat"><div class="ws-num">58%</div><div class="ws-lbl">Win Rate</div></div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <div class="qa-btn" onclick="nav('s-discover')">
+          <div class="qa-icon" style="background:rgba(0,176,155,0.1)">🎾</div>
+          <div class="qa-lbl">Find a Match</div>
+        </div>
+        <div class="qa-btn" onclick="nav('s-coaches')">
+          <div class="qa-icon" style="background:rgba(168,204,56,0.12)">👨‍🏫</div>
+          <div class="qa-lbl">Book Coach</div>
+        </div>
+        <div class="qa-btn" onclick="nav('s-tournaments')">
+          <div class="qa-icon" style="background:rgba(124,58,237,0.1)">🏆</div>
+          <div class="qa-lbl">Tournaments</div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <div class="sec-title">Upcoming Sessions</div>
+        <div class="sec-link">See all</div>
+      </div>
+      <div class="session-card">
+        <div class="sc-icon">🎾</div>
+        <div class="sc-info">
+          <div class="sc-title">Individual Lesson — Coach Priya</div>
+          <div class="sc-sub">Today · 3:00 PM · Battersea Park TC · Court 2</div>
+        </div>
+        <div class="sc-badge"><span class="badge badge-teal">Today</span></div>
+      </div>
+      <div class="session-card">
+        <div class="sc-icon">🏆</div>
+        <div class="sc-info">
+          <div class="sc-title">Surrey County League · Round 4</div>
+          <div class="sc-sub">Sat 5 Jul · 10:00 AM · Wimbledon Park TC</div>
+        </div>
+        <div class="sc-badge"><span class="badge badge-gray">Sat</span></div>
+      </div>
+
+      <div class="sec-head">
+        <div class="sec-title">Recent Results</div>
+        <div class="sec-link">View all</div>
+      </div>
+      <div class="match-row">
+        <div class="mr-result mr-win">W</div>
+        <div class="mr-info"><div class="mr-opp">vs Tom Bradley</div><div class="mr-score">6-3, 6-4 · Singles</div></div>
+        <div class="mr-date">22 Jun</div>
+      </div>
+      <div class="match-row">
+        <div class="mr-result mr-win">W</div>
+        <div class="mr-info"><div class="mr-opp">vs James Porter</div><div class="mr-score">7-5, 4-6, 6-3 · Singles</div></div>
+        <div class="mr-date">18 Jun</div>
+      </div>
+      <div class="match-row">
+        <div class="mr-result mr-loss">L</div>
+        <div class="mr-info"><div class="mr-opp">vs Daniel Osei</div><div class="mr-score">4-6, 2-6 · Singles</div></div>
+        <div class="mr-date">14 Jun</div>
+      </div>
+      <div style="height:20px"></div>
+    </div>
+
+    <!-- ═══ PLAYER DISCOVERY ═══ -->
+    <div class="screen" id="s-discover">
+      <div class="app-header">
+        <div class="ah-left">
+          <button class="ah-back" onclick="back()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+          <div class="ah-title">Find a Player</div>
+        </div>
+        <button class="ah-action"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></button>
+      </div>
+
+      <div style="padding:12px 20px 4px;font-size:0.78rem;color:var(--g500)">
+        <span style="color:var(--teal);font-weight:600">4 players</span> matched near you · WTN 7.8–9.2
+      </div>
+
+      <div class="chips">
+        <div class="chip on">Nearby</div>
+        <div class="chip">Similar Level</div>
+        <div class="chip">Available Today</div>
+        <div class="chip">Singles</div>
+        <div class="chip">Doubles</div>
+      </div>
+
+      <div class="player-card" onclick="nav('s-player')">
+        <div class="avatar av-teal" style="width:48px;height:48px;font-size:0.9rem">SM</div>
+        <div class="pc-info">
+          <div class="pc-name">Sarah Mitchell</div>
+          <div class="pc-meta">WTN 8.1 <div class="pc-dot"></div> 2.4 mi <div class="pc-dot"></div> Surrey</div>
+          <div style="margin-top:6px"><span class="badge badge-teal">Available today</span></div>
+        </div>
+        <div class="pc-right">
+          <div class="pc-match">94%</div>
+          <div class="pc-match-lbl">match</div>
+        </div>
+      </div>
+
+      <div class="player-card" onclick="nav('s-player2')">
+        <div class="avatar av-navy" style="width:48px;height:48px;font-size:0.9rem">JP</div>
+        <div class="pc-info">
+          <div class="pc-name">James Porter</div>
+          <div class="pc-meta">WTN 8.6 <div class="pc-dot"></div> 4.1 mi <div class="pc-dot"></div> Surrey</div>
+          <div style="margin-top:6px"><span class="badge badge-gray">Available Sat</span></div>
+        </div>
+        <div class="pc-right">
+          <div class="pc-match" style="color:var(--g700)">87%</div>
+          <div class="pc-match-lbl">match</div>
+        </div>
+      </div>
+
+      <div class="player-card" onclick="nav('s-player2')">
+        <div class="avatar av-lime" style="width:48px;height:48px;font-size:0.9rem">ER</div>
+        <div class="pc-info">
+          <div class="pc-name">Emma Rodriguez</div>
+          <div class="pc-meta">WTN 7.8 <div class="pc-dot"></div> 3.2 mi <div class="pc-dot"></div> SW London</div>
+          <div style="margin-top:6px"><span class="badge badge-gray">Available Sun</span></div>
+        </div>
+        <div class="pc-right">
+          <div class="pc-match" style="color:var(--g700)">82%</div>
+          <div class="pc-match-lbl">match</div>
+        </div>
+      </div>
+
+      <div class="player-card" onclick="nav('s-player2')">
+        <div class="avatar av-purple" style="width:48px;height:48px;font-size:0.9rem">TB</div>
+        <div class="pc-info">
+          <div class="pc-name">Tom Bradley</div>
+          <div class="pc-meta">WTN 9.0 <div class="pc-dot"></div> 5.8 mi <div class="pc-dot"></div> Kent</div>
+          <div style="margin-top:6px"><span class="badge badge-gray">Available Fri</span></div>
+        </div>
+        <div class="pc-right">
+          <div class="pc-match" style="color:var(--g700)">76%</div>
+          <div class="pc-match-lbl">match</div>
+        </div>
+      </div>
+      <div style="height:20px"></div>
+    </div>
+
+    <!-- ═══ PLAYER PROFILE (Sarah) ═══ -->
+    <div class="screen" id="s-player">
+      <div class="profile-hero">
+        <button class="ah-back" style="align-self:flex-start;background:rgba(255,255,255,0.1);color:white;border:none" onclick="back()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+        <div class="avatar av-teal" style="width:72px;height:72px;font-size:1.4rem;margin-top:8px">SM</div>
+        <div class="ph-name">Sarah Mitchell</div>
+        <div class="ph-sub">Surrey · Member since 2023</div>
+        <div class="ph-wtn">
+          <div class="ph-wtn-num">8.1</div>
+          <div class="ph-wtn-lbl">World Tennis Number</div>
+        </div>
+        <div class="ph-badges">
+          <span class="badge badge-teal">Singles</span>
+          <span class="badge badge-lime">Doubles</span>
+          <span class="badge" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.6)">County League</span>
+        </div>
+      </div>
+
+      <div style="height:16px"></div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="sb-num">18</div><div class="sb-lbl">Matches</div></div>
+        <div class="stat-box"><div class="sb-num">12W</div><div class="sb-lbl">Wins</div></div>
+        <div class="stat-box"><div class="sb-num">6L</div><div class="sb-lbl">Losses</div></div>
+        <div class="stat-box"><div class="sb-num">67%</div><div class="sb-lbl">Win Rate</div></div>
+      </div>
+
+      <div style="height:16px"></div>
+      <div style="padding:0 20px;margin-bottom:10px">
+        <div style="font-size:0.78rem;font-weight:600;color:var(--g500);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.08em">Play Preferences</div>
+      </div>
+      <div class="prefs">
+        <span class="pref-tag">Singles</span>
+        <span class="pref-tag">Outdoor</span>
+        <span class="pref-tag">Weekday evenings</span>
+        <span class="pref-tag">Hard court</span>
+        <span class="pref-tag">Social + Competitive</span>
+      </div>
+
+      <div class="sec-head"><div class="sec-title">Recent Matches</div></div>
+      <div class="match-row">
+        <div class="mr-result mr-win">W</div>
+        <div class="mr-info"><div class="mr-opp">vs Claire Johnson</div><div class="mr-score">6-4, 6-2 · County League</div></div>
+        <div class="mr-date">20 Jun</div>
+      </div>
+      <div class="match-row">
+        <div class="mr-result mr-win">W</div>
+        <div class="mr-info"><div class="mr-opp">vs Emma Rodriguez</div><div class="mr-score">7-5, 6-3 · Friendly</div></div>
+        <div class="mr-date">15 Jun</div>
+      </div>
+      <div class="match-row">
+        <div class="mr-result mr-loss">L</div>
+        <div class="mr-info"><div class="mr-opp">vs Priya Shah</div><div class="mr-score">3-6, 6-4, 2-6 · Tournament</div></div>
+        <div class="mr-date">8 Jun</div>
+      </div>
+
+      <div style="padding:20px">
+        <button class="btn btn-teal" onclick="nav('s-match-sent')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          Challenge to a Match
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ PLAYER PROFILE 2 (generic) ═══ -->
+    <div class="screen" id="s-player2">
+      <div class="profile-hero">
+        <button class="ah-back" style="align-self:flex-start;background:rgba(255,255,255,0.1);color:white;border:none" onclick="back()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+        <div class="avatar av-navy" style="width:72px;height:72px;font-size:1.4rem;margin-top:8px">JP</div>
+        <div class="ph-name">James Porter</div>
+        <div class="ph-sub">Surrey · Member since 2022</div>
+        <div class="ph-wtn"><div class="ph-wtn-num">8.6</div><div class="ph-wtn-lbl">World Tennis Number</div></div>
+        <div class="ph-badges"><span class="badge badge-teal">Singles</span><span class="badge" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.6)">Grade 4</span></div>
+      </div>
+      <div style="height:16px"></div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="sb-num">31</div><div class="sb-lbl">Matches</div></div>
+        <div class="stat-box"><div class="sb-num">19W</div><div class="sb-lbl">Wins</div></div>
+        <div class="stat-box"><div class="sb-num">12L</div><div class="sb-lbl">Losses</div></div>
+        <div class="stat-box"><div class="sb-num">61%</div><div class="sb-lbl">Win Rate</div></div>
+      </div>
+      <div style="padding:20px">
+        <button class="btn btn-teal" onclick="nav('s-match-sent')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          Challenge to a Match
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ MATCH SENT ═══ -->
+    <div class="screen" id="s-match-sent">
+      <div class="app-header">
+        <div class="ah-left">
+          <button class="ah-back" onclick="back()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+          <div class="ah-title">Match Request</div>
+        </div>
+      </div>
+      <div class="success-screen">
+        <div class="success-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div class="success-title">Match Request Sent! 🎾</div>
+        <div class="success-sub">Sarah will be notified instantly. You'll get a push notification when she responds.</div>
+        <div class="success-card">
+          <div class="sc2-row">
+            <div class="sc2-label">Opponent</div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="avatar av-teal" style="width:28px;height:28px;font-size:0.6rem">SM</div>
+              <div class="sc2-value">Sarah Mitchell · WTN 8.1</div>
+            </div>
+          </div>
+          <div class="sc2-row">
+            <div class="sc2-label">Proposed</div>
+            <div class="sc2-value">Sat 5 Jul · 10:00 AM</div>
+          </div>
+          <div class="sc2-row">
+            <div class="sc2-label">Venue</div>
+            <div class="sc2-value">Wimbledon Park TC</div>
+          </div>
+          <div class="sc2-row">
+            <div class="sc2-label">Format</div>
+            <div class="sc2-value">Singles · Best of 3</div>
+          </div>
+          <div style="text-align:center"><div class="ref-num">#MR-2026-7741</div></div>
+        </div>
+        <button class="btn btn-ghost" onclick="goHome()">Back to Dashboard</button>
+      </div>
+    </div>
+
+    <!-- ═══ COACHES ═══ -->
+    <div class="screen" id="s-coaches">
+      <div class="app-header">
+        <div class="ah-left">
+          <button class="ah-back" onclick="back()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+          <div class="ah-title">Find a Coach</div>
+        </div>
+        <button class="ah-action"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></button>
+      </div>
+      <div class="chips">
+        <div class="chip on">DBS Verified</div>
+        <div class="chip">Nearby</div>
+        <div class="chip">Level 3+</div>
+        <div class="chip">Juniors</div>
+        <div class="chip">Adults</div>
+      </div>
+      <div style="padding:4px 20px 12px;font-size:0.78rem;color:var(--g500)">
+        <span style="color:var(--teal);font-weight:600">3 coaches</span> near you · All DBS verified
+      </div>
+
+      <div class="coach-card" onclick="nav('s-coach')">
+        <div class="avatar av-teal" style="width:52px;height:52px;font-size:1rem">PR</div>
+        <div class="cc-info">
+          <div class="cc-name">Priya Rajan <span class="dbs-badge">✓ DBS</span></div>
+          <div class="cc-qual">LTA Level 3 · South London · 2.1 mi</div>
+          <div class="cc-stars">★★★★★ <span>4.9 (48 reviews)</span></div>
+          <div class="cc-price">From £45 / hr</div>
+        </div>
+        <div class="cc-right">
+          <span class="badge badge-teal">Available</span>
+        </div>
+      </div>
+
+      <div class="coach-card" onclick="nav('s-coach2')">
+        <div class="avatar av-lime" style="width:52px;height:52px;font-size:1rem">JT</div>
+        <div class="cc-info">
+          <div class="cc-name">James Thornton <span class="dbs-badge">✓ DBS</span></div>
+          <div class="cc-qual">LTA Level 4 · Surrey · 4.3 mi</div>
+          <div class="cc-stars">★★★★★ <span>5.0 (31 reviews)</span></div>
+          <div class="cc-price">From £55 / hr</div>
+        </div>
+        <div class="cc-right"><span class="badge badge-gray">Sat only</span></div>
+      </div>
+
+      <div class="coach-card" onclick="nav('s-coach2')">
+        <div class="avatar av-navy" style="width:52px;height:52px;font-size:1rem">MC</div>
+        <div class="cc-info">
+          <div class="cc-name">Maria Chen <span class="dbs-badge">✓ DBS</span></div>
+          <div class="cc-qual">LTA Level 3 · Kent · 6.1 mi</div>
+          <div class="cc-stars">★★★★☆ <span>4.7 (62 reviews)</span></div>
+          <div class="cc-price">From £40 / hr</div>
+        </div>
+        <div class="cc-right"><span class="badge badge-teal">Available</span></div>
+      </div>
+      <div style="height:20px"></div>
+    </div>
+
+    <!-- ═══ COACH PROFILE (Priya) ═══ -->
+    <div class="screen" id="s-coach">
+      <div class="profile-hero">
+        <button class="ah-back" style="align-self:flex-start;background:rgba(255,255,255,0.1);color:white;border:none" onclick="back()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+        <div class="avatar av-teal" style="width:72px;height:72px;font-size:1.4rem;margin-top:8px">PR</div>
+        <div class="ph-name">Priya Rajan</div>
+        <div class="ph-sub">LTA Level 3 · South London · 2.1 miles</div>
+        <div style="font-family:var(--fh);font-size:1.1rem;color:#F59E0B;margin-top:6px;position:relative;z-index:1">★★★★★ <span style="color:rgba(255,255,255,0.55);font-family:var(--fb);font-size:0.75rem;font-weight:400">4.9 · 48 reviews</span></div>
+        <div class="ph-badges">
+          <span class="dbs-badge">✓ DBS Checked</span>
+          <span class="badge badge-teal">LTA Licensed</span>
+          <span class="badge badge-lime">10 yrs exp</span>
+        </div>
+      </div>
+
+      <div style="padding:16px 20px;background:var(--white);border-bottom:1px solid var(--g50)">
+        <div style="font-size:0.82rem;color:var(--g700);line-height:1.65">
+          I specialise in adult improvers and junior development. My sessions focus on technique, match tactics, and building confidence on court. I work with players of all levels from complete beginners to Grade 3 tournament players.
+        </div>
+      </div>
+
+      <div style="padding:12px 20px 4px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span class="pref-tag">Adult Improvers</span>
+          <span class="pref-tag">Junior Development</span>
+          <span class="pref-tag">Match Tactics</span>
+          <span class="pref-tag">Fitness & Conditioning</span>
+        </div>
+      </div>
+
+      <div class="sec-head"><div class="sec-title">Available This Week</div></div>
+      <div class="slot-grid">
+        <div class="slot" onclick="selectSlot(this)">
+          <div class="slot-day">Mon 30 Jun</div>
+          <div class="slot-time">6:00 PM</div>
+          <div class="slot-price">£45 · 60 min</div>
+        </div>
+        <div class="slot" onclick="selectSlot(this)">
+          <div class="slot-day">Tue 1 Jul</div>
+          <div class="slot-time">5:30 PM</div>
+          <div class="slot-price">£45 · 60 min</div>
+        </div>
+        <div class="slot selected" onclick="selectSlot(this)">
+          <div class="slot-day">Sat 5 Jul</div>
+          <div class="slot-time">10:00 AM</div>
+          <div class="slot-price">£45 · 60 min</div>
+        </div>
+        <div class="slot" onclick="selectSlot(this)">
+          <div class="slot-day">Sat 5 Jul</div>
+          <div class="slot-time">11:00 AM</div>
+          <div class="slot-price">£45 · 60 min</div>
+        </div>
+      </div>
+
+      <div class="sec-head"><div class="sec-title">Reviews</div></div>
+      <div class="review">
+        <div class="rv-head">
+          <div class="avatar av-teal" style="width:28px;height:28px;font-size:0.55rem">MR</div>
+          <div style="font-size:0.82rem;font-weight:600;color:var(--g900)">Marcus Reid</div>
+          <div class="rv-stars">★★★★★</div>
+        </div>
+        <div class="rv-text">"Priya completely transformed my backhand in 4 sessions. Patient, knowledgeable, and genuinely invested in your improvement."</div>
+        <div class="rv-date">14 June 2026</div>
+      </div>
+      <div class="review">
+        <div class="rv-head">
+          <div class="avatar av-lime" style="width:28px;height:28px;font-size:0.55rem">SP</div>
+          <div style="font-size:0.82rem;font-weight:600;color:var(--g900)">Sarah P.</div>
+          <div class="rv-stars">★★★★★</div>
+        </div>
+        <div class="rv-text">"My 10-year-old has improved so much. Priya makes every session fun while teaching proper technique. Highly recommend."</div>
+        <div class="rv-date">2 June 2026</div>
+      </div>
+
+      <div style="padding:20px">
+        <button class="btn btn-teal" onclick="nav('s-booked')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book Trial Lesson — £45
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ COACH 2 (generic) ═══ -->
+    <div class="screen" id="s-coach2">
+      <div class="profile-hero">
+        <button class="ah-back" style="align-self:flex-start;background:rgba(255,255,255,0.1);color:white;border:none" onclick="back()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+        <div class="avatar av-lime" style="width:72px;height:72px;font-size:1.4rem;margin-top:8px">JT</div>
+        <div class="ph-name">James Thornton</div>
+        <div class="ph-sub">LTA Level 4 · Surrey · 4.3 miles</div>
+        <div style="font-family:var(--fh);font-size:1.1rem;color:#F59E0B;margin-top:6px;position:relative;z-index:1">★★★★★ <span style="color:rgba(255,255,255,0.55);font-family:var(--fb);font-size:0.75rem;font-weight:400">5.0 · 31 reviews</span></div>
+        <div class="ph-badges"><span class="dbs-badge">✓ DBS Checked</span><span class="badge badge-teal">LTA Licensed</span></div>
+      </div>
+      <div style="padding:20px">
+        <button class="btn btn-teal" onclick="nav('s-booked')">Book Trial Lesson — £55</button>
+      </div>
+    </div>
+
+    <!-- ═══ BOOKING CONFIRMED ═══ -->
+    <div class="screen" id="s-booked">
+      <div class="app-header">
+        <div class="ah-left">
+          <button class="ah-back" onclick="back()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+          <div class="ah-title">Booking</div>
+        </div>
+      </div>
+      <div class="success-screen">
+        <div class="success-icon">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <div class="success-title">Booking Confirmed! 🎾</div>
+        <div class="success-sub">Priya has been notified. A calendar invite and court details are on their way to you.</div>
+        <div class="success-card">
+          <div class="sc2-row">
+            <div class="sc2-label">Coach</div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="avatar av-teal" style="width:28px;height:28px;font-size:0.6rem">PR</div>
+              <div class="sc2-value">Priya Rajan · LTA Level 3</div>
+            </div>
+          </div>
+          <div class="sc2-row"><div class="sc2-label">Date</div><div class="sc2-value">Sat 5 July · 10:00 AM</div></div>
+          <div class="sc2-row"><div class="sc2-label">Duration</div><div class="sc2-value">60 minutes · Trial Lesson</div></div>
+          <div class="sc2-row"><div class="sc2-label">Venue</div><div class="sc2-value">Battersea Park TC · Court 3</div></div>
+          <div class="sc2-row"><div class="sc2-label">Fee</div><div class="sc2-value" style="color:var(--teal)">£45.00 · Paid</div></div>
+          <div style="text-align:center"><div class="ref-num">#BK-2026-4471</div></div>
+        </div>
+        <button class="btn btn-ghost" style="margin-bottom:10px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
+          Add to Calendar
+        </button>
+        <button class="btn btn-ghost" onclick="goHome()">Back to Dashboard</button>
+      </div>
+    </div>
+
+    <!-- ═══ TOURNAMENTS ═══ -->
+    <div class="screen" id="s-tournaments">
+      <div class="app-header">
+        <div class="ah-left">
+          <button class="ah-back" onclick="back()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+          <div class="ah-title">Tournament Hub</div>
+        </div>
+        <button class="ah-action"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></button>
+      </div>
+      <div class="chips">
+        <div class="chip on">All</div>
+        <div class="chip">Open</div>
+        <div class="chip">Junior</div>
+        <div class="chip">Veterans</div>
+        <div class="chip">Indoor</div>
+      </div>
+
+      <div class="tourn-card" onclick="nav('s-tournament')">
+        <div class="tc-top">
+          <div class="grade-badge g4">Grade 4</div>
+          <div class="tc-info">
+            <div class="tc-name">Surrey Open Championships</div>
+            <div class="tc-meta">5–7 July 2026 · Sutton Lawn Tennis Club</div>
+          </div>
+        </div>
+        <div class="tc-bottom">
+          <div class="tc-price">Entry: £18 · Singles</div>
+          <span class="badge badge-teal">Open</span>
+        </div>
+      </div>
+
+      <div class="tourn-card" onclick="nav('s-tournament2')">
+        <div class="tc-top">
+          <div class="grade-badge g3">Grade 3</div>
+          <div class="tc-info">
+            <div class="tc-name">Kent County Junior Open</div>
+            <div class="tc-meta">12–14 July 2026 · Beckenham LTC</div>
+          </div>
+        </div>
+        <div class="tc-bottom">
+          <div class="tc-price">Entry: £22 · Under 18</div>
+          <span class="badge badge-orange">Closing Soon</span>
+        </div>
+      </div>
+
+      <div class="tourn-card" onclick="nav('s-tournament2')">
+        <div class="tc-top">
+          <div class="grade-badge g5">Grade 5</div>
+          <div class="tc-info">
+            <div class="tc-name">Wimbledon Park Invitational</div>
+            <div class="tc-meta">19 July 2026 · Wimbledon Park TC</div>
+          </div>
+        </div>
+        <div class="tc-bottom">
+          <div class="tc-price">Entry: £12 · Open</div>
+          <span class="badge badge-teal">Open</span>
+        </div>
+      </div>
+
+      <div class="tourn-card" onclick="nav('s-tournament2')">
+        <div class="tc-top">
+          <div class="grade-badge g4">Grade 4</div>
+          <div class="tc-info">
+            <div class="tc-name">Middlesex Grass Court Classic</div>
+            <div class="tc-meta">26–27 July 2026 · Edgbaston Priory</div>
+          </div>
+        </div>
+        <div class="tc-bottom">
+          <div class="tc-price">Entry: £16 · Singles</div>
+          <span class="badge badge-gray">Opens 1 Jul</span>
+        </div>
+      </div>
+      <div style="height:20px"></div>
+    </div>
+
+    <!-- ═══ TOURNAMENT DETAIL ═══ -->
+    <div class="screen" id="s-tournament">
+      <div class="td-hero">
+        <button class="ah-back" style="background:rgba(255,255,255,0.1);color:white;border:none;margin-bottom:12px" onclick="back()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+        <div class="td-grade"><span class="grade-badge g4">Grade 4</span></div>
+        <div class="td-name">Surrey Open Championships</div>
+        <div class="td-venue">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Sutton Lawn Tennis Club · 3.4 miles
+        </div>
+      </div>
+
+      <div class="info-row"><div class="ir-label">Dates</div><div class="ir-value">5–7 July 2026</div></div>
+      <div class="info-row"><div class="ir-label">Format</div><div class="ir-value">Round Robin + Knockout</div></div>
+      <div class="info-row"><div class="ir-label">Surface</div><div class="ir-value">Outdoor Hard</div></div>
+      <div class="info-row"><div class="ir-label">WTN Range</div><div class="ir-value">6.0 – 11.0</div></div>
+      <div class="info-row"><div class="ir-label">Entry Fee</div><div class="ir-value" style="color:var(--teal);font-weight:700">£18.00</div></div>
+      <div class="info-row"><div class="ir-label">Max Players</div><div class="ir-value">32 · 14 spots left</div></div>
+      <div class="info-row">
+        <div class="ir-label">Deadline</div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div class="ir-value">3 July 2026</div>
+          <span class="badge badge-orange">4 days left</span>
+        </div>
+      </div>
+
+      <div style="padding:14px 20px">
+        <div style="background:rgba(0,176,155,0.06);border:1px solid rgba(0,176,155,0.15);border-radius:var(--r12);padding:12px">
+          <div style="font-size:0.78rem;font-weight:700;color:var(--teal);margin-bottom:4px">✓ You're eligible to enter</div>
+          <div style="font-size:0.75rem;color:var(--g500)">Your WTN 8.4 is within the eligible range · LTA registration verified</div>
+        </div>
+      </div>
+
+      <div style="padding:0 20px 20px">
+        <button class="btn btn-lime" onclick="nav('s-entered')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          Enter Now — £18
+        </button>
+      </div>
+    </div>
+
+    <!-- ═══ TOURNAMENT 2 (generic) ═══ -->
+    <div class="screen" id="s-tournament2">
+      <div class="td-hero">
+        <button class="ah-back" style="background:rgba(255,255,255,0.1);color:white;border:none;margin-bottom:12px" onclick="back()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+        <div class="td-grade"><span class="grade-badge g3">Grade 3</span></div>
+        <div class="td-name">Kent County Junior Open</div>
+        <div class="td-venue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Beckenham LTC · 8.1 miles</div>
+      </div>
+      <div style="padding:20px">
+        <button class="btn btn-lime" onclick="nav('s-entered')">Enter Now — £22</button>
+      </div>
+    </div>
+
+    <!-- ═══ ENTRY CONFIRMED ═══ -->
+    <div class="screen" id="s-entered">
+      <div class="app-header">
+        <div class="ah-left">
+          <button class="ah-back" onclick="back()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+          <div class="ah-title">Tournament Entry</div>
+        </div>
+      </div>
+      <div class="success-screen">
+        <div class="success-icon" style="background:linear-gradient(135deg,var(--limedark),var(--lime))">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0A1628" stroke-width="3"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        </div>
+        <div class="success-title">You're In! 🏆</div>
+        <div class="success-sub">Entry confirmed for the Surrey Open Championships. We'll notify you when the draw is published.</div>
+        <div class="success-card">
+          <div class="sc2-row"><div class="sc2-label">Tournament</div><div class="sc2-value">Surrey Open Championships</div></div>
+          <div class="sc2-row"><div class="sc2-label">Grade</div><div class="sc2-value">Grade 4 · Singles</div></div>
+          <div class="sc2-row"><div class="sc2-label">Dates</div><div class="sc2-value">5–7 July 2026</div></div>
+          <div class="sc2-row"><div class="sc2-label">Venue</div><div class="sc2-value">Sutton LTC</div></div>
+          <div class="sc2-row"><div class="sc2-label">Draw</div><div class="sc2-value">Published 1 July · You'll be notified</div></div>
+          <div style="text-align:center"><div class="ref-num">#ENT-2026-8834</div></div>
+        </div>
+        <button class="btn btn-ghost" onclick="goHome()">Back to Dashboard</button>
+      </div>
+    </div>
+
+    <!-- ═══ MY PROFILE ═══ -->
+    <div class="screen" id="s-profile">
+      <div class="my-prof-hero">
+        <div class="avatar av-teal" style="width:72px;height:72px;font-size:1.4rem;position:relative;z-index:1">AT</div>
+        <div class="mpa-name">Alex Thompson</div>
+        <div class="mpa-lta">LTA: 123456789 · Surrey County</div>
+        <div class="mpa-wtn">8.4</div>
+        <div class="mpa-wtn-lbl">World Tennis Number</div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1">
+          <span class="badge badge-teal">Grade 4</span>
+          <span class="badge badge-lime">Verified</span>
+          <span class="badge" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.6)">Member since 2024</span>
+        </div>
+      </div>
+
+      <div style="height:16px"></div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="sb-num">24</div><div class="sb-lbl">Matches</div></div>
+        <div class="stat-box"><div class="sb-num">14W</div><div class="sb-lbl">Wins</div></div>
+        <div class="stat-box"><div class="sb-num">58%</div><div class="sb-lbl">Rate</div></div>
+        <div class="stat-box"><div class="sb-num">#42</div><div class="sb-lbl">County</div></div>
+      </div>
+
+      <div class="sec-head"><div class="sec-title">Achievements</div></div>
+      <div class="achiev-grid">
+        <div class="ach-item"><div class="ach-icon">🥉</div><div class="ach-name">County League Bronze</div></div>
+        <div class="ach-item"><div class="ach-icon">⚡</div><div class="ach-name">First Win!</div></div>
+        <div class="ach-item"><div class="ach-icon">🎾</div><div class="ach-name">10 Matches Played</div></div>
+        <div class="ach-item" style="opacity:0.4"><div class="ach-icon">🏆</div><div class="ach-name">Tournament Winner</div></div>
+      </div>
+
+      <div class="sec-head"><div class="sec-title">Recent Activity</div></div>
+      <div class="match-row">
+        <div style="font-size:1.1rem;flex-shrink:0;width:28px;text-align:center">🎾</div>
+        <div class="mr-info"><div class="mr-opp">Beat Tom Bradley 6-3, 6-4</div><div class="mr-score">Surrey County League · Round 3</div></div>
+        <div class="mr-date">22 Jun</div>
+      </div>
+      <div class="match-row">
+        <div style="font-size:1.1rem;flex-shrink:0;width:28px;text-align:center">📅</div>
+        <div class="mr-info"><div class="mr-opp">Booked lesson with Priya Rajan</div><div class="mr-score">Sat 5 Jul · 10:00 AM</div></div>
+        <div class="mr-date">20 Jun</div>
+      </div>
+      <div class="match-row">
+        <div style="font-size:1.1rem;flex-shrink:0;width:28px;text-align:center">🏆</div>
+        <div class="mr-info"><div class="mr-opp">Entered Surrey Open</div><div class="mr-score">Grade 4 · 5–7 July 2026</div></div>
+        <div class="mr-date">19 Jun</div>
+      </div>
+      <div style="height:20px"></div>
+    </div>
+
+  </div><!-- /screen-vp -->
+
+  <!-- ── BOTTOM NAV ── -->
+  <div class="bottom-nav">
+    <div class="bn-item active" id="bn-home" onclick="navTab('s-home','bn-home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span class="bn-label">Home</span>
+    </div>
+    <div class="bn-item" id="bn-discover" onclick="navTab('s-discover','bn-discover')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <span class="bn-label">Discover</span>
+    </div>
+    <div class="bn-item" id="bn-compete" onclick="navTab('s-tournaments','bn-compete')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      <span class="bn-label">Compete</span>
+    </div>
+    <div class="bn-item" id="bn-coaches" onclick="navTab('s-coaches','bn-coaches')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="bn-label">Coaches</span>
+    </div>
+    <div class="bn-item" id="bn-profile" onclick="navTab('s-profile','bn-profile')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span class="bn-label">Profile</span>
+    </div>
+  </div>
+  <div class="home-indicator"></div>
+</div><!-- /phone-shell -->
+</div><!-- /demo-outer -->
+
+<script>
+const stack = [];
+let currentScreen = 's-journey';
+
+function getEl(id){ return document.getElementById(id); }
+
+function nav(to){
+  if(to === currentScreen) return;
+  const from = getEl(currentScreen);
+  const toEl = getEl(to);
+  if(!toEl) return;
+  stack.push(currentScreen);
+  from.classList.remove('active');
+  from.classList.add('exit');
+  toEl.classList.add('active');
+  currentScreen = to;
+  setTimeout(()=>{ from.classList.remove('exit'); },320);
+  updateBottomNav(to);
+}
+
+function back(){
+  if(stack.length === 0){ nav('s-journey'); return; }
+  const prev = stack.pop();
+  const from = getEl(currentScreen);
+  const toEl = getEl(prev);
+  if(!toEl) return;
+  from.style.transition = 'transform .28s cubic-bezier(.4,0,.2,1)';
+  from.style.transform = 'translateX(100%)';
+  toEl.classList.add('active');
+  currentScreen = prev;
+  setTimeout(()=>{
+    from.classList.remove('active');
+    from.style.transform = '';
+    from.style.transition = '';
+  },280);
+  updateBottomNav(prev);
+}
+
+function goHome(){
+  stack.length = 0;
+  const screens = document.querySelectorAll('.screen');
+  screens.forEach(s=>{ s.classList.remove('active','exit'); s.style.transform=''; s.style.transition=''; });
+  getEl('s-home').classList.add('active');
+  currentScreen = 's-home';
+  updateBottomNav('s-home');
+  activeDJ(0);
+}
+
+function navTab(screenId, bnId){
+  stack.length = 0;
+  nav(screenId);
+  document.querySelectorAll('.bn-item').forEach(b=>b.classList.remove('active'));
+  const bn = getEl(bnId);
+  if(bn) bn.classList.add('active');
+}
+
+function updateBottomNav(screenId){
+  const map = {
+    's-home':'bn-home','s-discover':'bn-discover','s-player':'bn-discover',
+    's-player2':'bn-discover','s-coaches':'bn-coaches','s-coach':'bn-coaches',
+    's-coach2':'bn-coaches','s-tournaments':'bn-compete','s-tournament':'bn-compete',
+    's-tournament2':'bn-compete','s-profile':'bn-profile'
+  };
+  document.querySelectorAll('.bn-item').forEach(b=>b.classList.remove('active'));
+  const target = map[screenId];
+  if(target){ const el=getEl(target); if(el) el.classList.add('active'); }
+}
+
+function selectSlot(el){
+  el.closest('.slot-grid').querySelectorAll('.slot').forEach(s=>s.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function startJourney(n){
+  activeDJ(n);
+  stack.length=0;
+  const screens = document.querySelectorAll('.screen');
+  screens.forEach(s=>{ s.classList.remove('active','exit'); s.style.transform=''; s.style.transition=''; });
+  const map={1:'s-home',2:'s-coaches',3:'s-tournaments'};
+  const target = map[n] || 's-home';
+  getEl(target).classList.add('active');
+  currentScreen = target;
+  updateBottomNav(target);
+}
+
+function activeDJ(n){
+  document.querySelectorAll('.ds-j').forEach(d=>d.classList.remove('active'));
+  const el=getEl('dj-'+n);
+  if(el) el.classList.add('active');
+}
+</script>
+</body>
+</html>

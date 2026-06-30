@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<title>10isConnect — Full MVP Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#0A1628;--navy2:#0D2040;--navy3:#132650;
+  --teal:#00B09B;--teald:#008F7A;--teall:#00D4BC;
+  --lime:#A8CC38;--limed:#8aac28;
+  --white:#fff;--off:#F8FAFC;
+  --g50:#F1F5F9;--g100:#E2E8F0;--g300:#CBD5E1;
+  --g500:#64748B;--g700:#334155;--g900:#0F172A;
+  --fh:'Poppins',sans-serif;--fb:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--navy);min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:var(--fb);overflow:hidden}
+.demo-outer{display:flex;align-items:center;justify-content:center;gap:36px;padding:24px;min-height:100vh;width:100%}
+/* SIDEBAR */
+.dsb{width:220px;flex-shrink:0;color:var(--white);display:flex;flex-direction:column;gap:12px}
+.dsb-logo{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.dsb-logo span{font-family:var(--fh);font-size:1rem;font-weight:800}
+.dsb-logo em{color:var(--teal);font-style:normal}
+.dsb-title{font-family:var(--fh);font-size:1.3rem;font-weight:800;line-height:1.3}
+.dsb-sub{font-size:0.75rem;color:rgba(255,255,255,0.4);line-height:1.5}
+.dsb-jlist{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.dsb-j{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);font-size:0.75rem;color:rgba(255,255,255,0.5);cursor:pointer;transition:all .2s}
+.dsb-j:hover,.dsb-j.on{background:rgba(0,176,155,0.1);border-color:rgba(0,176,155,0.2);color:var(--teall)}
+.dsb-j-ic{font-size:0.9rem;flex-shrink:0}
+.dsb-note{font-size:0.68rem;color:rgba(255,255,255,0.2);line-height:1.5;margin-top:6px}
+.dsb-stories{font-size:0.68rem;color:rgba(255,255,255,0.3);padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);line-height:1.6}
+.dsb-stories strong{color:rgba(255,255,255,0.5);display:block;margin-bottom:2px}
+/* PHONE */
+.phone{width:390px;height:844px;flex-shrink:0;background:var(--navy2);border-radius:44px;border:2px solid rgba(255,255,255,0.1);box-shadow:0 40px 100px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.08);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.p-notch{width:120px;height:28px;background:var(--navy);border-radius:0 0 18px 18px;margin:0 auto;flex-shrink:0;z-index:10}
+.p-status{display:flex;align-items:center;justify-content:space-between;padding:4px 24px 0;font-family:var(--fh);font-size:0.72rem;font-weight:700;color:var(--white);flex-shrink:0;height:20px}
+.p-vp{flex:1;overflow:hidden;position:relative}
+/* SCREENS */
+.sc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--off);transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);-webkit-overflow-scrolling:touch}
+.sc.active{transform:translateX(0)}
+.sc.exit{transform:translateX(-28%)}
+.sc.dark{background:var(--navy)}
+/* BOTTOM NAV */
+.bnav{height:70px;flex-shrink:0;background:var(--white);border-top:1px solid var(--g100);display:flex;align-items:center;justify-content:space-around;padding:0 4px 6px}
+.bn{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;padding:6px 0;cursor:pointer;color:var(--g300);transition:color .2s}
+.bn.on{color:var(--teal)}
+.bn svg{width:22px;height:22px}
+.bn-lbl{font-size:0.58rem;font-weight:600}
+.hi{height:4px;width:100px;background:var(--g900);border-radius:3px;margin:0 auto 4px;opacity:.12}
+/* COMMON COMPONENTS */
+.ah{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 12px;background:var(--white);border-bottom:1px solid var(--g100);position:sticky;top:0;z-index:5}
+.ah-l{display:flex;align-items:center;gap:8px}
+.ah-t{font-family:var(--fh);font-size:.95rem;font-weight:700;color:var(--g900)}
+.bk{width:34px;height:34px;border-radius:50%;background:var(--g50);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--g700)}
+.act{width:34px;height:34px;border-radius:50%;background:var(--g50);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--g700)}
+.card{background:var(--white);border-radius:16px;border:1px solid var(--g100);box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:700;color:var(--white);flex-shrink:0}
+.av-t{background:linear-gradient(135deg,var(--teal),var(--teald))}
+.av-l{background:linear-gradient(135deg,var(--limed),var(--lime));color:var(--navy)}
+.av-n{background:linear-gradient(135deg,var(--navy3),var(--navy2))}
+.av-p{background:linear-gradient(135deg,#7C3AED,#5B21B6)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:50px;font-family:var(--fb);font-size:.9rem;font-weight:600;border:none;cursor:pointer;transition:all .2s}
+.btn:active{transform:scale(.97)}
+.bt{background:linear-gradient(135deg,var(--teal),var(--teald));color:var(--white);box-shadow:0 4px 16px rgba(0,176,155,.28)}
+.bl{background:linear-gradient(135deg,var(--limed),var(--lime));color:var(--navy);box-shadow:0 4px 16px rgba(168,204,56,.28)}
+.bg{background:var(--g50);color:var(--g700);border:1.5px solid var(--g100)}
+.bdg{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:50px;font-size:.65rem;font-weight:700}
+.bdg-t{background:rgba(0,176,155,.1);color:var(--teal)}
+.bdg-l{background:rgba(168,204,56,.15);color:var(--limed)}
+.bdg-o{background:rgba(234,179,8,.12);color:#B45309}
+.bdg-r{background:rgba(239,68,68,.1);color:#DC2626}
+.bdg-g{background:var(--g50);color:var(--g500)}
+.bdg-n{background:rgba(10,22,40,.08);color:var(--navy)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:6px 13px;border-radius:50px;font-size:.75rem;font-weight:600;cursor:pointer;border:1.5px solid var(--g100);background:var(--white);color:var(--g500)}
+.chip.on{background:var(--teal);color:var(--white);border-color:var(--teal)}
+.sec-h{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 8px}
+.sec-ht{font-family:var(--fh);font-size:.87rem;font-weight:700;color:var(--g900)}
+.sec-lk{font-size:.75rem;font-weight:600;color:var(--teal)}
+.dbs{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:50px;background:rgba(0,176,155,.1);border:1px solid rgba(0,176,155,.2);font-size:.6rem;font-weight:700;color:var(--teal)}
+/* WTN CARD */
+.wtn-c{background:linear-gradient(135deg,var(--navy),var(--navy3));border-radius:16px;padding:18px;color:var(--white);position:relative;overflow:hidden;margin:0 18px}
+.wtn-c::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(0,176,155,.1)}
+.wtn-lbl{font-size:.65rem;font-weight:600;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px}
+.wtn-num{font-family:var(--fh);font-size:2.4rem;font-weight:800;color:var(--lime);line-height:1;position:relative;z-index:1}
+.wtn-tr{font-size:.7rem;color:var(--teall);margin-top:3px;position:relative;z-index:1}
+.wtn-st{display:flex;gap:0;margin-top:14px;position:relative;z-index:1}
+.ws{flex:1;text-align:center;padding:9px 0;background:rgba(255,255,255,.06);border-radius:8px}
+.ws:first-child{border-radius:8px 0 0 8px;border-right:1px solid rgba(255,255,255,.06)}
+.ws:last-child{border-radius:0 8px 8px 0;border-left:1px solid rgba(255,255,255,.06)}
+.ws:nth-child(2){border-radius:0}
+.ws-n{font-family:var(--fh);font-size:1.1rem;font-weight:700;color:var(--white)}
+.ws-l{font-size:.58rem;color:rgba(255,255,255,.4);margin-top:1px}
+/* QUICK ACTIONS */
+.qa{display:flex;gap:8px;padding:14px 18px 0}
+.qa-b{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;background:var(--white);border:1.5px solid var(--g100);border-radius:14px;padding:12px 6px;cursor:pointer;transition:all .2s}
+.qa-b:active{transform:scale(.95);border-color:var(--teal)}
+.qa-ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.qa-lb{font-size:.65rem;font-weight:600;color:var(--g700);text-align:center;line-height:1.3}
+/* SESSION CARD */
+.sess{margin:0 18px 9px;background:var(--white);border-radius:14px;border:1px solid var(--g100);padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.sess:active{transform:scale(.98)}
+.sess-ic{width:40px;height:40px;border-radius:10px;background:rgba(0,176,155,.08);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.sess-i{flex:1}
+.sess-t{font-size:.82rem;font-weight:600;color:var(--g900)}
+.sess-s{font-size:.68rem;color:var(--g500);margin-top:2px}
+/* PLAYER CARD */
+.pc{margin:0 18px 10px;background:var(--white);border-radius:14px;border:1px solid var(--g100);padding:13px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .2s}
+.pc:active{transform:scale(.98);border-color:var(--teal)}
+.pc-i{flex:1}
+.pc-n{font-size:.87rem;font-weight:700;color:var(--g900)}
+.pc-m{font-size:.7rem;color:var(--g500);margin-top:2px;display:flex;gap:6px;align-items:center}
+.dot{width:3px;height:3px;border-radius:50%;background:var(--g300)}
+/* MATCH ROW */
+.mr{display:flex;align-items:center;gap:10px;padding:9px 18px;border-bottom:1px solid var(--g50)}
+.mr-r{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:800;flex-shrink:0}
+.mr-w{background:rgba(0,176,155,.12);color:var(--teal)}
+.mr-l{background:rgba(239,68,68,.1);color:#DC2626}
+.mr-i{flex:1}
+.mr-o{font-size:.8rem;font-weight:600;color:var(--g900)}
+.mr-s{font-size:.67rem;color:var(--g500);margin-top:1px}
+/* COACH CARD */
+.cc{margin:0 18px 10px;background:var(--white);border-radius:14px;border:1px solid var(--g100);padding:14px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:all .2s}
+.cc:active{transform:scale(.98);border-color:var(--teal)}
+.cc-i{flex:1}
+.cc-n{font-size:.87rem;font-weight:700;color:var(--g900);display:flex;align-items:center;gap:5px}
+.cc-q{font-size:.7rem;color:var(--g500);margin-top:2px}
+.cc-st{font-size:.7rem;color:#F59E0B;margin-top:3px}
+.cc-pr{font-size:.75rem;font-weight:600;color:var(--teal);margin-top:3px}
+/* PROFILE HERO */
+.ph{background:linear-gradient(135deg,var(--navy),var(--navy3));padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;overflow:hidden}
+.ph::before{content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;border-radius:50%;background:rgba(0,176,155,.1)}
+.ph-n{font-family:var(--fh);font-size:1.2rem;font-weight:800;color:var(--white);position:relative;z-index:1}
+.ph-s{font-size:.75rem;color:rgba(255,255,255,.5);position:relative;z-index:1}
+.ph-w{display:flex;align-items:center;gap:7px;margin-top:3px;position:relative;z-index:1}
+.ph-wn{font-family:var(--fh);font-size:1.3rem;font-weight:800;color:var(--lime)}
+.ph-wl{font-size:.7rem;color:rgba(255,255,255,.4)}
+.ph-bds{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1}
+/* STATS ROW */
+.str{display:flex;gap:0;margin:0 18px;background:var(--white);border-radius:14px;border:1px solid var(--g100);overflow:hidden}
+.stb{flex:1;text-align:center;padding:12px 6px;border-right:1px solid var(--g100)}
+.stb:last-child{border-right:none}
+.stb-n{font-family:var(--fh);font-size:1.2rem;font-weight:800;color:var(--g900)}
+.stb-l{font-size:.6rem;color:var(--g500);margin-top:2px}
+/* TOURN CARD */
+.tc{margin:0 18px 10px;background:var(--white);border-radius:14px;border:1px solid var(--g100);overflow:hidden;cursor:pointer;transition:all .2s}
+.tc:active{transform:scale(.98)}
+.tc-t{padding:13px 14px;display:flex;align-items:flex-start;gap:9px}
+.tc-i{flex:1}
+.tc-n{font-size:.87rem;font-weight:700;color:var(--g900)}
+.tc-m{font-size:.7rem;color:var(--g500);margin-top:3px}
+.tc-b{padding:9px 14px;background:var(--g50);border-top:1px solid var(--g100);display:flex;align-items:center;justify-content:space-between}
+.tc-p{font-size:.78rem;font-weight:600;color:var(--g700)}
+.gb{padding:3px 10px;border-radius:50px;font-size:.63rem;font-weight:800;font-family:var(--fh);letter-spacing:.04em;flex-shrink:0}
+.g3{background:rgba(168,204,56,.15);color:var(--limed)}
+.g4{background:rgba(0,176,155,.12);color:var(--teald)}
+.g5{background:var(--g50);color:var(--g500)}
+/* SUCCESS */
+.suc{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:36px 22px;text-align:center;background:var(--off)}
+.suc-ic{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teald));display:flex;align-items:center;justify-content:center;margin:0 auto 22px;box-shadow:0 8px 28px rgba(0,176,155,.3);animation:popIn .5s cubic-bezier(.175,.885,.32,1.275)}
+.suc-ic.lime{background:linear-gradient(135deg,var(--limed),var(--lime))}
+@keyframes popIn{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+.suc-t{font-family:var(--fh);font-size:1.3rem;font-weight:800;color:var(--g900);margin-bottom:7px}
+.suc-s{font-size:.85rem;color:var(--g500);line-height:1.6;margin-bottom:24px;max-width:270px}
+.suc-cd{width:100%;background:var(--white);border-radius:14px;border:1px solid var(--g100);padding:16px;margin-bottom:22px;text-align:left}
+.scd-r{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.scd-r:last-child{margin-bottom:0}
+.scd-lb{font-size:.7rem;color:var(--g500);min-width:68px;flex-shrink:0}
+.scd-v{font-size:.8rem;font-weight:600;color:var(--g900)}
+.ref{display:inline-block;font-family:monospace;font-size:.72rem;background:var(--g50);padding:3px 9px;border-radius:7px;color:var(--teal);font-weight:700;margin-top:7px}
+/* FORM FIELDS */
+.form-group{margin:0 18px 14px}
+.form-lbl{font-size:.75rem;font-weight:600;color:var(--g700);margin-bottom:6px}
+.form-inp{width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--g100);background:var(--white);font-family:var(--fb);font-size:.85rem;color:var(--g900);outline:none}
+.form-inp:focus{border-color:var(--teal)}
+.form-inp.filled{border-color:var(--g300);color:var(--g700)}
+.form-sel{display:flex;gap:8px;flex-wrap:wrap}
+.form-sel-opt{padding:7px 14px;border-radius:50px;border:1.5px solid var(--g100);background:var(--white);font-size:.75rem;font-weight:600;color:var(--g500);cursor:pointer}
+.form-sel-opt.on{border-color:var(--teal);background:rgba(0,176,155,.06);color:var(--teal)}
+/* RPE SLIDER */
+.rpe-wrap{padding:0 18px}
+.rpe-num{font-family:var(--fh);font-size:4rem;font-weight:800;text-align:center;color:var(--navy);line-height:1}
+.rpe-emoji{font-size:2rem;text-align:center;margin-top:4px}
+.rpe-lbl{font-size:.8rem;font-weight:600;text-align:center;color:var(--g500);margin-top:4px}
+.rpe-slider{width:100%;height:8px;border-radius:4px;background:var(--g100);outline:none;cursor:pointer;-webkit-appearance:none;appearance:none;margin:20px 0}
+.rpe-slider::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--teal);cursor:pointer;box-shadow:0 2px 8px rgba(0,176,155,.4)}
+.rpe-scale{display:flex;justify-content:space-between;font-size:.62rem;color:var(--g500);margin-top:-14px}
+/* WELLNESS */
+.well-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px}
+.well-c{background:var(--white);border-radius:14px;border:1px solid var(--g100);padding:14px;text-align:center}
+.well-ic{font-size:1.5rem;margin-bottom:6px}
+.well-nm{font-family:var(--fh);font-size:1.4rem;font-weight:800;color:var(--g900)}
+.well-lb{font-size:.65rem;color:var(--g500);margin-top:2px}
+.well-bar{height:5px;background:var(--g100);border-radius:3px;margin-top:8px;overflow:hidden}
+.well-fill{height:100%;border-radius:3px}
+.wf-t{background:linear-gradient(90deg,var(--teal),var(--teall))}
+.wf-l{background:linear-gradient(90deg,var(--limed),var(--lime))}
+.wf-r{background:linear-gradient(90deg,#EF4444,#F87171)}
+.wf-p{background:linear-gradient(90deg,#7C3AED,#A78BFA)}
+/* COURT GRID */
+.crt-grid{padding:0 18px}
+.crt-row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.crt-time{width:52px;font-size:.7rem;color:var(--g500);flex-shrink:0;text-align:right}
+.crt-slot{flex:1;padding:9px 6px;border-radius:9px;border:1.5px solid var(--g100);background:var(--white);text-align:center;font-size:.68rem;font-weight:600;cursor:pointer;transition:all .2s}
+.crt-slot.av{border-color:rgba(0,176,155,.2);color:var(--teal);background:rgba(0,176,155,.04)}
+.crt-slot.av:active{background:rgba(0,176,155,.12)}
+.crt-slot.tk{background:var(--g50);color:var(--g300);cursor:default}
+.crt-slot.sel{background:var(--teal);color:var(--white);border-color:var(--teal)}
+/* WEEK VIEW */
+.wk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 18px}
+.wk-day{text-align:center}
+.wk-dl{font-size:.6rem;font-weight:600;color:var(--g500);margin-bottom:4px}
+.wk-dn{font-family:var(--fh);font-size:.82rem;font-weight:700;color:var(--g700);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 4px}
+.wk-dn.tod{background:var(--teal);color:var(--white)}
+.wk-dot{width:6px;height:6px;border-radius:50%;margin:2px auto}
+.wk-dot.ct{background:var(--teal)}
+.wk-dot.sc{background:var(--lime)}
+.wk-dot.rs{background:var(--g300)}
+/* TRAINING SESSION */
+.tr-sess{margin:0 18px 10px;background:var(--white);border-radius:14px;border:1px solid var(--g100);padding:13px;display:flex;align-items:center;gap:10px}
+.tr-ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.tr-i{flex:1}
+.tr-t{font-size:.82rem;font-weight:600;color:var(--g900)}
+.tr-s{font-size:.68rem;color:var(--g500);margin-top:2px}
+.tr-badge{flex-shrink:0}
+/* RANK TABLE */
+.rk-row{display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--g50)}
+.rk-pos{font-family:var(--fh);font-weight:800;color:var(--g500);font-size:.82rem;width:24px;flex-shrink:0}
+.rk-pos.top{color:var(--teal)}
+.rk-n{flex:1}
+.rk-na{font-size:.82rem;font-weight:600;color:var(--g900)}
+.rk-nat{font-size:.65rem;color:var(--g500);margin-top:1px}
+.rk-pts{font-family:var(--fh);font-size:.8rem;font-weight:700;color:var(--g700);flex-shrink:0}
+/* NETWORK POST */
+.np{margin:0 18px 10px;background:var(--white);border-radius:14px;border:1px solid var(--g100);padding:14px;cursor:pointer}
+.np-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.np-n{font-size:.82rem;font-weight:700;color:var(--g900)}
+.np-r{font-size:.68rem;color:var(--g500)}
+.np-t{font-size:.8rem;color:var(--g700);line-height:1.55;margin-bottom:10px}
+.np-act{display:flex;gap:12px}
+.np-a{font-size:.7rem;font-weight:600;color:var(--g500);display:flex;align-items:center;gap:4px}
+/* NOTIF */
+.ni{display:flex;align-items:flex-start;gap:10px;padding:12px 18px;border-bottom:1px solid var(--g50);cursor:pointer}
+.ni.unread{background:rgba(0,176,155,.03)}
+.ni-ic{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.ni-i{flex:1}
+.ni-t{font-size:.8rem;color:var(--g900);line-height:1.4}
+.ni-t strong{font-weight:600}
+.ni-tm{font-size:.67rem;color:var(--g500);margin-top:3px}
+.ni-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:5px}
+/* SWINGVISION */
+.sv-stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px}
+.sv-c{background:var(--white);border-radius:14px;border:1px solid var(--g100);padding:14px}
+.sv-n{font-family:var(--fh);font-size:1.5rem;font-weight:800;color:var(--g900)}
+.sv-l{font-size:.68rem;color:var(--g500);margin-top:2px}
+.sv-bar{height:4px;background:var(--g100);border-radius:2px;margin-top:8px;overflow:hidden}
+.sv-f{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--teal),var(--teall))}
+/* PADEL */
+.padel-hero{background:linear-gradient(135deg,#1a0533,#2d1052);padding:32px 20px;text-align:center;color:var(--white)}
+/* VOICE */
+.voice-btn{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teald));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 8px 24px rgba(0,176,155,.4)}
+.voice-btn.rec{animation:pulse-ring 1.2s ease-in-out infinite}
+@keyframes pulse-ring{0%,100%{box-shadow:0 0 0 0 rgba(0,176,155,.5),0 8px 24px rgba(0,176,155,.4)}50%{box-shadow:0 0 0 20px rgba(0,176,155,0),0 8px 24px rgba(0,176,155,.4)}}
+.wave-bars{display:flex;align-items:center;justify-content:center;gap:4px;height:40px;margin:10px 0}
+.wb{width:4px;border-radius:2px;background:var(--teal)}
+.wb:nth-child(1){height:20px;animation:wave .8s .0s ease-in-out infinite alternate}
+.wb:nth-child(2){height:35px;animation:wave .8s .1s ease-in-out infinite alternate}
+.wb:nth-child(3){height:28px;animation:wave .8s .2s ease-in-out infinite alternate}
+.wb:nth-child(4){height:40px;animation:wave .8s .3s ease-in-out infinite alternate}
+.wb:nth-child(5){height:22px;animation:wave .8s .4s ease-in-out infinite alternate}
+.wb:nth-child(6){height:32px;animation:wave .8s .5s ease-in-out infinite alternate}
+.wb:nth-child(7){height:18px;animation:wave .8s .6s ease-in-out infinite alternate}
+@keyframes wave{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+/* LEAGUE */
+.lg-row{display:flex;align-items:center;gap:8px;padding:10px 18px;border-bottom:1px solid var(--g50)}
+.lg-pos{font-family:var(--fh);font-weight:800;font-size:.82rem;width:20px;color:var(--g500);flex-shrink:0}
+.lg-pos.my{color:var(--teal)}
+.lg-n{flex:1;font-size:.82rem;font-weight:600;color:var(--g900)}
+.lg-n.my{color:var(--teal)}
+.lg-s{display:flex;gap:6px;font-size:.72rem;font-weight:600}
+.lgs-g{color:var(--g500)}
+.lgs-w{color:var(--teal)}
+.lgs-l{color:#EF4444}
+/* INFO ROW */
+.ir{display:flex;align-items:center;justify-content:space-between;padding:11px 18px;border-bottom:1px solid var(--g50)}
+.ir-l{font-size:.78rem;color:var(--g500)}
+.ir-v{font-size:.8rem;font-weight:600;color:var(--g900)}
+/* COACH DASH */
+.cd-player{margin:0 18px 9px;background:var(--white);border-radius:14px;border:1px solid var(--g100);padding:13px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.cd-i{flex:1}
+.cd-n{font-size:.85rem;font-weight:700;color:var(--g900)}
+.cd-s{font-size:.68rem;color:var(--g500);margin-top:2px}
+.cd-r{text-align:right;flex-shrink:0}
+/* ONBOARDING */
+.ob-step{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:20px}
+.ob-dot{width:8px;height:8px;border-radius:50%;background:var(--g100)}
+.ob-dot.on{background:var(--teal);width:22px;border-radius:4px}
+/* PRO TENNIS HUB */
+.pro-card{margin:0 18px 10px;background:var(--navy);border-radius:14px;padding:16px;cursor:pointer;transition:all .2s;border:1px solid rgba(255,255,255,.06)}
+.pro-card:active{transform:scale(.98)}
+.pro-card-t{font-family:var(--fh);font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:4px}
+.pro-card-s{font-size:.72rem;color:rgba(255,255,255,.45)}
+.pro-card-ic{font-size:1.4rem;margin-bottom:10px}
+/* MOBILE */
+@media(max-width:480px){.demo-outer{padding:0}.dsb{display:none}.phone{width:100vw;height:100dvh;border-radius:0;border:none}}
+
+@keyframes pulse-red{0%,100%{opacity:1;}50%{opacity:.7;}}
+.g5{background:rgba(239,68,68,.12);color:#dc2626;}
+
+
+/* Club selector */
+.club-card{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--white);border-bottom:1px solid var(--g100);cursor:pointer;transition:.15s;}
+.club-card:hover{background:var(--g50);}
+.club-ic{width:44px;height:44px;background:linear-gradient(135deg,rgba(0,176,155,.1),rgba(0,176,155,.05));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.club-i{flex:1;}
+.club-n{font-family:var(--fh);font-size:.85rem;font-weight:700;color:var(--g900);margin-bottom:2px;}
+.club-loc{font-size:.67rem;color:var(--g500);margin-bottom:6px;}
+.club-m{display:flex;gap:5px;flex-wrap:wrap;}
+
+
+/* Session Assessment */
+.asm-block{background:var(--white);border:1px solid var(--g100);border-radius:14px;padding:14px;margin-bottom:12px;}
+.asm-hd{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;}
+.asm-ic{width:36px;height:36px;background:var(--g50);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.asm-title{font-family:var(--fh);font-size:.85rem;font-weight:700;color:var(--g900);}
+.asm-sub{font-size:.65rem;color:var(--g500);margin-top:2px;line-height:1.4;}
+.asm-val{font-family:var(--fh);font-size:1.6rem;font-weight:900;color:var(--teal);margin-left:auto;min-width:28px;text-align:center;}
+.asm-stars{display:flex;gap:4px;margin-bottom:6px;}
+.star{font-size:1.6rem;cursor:pointer;color:var(--g200);transition:.15s;line-height:1;}
+.star.on{color:#f59e0b;}
+.asm-scale{display:flex;justify-content:space-between;font-size:.58rem;color:var(--g500);}
+
+
+/* Video cards */
+.vid-card{display:flex;gap:10px;padding:10px 18px;background:var(--white);border-bottom:1px solid var(--g100);cursor:pointer;transition:.15s;}
+.vid-card:hover{background:var(--g50);}
+.vid-thumb{width:90px;height:58px;border-radius:10px;flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center;}
+.vid-play{font-size:1.2rem;color:rgba(255,255,255,.9);}
+.vid-dur{position:absolute;bottom:4px;right:5px;font-size:.55rem;font-weight:700;color:#fff;background:rgba(0,0,0,.6);padding:1px 5px;border-radius:3px;}
+.vid-cat{position:absolute;top:4px;left:5px;font-size:.5rem;font-weight:700;color:#fff;background:rgba(0,176,155,.7);padding:1px 5px;border-radius:3px;}
+.vid-i{flex:1;}
+.vid-t{font-size:.78rem;font-weight:700;color:var(--g900);line-height:1.4;margin-bottom:3px;}
+.vid-s{font-size:.63rem;color:var(--g500);margin-bottom:5px;}
+.vid-tags{display:flex;gap:4px;flex-wrap:wrap;}
+
+</style>
+</head>
+<body>
+<div class="demo-outer">
+<!-- SIDEBAR -->
+<div class="dsb">
+  <div class="dsb-logo"><span>10is<em>Connect</em></span></div>
+  <div class="dsb-title">Full MVP<br/>Interactive Demo</div>
+  <div class="dsb-sub">All 31 original stories<br/>TA-152 → TA-182</div>
+  <div class="dsb-jlist" id="djlist">
+    <div class="dsb-j on" onclick="startJourney('s-journey')"><span class="dsb-j-ic">🏠</span>Journey Menu</div>
+    <div class="dsb-j" onclick="startJourney('s-reg-1')" data-j="j-onboard"><span class="dsb-j-ic">👤</span>Player Onboarding</div>
+    <div class="dsb-j" onclick="startJourney('s-home')" data-j="j-dash"><span class="dsb-j-ic">📊</span>My Dashboard</div>
+    <div class="dsb-j" onclick="startJourney('s-discover')" data-j="j-play"><span class="dsb-j-ic">🎾</span>Find &amp; Play</div>
+    <div class="dsb-j" onclick="startJourney('s-tournaments')" data-j="j-compete"><span class="dsb-j-ic">🏆</span>Compete</div>
+    <div class="dsb-j" onclick="startJourney('s-coaches')" data-j="j-coach"><span class="dsb-j-ic">👨‍🏫</span>Find a Coach</div>
+    <div class="dsb-j" onclick="startJourney('s-rpe')" data-j="j-perf"><span class="dsb-j-ic">📈</span>Performance</div>
+    <div class="dsb-j" onclick="startJourney('s-protennis')" data-j="j-pro"><span class="dsb-j-ic">🌍</span>Pro Tennis</div>
+    <div class="dsb-j" onclick="startJourney('s-network')" data-j="j-comm"><span class="dsb-j-ic">🤝</span>Community</div>
+    <div class="dsb-j" onclick="startJourney('s-coach-reg')" data-j="j-cview"><span class="dsb-j-ic">🎓</span>Coach View</div>
+    <div class="dsb-j" onclick="startJourney('s-video-lib')" data-j="j-vid"><span class="dsb-j-ic">📹</span>Video Library</div>
+  </div>
+  <div class="dsb-stories"><strong>User Stories Covered</strong>TA-152 RPE Rating · TA-153 Voice Notes · TA-154 Term Schedule · TA-155 Registration · TA-157 Tournaments · TA-158 SwingVision · TA-160 WTA · TA-161 ATP · TA-162 Court Booking · TA-163 League · TA-164 BUCS · TA-165 Network · TA-166 Coach Reg · TA-167 Notifications · TA-175 Supersets · TA-176 Padel · TA-181 Training · TA-182 Wellness</div>
+</div>
+
+<!-- PHONE -->
+<div class="phone">
+  <div class="p-notch"></div>
+  <div class="p-status"><span>9:41</span><span>●●● ⚡ 100%</span></div>
+  <div class="p-vp" id="pv">
+
+<!-- ===== SCREEN: JOURNEY MENU ===== -->
+<div class="sc active" id="s-journey" style="background:var(--navy);padding:20px 16px;">
+  <div style="font-family:var(--fh);font-size:1.05rem;font-weight:800;color:#fff;margin-bottom:4px;">10isConnect</div>
+  <div style="font-size:.75rem;color:rgba(255,255,255,.4);margin-bottom:20px;">Select a journey to explore the full MVP</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px;">
+    <div onclick="nav('s-reg-1');setDJ('j-onboard')" style="background:rgba(0,176,155,.12);border:1px solid rgba(0,176,155,.2);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;" class="jcard">
+      <div style="font-size:1.5rem;margin-bottom:6px;">👤</div>
+      <div style="font-family:var(--fh);font-size:.7rem;font-weight:700;color:#fff;line-height:1.3;">Player<br/>Onboarding</div>
+      <div style="font-size:.58rem;color:rgba(255,255,255,.35);margin-top:4px;">TA-155</div>
+    </div>
+    <div onclick="nav('s-home');setDJ('j-dash')" style="background:rgba(168,204,56,.1);border:1px solid rgba(168,204,56,.2);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;" class="jcard">
+      <div style="font-size:1.5rem;margin-bottom:6px;">📊</div>
+      <div style="font-family:var(--fh);font-size:.7rem;font-weight:700;color:#fff;line-height:1.3;">My<br/>Dashboard</div>
+      <div style="font-size:.58rem;color:rgba(255,255,255,.35);margin-top:4px;">TA-154,167</div>
+    </div>
+    <div onclick="nav('s-discover');setDJ('j-play')" style="background:rgba(0,176,155,.12);border:1px solid rgba(0,176,155,.2);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;" class="jcard">
+      <div style="font-size:1.5rem;margin-bottom:6px;">🎾</div>
+      <div style="font-family:var(--fh);font-size:.7rem;font-weight:700;color:#fff;line-height:1.3;">Find &amp;<br/>Play</div>
+      <div style="font-size:.58rem;color:rgba(255,255,255,.35);margin-top:4px;">TA-162</div>
+    </div>
+    <div onclick="nav('s-tournaments');setDJ('j-compete')" style="background:rgba(168,204,56,.1);border:1px solid rgba(168,204,56,.2);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;" class="jcard">
+      <div style="font-size:1.5rem;margin-bottom:6px;">🏆</div>
+      <div style="font-family:var(--fh);font-size:.7rem;font-weight:700;color:#fff;line-height:1.3;">Compete</div>
+      <div style="font-size:.58rem;color:rgba(255,255,255,.35);margin-top:4px;">TA-157,163,164</div>
+    </div>
+    <div onclick="nav('s-coaches');setDJ('j-coach')" style="background:rgba(0,176,155,.12);border:1px solid rgba(0,176,155,.2);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;" class="jcard">
+      <div style="font-size:1.5rem;margin-bottom:6px;">👨‍🏫</div>
+      <div style="font-family:var(--fh);font-size:.7rem;font-weight:700;color:#fff;line-height:1.3;">Find a<br/>Coach</div>
+      <div style="font-size:.58rem;color:rgba(255,255,255,.35);margin-top:4px;">TA-153,166</div>
+    </div>
+    <div onclick="nav('s-rpe');setDJ('j-perf')" style="background:rgba(168,204,56,.1);border:1px solid rgba(168,204,56,.2);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;" class="jcard">
+      <div style="font-size:1.5rem;margin-bottom:6px;">📈</div>
+      <div style="font-family:var(--fh);font-size:.7rem;font-weight:700;color:#fff;line-height:1.3;">Performance</div>
+      <div style="font-size:.58rem;color:rgba(255,255,255,.35);margin-top:4px;">TA-152,181,182</div>
+    </div>
+    <div onclick="nav('s-protennis');setDJ('j-pro')" style="background:rgba(0,176,155,.12);border:1px solid rgba(0,176,155,.2);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;" class="jcard">
+      <div style="font-size:1.5rem;margin-bottom:6px;">🌍</div>
+      <div style="font-family:var(--fh);font-size:.7rem;font-weight:700;color:#fff;line-height:1.3;">Pro Tennis</div>
+      <div style="font-size:.58rem;color:rgba(255,255,255,.35);margin-top:4px;">TA-158,160,161</div>
+    </div>
+    <div onclick="nav('s-network');setDJ('j-comm')" style="background:rgba(168,204,56,.1);border:1px solid rgba(168,204,56,.2);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;" class="jcard">
+      <div style="font-size:1.5rem;margin-bottom:6px;">🤝</div>
+      <div style="font-family:var(--fh);font-size:.7rem;font-weight:700;color:#fff;line-height:1.3;">Community</div>
+      <div style="font-size:.58rem;color:rgba(255,255,255,.35);margin-top:4px;">TA-165,167</div>
+    </div>
+    <div onclick="nav('s-coach-reg');setDJ('j-cview')" style="background:rgba(0,176,155,.12);border:1px solid rgba(0,176,155,.2);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;" class="jcard">
+      <div style="font-size:1.5rem;margin-bottom:6px;">🎓</div>
+      <div style="font-family:var(--fh);font-size:.7rem;font-weight:700;color:#fff;line-height:1.3;">Coach<br/>View</div>
+      <div style="font-size:.58rem;color:rgba(255,255,255,.35);margin-top:4px;">TA-153,166</div>
+    </div>
+  </div>
+  <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 12px;text-align:center;">
+    <div style="font-size:.65rem;color:rgba(255,255,255,.35);">Also covered: TA-156 Security · TA-159 Resources · TA-175 Supersets · TA-176 Padel · TA-177 App Design</div>
+  </div>
+</div>
+
+<!-- ===== ONBOARDING FLOW (TA-155) ===== -->
+<div class="sc" id="s-reg-1" style="background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 22px;text-align:center;">
+  <div style="font-size:3rem;margin-bottom:16px;">🎾</div>
+  <div style="font-family:var(--fh);font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:8px;">Welcome to<br/>10isConnect</div>
+  <div style="font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.6;margin-bottom:32px;">The UK's tennis platform for players,<br/>coaches, clubs and communities.</div>
+  <div style="width:100%;display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
+    <button class="btn bt" onclick="nav('s-reg-2')" style="width:100%;">Create Account</button>
+    <button class="btn bg" style="width:100%;border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.6);background:rgba(255,255,255,.05);">I already have an account</button>
+  </div>
+  <div class="ob-step"><div class="ob-dot on"></div><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
+  <div style="font-size:.65rem;color:rgba(255,255,255,.25);line-height:1.6;margin-top:10px;">Under 18? A parent or guardian must<br/>approve your account (GDPR compliant)</div>
+</div>
+
+<div class="sc" id="s-reg-2" style="background:var(--off);">
+  <div style="background:linear-gradient(135deg,var(--navy),var(--navy3));padding:20px 18px 24px;color:#fff;">
+    <button class="bk" onclick="back()" style="background:rgba(255,255,255,.1);color:#fff;margin-bottom:12px;">←</button>
+    <div class="ob-step" style="justify-content:flex-start;margin:0 0 10px;"><div class="ob-dot on"></div><div class="ob-dot on"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
+    <div style="font-family:var(--fh);font-size:1.05rem;font-weight:800;">Your Profile</div>
+    <div style="font-size:.72rem;color:rgba(255,255,255,.5);margin-top:3px;">Tell us about yourself</div>
+  </div>
+  <div style="padding-top:20px;">
+    <div class="form-group"><div class="form-lbl">Full Name</div><input class="form-inp filled" value="Callum Fraser" readonly/></div>
+    <div class="form-group"><div class="form-lbl">Date of Birth</div><input class="form-inp filled" value="15 / 03 / 2001" readonly/></div>
+    <div class="form-group"><div class="form-lbl">Email Address</div><input class="form-inp filled" value="callum.fraser@tennis.co.uk" readonly/></div>
+    <div class="form-group"><div class="form-lbl">I am a…</div><div class="form-sel"><div class="form-sel-opt on">Player</div><div class="form-sel-opt">Coach</div><div class="form-sel-opt">Parent</div><div class="form-sel-opt">Club Admin</div></div></div>
+    <div style="padding:0 18px 20px;"><button class="btn bt" onclick="nav('s-reg-3')">Continue →</button></div>
+  </div>
+</div>
+
+<div class="sc" id="s-reg-3" style="background:var(--off);">
+  <div style="background:linear-gradient(135deg,var(--navy),var(--navy3));padding:20px 18px 24px;color:#fff;">
+    <button class="bk" onclick="back()" style="background:rgba(255,255,255,.1);color:#fff;margin-bottom:12px;">←</button>
+    <div class="ob-step" style="justify-content:flex-start;margin:0 0 10px;"><div class="ob-dot on"></div><div class="ob-dot on"></div><div class="ob-dot on"></div><div class="ob-dot"></div></div>
+    <div style="font-family:var(--fh);font-size:1.05rem;font-weight:800;">Link Your Tennis Identity</div>
+    <div style="font-size:.72rem;color:rgba(255,255,255,.5);margin-top:3px;">Connect LTA &amp; World Tennis Number</div>
+  </div>
+  <div style="padding-top:20px;">
+    <div class="form-group">
+      <div class="form-lbl">LTA Registration Number</div>
+      <input class="form-inp filled" value="LTA-5719230" readonly/>
+      <div style="font-size:.67rem;color:var(--teal);margin-top:5px;">✓ Verified with LTA database</div>
+    </div>
+    <div class="form-group">
+      <div class="form-lbl">World Tennis Number (WTN)</div>
+      <input class="form-inp filled" value="16.4" readonly/>
+      <div style="font-size:.67rem;color:var(--g500);margin-top:5px;">Your WTN will update as you play ranked matches</div>
+    </div>
+    <div class="form-group">
+      <div class="form-lbl">Lead Coach (optional)</div>
+      <input class="form-inp filled" value="Euan McGinn — Dunblane SC, Stirlingshire" readonly/>
+    </div>
+    <div class="form-group">
+      <div class="form-lbl">Home Club</div>
+      <input class="form-inp filled" value="Dunblane Sports Club, Stirlingshire" readonly/>
+    </div>
+    <div style="padding:0 18px 20px;"><button class="btn bt" onclick="nav('s-reg-done')">Complete Registration →</button></div>
+  </div>
+</div>
+
+<div class="sc" id="s-reg-done">
+  <div class="suc" style="min-height:100%;padding-top:50px;">
+    <div class="suc-ic"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="suc-t">You're Connected! 🎾</div>
+    <div class="suc-s">Your 10isConnect profile is live. Start exploring players, tournaments and coaches near you.</div>
+    <div class="suc-cd" style="width:100%;text-align:left;">
+      <div class="scd-r"><div class="scd-lb">Player</div><div class="scd-v">Callum Fraser</div></div>
+      <div class="scd-r"><div class="scd-lb">WTN</div><div class="scd-v" style="color:var(--teal);font-family:var(--fh);font-weight:800;">16.4</div></div>
+      <div class="scd-r"><div class="scd-lb">LTA</div><div class="scd-v">LTA-5719230 ✓</div></div>
+      <div class="scd-r"><div class="scd-lb">Coach</div><div class="scd-v">Euan McGinn</div></div>
+      <div class="scd-r"><div class="scd-lb">Club</div><div class="scd-v">Dunblane SC, Stirlingshire</div></div>
+    </div>
+    <button class="btn bt" onclick="nav('s-home');navTab('s-home','bn-home');setDJ('j-dash')">Go to My Dashboard →</button>
+    <div style="height:10px"></div>
+    <button class="btn bg" onclick="goHome()">← Back to Journey Menu</button>
+  </div>
+</div>
+
+<!-- ===== HOME DASHBOARD (TA-154, TA-167) ===== -->
+<div class="sc" id="s-home" style="background:var(--off);">
+  <div style="background:linear-gradient(135deg,var(--navy),var(--navy3));padding:18px 18px 22px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <div>
+        <div style="font-size:.72rem;color:rgba(255,255,255,.45);">Good morning</div>
+        <div style="font-family:var(--fh);font-size:1.1rem;font-weight:800;color:#fff;">Callum Fraser 👋</div>
+      </div>
+      <div style="position:relative;cursor:pointer;" onclick="nav('s-notifs')">
+        <div class="av av-t" style="width:40px;height:40px;font-size:.85rem;">CF</div>
+        <div style="position:absolute;top:-2px;right:-2px;width:14px;height:14px;background:#EF4444;border-radius:50%;border:2px solid var(--navy2);display:flex;align-items:center;justify-content:center;font-size:.5rem;font-weight:700;color:#fff;">3</div>
+      </div>
+    </div>
+    <div class="wtn-c" style="margin:0;">
+      <div class="wtn-lbl">World Tennis Number</div>
+      <div class="wtn-num">16.4</div>
+      <div class="wtn-tr">↑ Improved 0.8 pts this month</div>
+      <div class="wtn-st">
+        <div class="ws"><div class="ws-n">12</div><div class="ws-l">Matches</div></div>
+        <div class="ws"><div class="ws-n">8</div><div class="ws-l">Wins</div></div>
+        <div class="ws"><div class="ws-n">67%</div><div class="ws-l">Win Rate</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="qa" style="margin-top:14px;">
+    <div class="qa-b" onclick="nav('s-clubs')"><div class="qa-ic" style="background:rgba(0,176,155,.1);">🎾</div><div class="qa-lb">Book Court</div></div>
+    <div class="qa-b" onclick="nav('s-discover')"><div class="qa-ic" style="background:rgba(168,204,56,.1);">🔍</div><div class="qa-lb">Find Player</div></div>
+    <div class="qa-b" onclick="nav('s-tournaments')"><div class="qa-ic" style="background:rgba(168,204,56,.1);">🏆</div><div class="qa-lb">Tournaments</div></div>
+    <div class="qa-b" onclick="nav('s-rpe')"><div class="qa-ic" style="background:rgba(0,176,155,.1);">📈</div><div class="qa-lb">Log RPE</div></div>
+  </div>
+  <div class="sec-h"><div class="sec-ht">This Week's Schedule</div><div class="sec-lk" onclick="nav('s-schedule')">Full Term →</div></div>
+  <div class="sess" onclick="nav('s-rpe')"><div class="sess-ic">🎾</div><div class="sess-i"><div class="sess-t">Squad Training — Group A</div><div class="sess-s">Today · 6:00 PM · Dunblane SC, Stirlingshire, Court 3</div></div><div class="bdg bdg-t">Today</div></div>
+  <div class="sess"><div class="sess-ic">💪</div><div class="sess-i"><div class="sess-t">S&amp;C Session — Fitness</div><div class="sess-s">Wed · 7:30 AM · Dunblane Sports Centre, Stirlingshire</div></div><div class="bdg bdg-g">Wed</div></div>
+  <div class="sess" onclick="nav('s-leagues')"><div class="sess-ic">🏅</div><div class="sess-i"><div class="sess-t">Scottish League — Division 2</div><div class="sess-s">Sat · 2:00 PM · Grange LTC, Midlothian</div></div><div class="bdg bdg-l">Sat</div></div>
+  <div class="sec-h"><div class="sec-ht">Wellness Check</div><div class="sec-lk" onclick="nav('s-wellness')">View All →</div></div>
+  <div class="well-grid">
+    <div class="well-c"><div class="well-ic">⚡</div><div class="well-nm" style="color:var(--teal);">7.2</div><div class="well-lb">Energy Level</div><div class="well-bar"><div class="well-fill wf-t" style="width:72%;"></div></div></div>
+    <div class="well-c"><div class="well-ic">😴</div><div class="well-nm" style="color:#7C3AED;">7h 30m</div><div class="well-lb">Sleep Quality</div><div class="well-bar"><div class="well-fill wf-p" style="width:75%;"></div></div></div>
+  </div>
+  <div style="height:12px"></div>
+</div>
+
+<!-- ===== SCHEDULE (TA-154) ===== -->
+<div class="sc" id="s-schedule" style="background:var(--off);">
+  <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">Term Schedule</div></div><span class="bdg bdg-t">Term 3</span></div>
+  <div class="chips"><div class="chip on">All Sessions</div><div class="chip">Court</div><div class="chip">S&amp;C</div><div class="chip">Matches</div></div>
+  <div style="padding:10px 18px 6px;"><div style="font-size:.72rem;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.08em;">Week of 30 June</div></div>
+  <div class="wk-grid" style="margin-bottom:12px;">
+    <div class="wk-day"><div class="wk-dl">M</div><div class="wk-dn">30</div><div class="wk-dot ct"></div></div>
+    <div class="wk-day"><div class="wk-dl">T</div><div class="wk-dn">1</div></div>
+    <div class="wk-day"><div class="wk-dl">W</div><div class="wk-dn">2</div><div class="wk-dot sc"></div></div>
+    <div class="wk-day"><div class="wk-dl">T</div><div class="wk-dn">3</div><div class="wk-dot ct"></div></div>
+    <div class="wk-day"><div class="wk-dl">F</div><div class="wk-dn">4</div></div>
+    <div class="wk-day"><div class="wk-dl">S</div><div class="wk-dn">5</div><div class="wk-dot rs"></div></div>
+    <div class="wk-day"><div class="wk-dl">S</div><div class="wk-dn">6</div></div>
+  </div>
+  <div class="tr-sess"><div class="tr-ic" style="background:rgba(0,176,155,.1);">🎾</div><div class="tr-i"><div class="tr-t">Squad Training — Group A</div><div class="tr-s">Mon 30 Jun · 6:00–7:30 PM · Court 3</div></div><div class="tr-badge"><span class="bdg bdg-t">Court</span></div></div>
+  <div class="tr-sess"><div class="tr-ic" style="background:rgba(168,204,56,.1);">💪</div><div class="tr-i"><div class="tr-t">S&amp;C — Upper Body Strength</div><div class="tr-s">Wed 2 Jul · 7:30–8:30 AM · Gym</div></div><div class="tr-badge"><span class="bdg bdg-l">S&amp;C</span></div></div>
+  <div class="tr-sess"><div class="tr-ic" style="background:rgba(0,176,155,.1);">🎾</div><div class="tr-i"><div class="tr-t">Individual Session — Coach Euan</div><div class="tr-s">Thu 3 Jul · 5:00–6:00 PM · Court 1</div></div><div class="tr-badge"><span class="bdg bdg-t">Court</span></div></div>
+  <div class="tr-sess"><div class="tr-ic" style="background:rgba(234,179,8,.1);">🏅</div><div class="tr-i"><div class="tr-t">Scottish League — Division 2</div><div class="tr-s">Sat 5 Jul · 2:00 PM · Grange LTC, Midlothian</div></div><div class="tr-badge"><span class="bdg bdg-o">Match</span></div></div>
+  <div style="padding:14px 18px 6px;"><div style="font-size:.72rem;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.08em;">Week of 7 July</div></div>
+  <div class="tr-sess"><div class="tr-ic" style="background:rgba(0,176,155,.1);">🎾</div><div class="tr-i"><div class="tr-t">Squad Training — Group A</div><div class="tr-s">Mon 7 Jul · 6:00 PM · Court 3</div></div><div class="tr-badge"><span class="bdg bdg-t">Court</span></div></div>
+  <div class="tr-sess"><div class="tr-ic" style="background:rgba(168,204,56,.1);">💪</div><div class="tr-i"><div class="tr-t">Speed &amp; Agility Drills</div><div class="tr-s">Wed 9 Jul · 7:30 AM · Gym</div></div><div class="tr-badge"><span class="bdg bdg-l">S&amp;C</span></div></div>
+  <div style="height:10px"></div>
+</div>
+
+<!-- ===== DISCOVER / FIND PLAYERS ===== -->
+<div class="sc" id="s-discover" style="background:var(--off);">
+  <div style="background:linear-gradient(135deg,var(--navy),var(--navy3));padding:18px 18px 14px;">
+    <div style="font-family:var(--fh);font-size:1rem;font-weight:800;color:#fff;margin-bottom:10px;">Find Players</div>
+    <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:10px;padding:9px 12px;">
+      <span style="color:rgba(255,255,255,.4);">🔍</span>
+      <span style="font-size:.82rem;color:rgba(255,255,255,.35);">Search players near you…</span>
+    </div>
+  </div>
+  <div class="chips"><div class="chip on">All</div><div class="chip">WTN 14-18</div><div class="chip">Scotland</div><div class="chip">Singles</div><div class="chip">Doubles</div></div>
+  <div class="sec-h"><div class="sec-ht">Suggested Players</div><span class="dbs">🎾 WTN Match</span></div>
+  <div class="pc" onclick="nav('s-player')">
+    <div class="av av-t" style="width:46px;height:46px;font-size:.9rem;flex-shrink:0;">SM</div>
+    <div class="pc-i">
+      <div class="pc-n">Siobhan Murphy</div>
+      <div class="pc-m"><span class="bdg bdg-t" style="margin:0;padding:2px 7px;font-size:.6rem;">WTN 15.8</span><span class="dot"></span>Grange LTC, Midlothian<span class="dot"></span>Singles</div>
+    </div>
+    <div style="text-align:right;flex-shrink:0;"><div style="font-size:.68rem;font-weight:700;color:var(--teal);">95%</div><div style="font-size:.58rem;color:var(--g500);">match</div></div>
+  </div>
+  <div class="pc" onclick="nav('s-player')">
+    <div class="av av-n" style="width:46px;height:46px;font-size:.9rem;flex-shrink:0;">OH</div>
+    <div class="pc-i">
+      <div class="pc-n">Oliver Hewson</div>
+      <div class="pc-m"><span class="bdg bdg-t" style="margin:0;padding:2px 7px;font-size:.6rem;">WTN 16.1</span><span class="dot"></span>Hamilton LTC, South Lanarkshire<span class="dot"></span>Singles</div>
+    </div>
+    <div style="text-align:right;flex-shrink:0;"><div style="font-size:.68rem;font-weight:700;color:var(--teal);">91%</div><div style="font-size:.58rem;color:var(--g500);">match</div></div>
+  </div>
+  <div class="pc">
+    <div class="av av-l" style="width:46px;height:46px;font-size:.9rem;flex-shrink:0;">FS</div>
+    <div class="pc-i">
+      <div class="pc-n">Fiona Stewart</div>
+      <div class="pc-m"><span class="bdg bdg-t" style="margin:0;padding:2px 7px;font-size:.6rem;">WTN 17.2</span><span class="dot"></span>West of Scotland LTC, Lanarkshire<span class="dot"></span>Doubles</div>
+    </div>
+    <div style="text-align:right;flex-shrink:0;"><div style="font-size:.68rem;font-weight:700;color:var(--teal);">88%</div><div style="font-size:.58rem;color:var(--g500);">match</div></div>
+  </div>
+  <div class="sec-h"><div class="sec-ht">Recent Activity</div></div>
+  <div class="mr"><div class="mr-r mr-w">W</div><div class="mr-i"><div class="mr-o">vs. Declan O'Brien</div><div class="mr-s">6-3, 6-4 · Scottish League · 28 Jun</div></div></div>
+  <div class="mr"><div class="mr-r mr-l">L</div><div class="mr-i"><div class="mr-o">vs. Harry Williamson</div><div class="mr-s">4-6, 6-3, 4-6 · Friendly · 21 Jun</div></div></div>
+  <div style="height:10px"></div>
+</div>
+
+<!-- PLAYER PROFILE -->
+<div class="sc" id="s-player" style="background:var(--off);">
+  <div class="ph">
+    <button class="bk" onclick="back()" style="background:rgba(255,255,255,.1);color:#fff;align-self:flex-start;">←</button>
+    <div class="av av-t" style="width:72px;height:72px;font-size:1.6rem;">SM</div>
+    <div class="ph-n">Siobhan Murphy</div>
+    <div class="ph-s">Grange LTC, Midlothian · Surrey</div>
+    <div class="ph-w"><div class="ph-wn">15.8</div><div class="ph-wl">World Tennis Number</div></div>
+    <div class="ph-bds"><span class="bdg bdg-t">Singles</span><span class="bdg bdg-l">Doubles</span><span class="bdg bdg-g">RH</span></div>
+  </div>
+  <div style="display:flex;gap:0;margin:12px 18px;background:var(--white);border-radius:14px;border:1px solid var(--g100);overflow:hidden;">
+    <div style="flex:1;text-align:center;padding:12px;border-right:1px solid var(--g100);"><div style="font-family:var(--fh);font-size:1.1rem;font-weight:800;color:var(--g900);">24</div><div style="font-size:.6rem;color:var(--g500);">Matches</div></div>
+    <div style="flex:1;text-align:center;padding:12px;border-right:1px solid var(--g100);"><div style="font-family:var(--fh);font-size:1.1rem;font-weight:800;color:var(--teal);">67%</div><div style="font-size:.6rem;color:var(--g500);">Win Rate</div></div>
+    <div style="flex:1;text-align:center;padding:12px;"><div style="font-family:var(--fh);font-size:1.1rem;font-weight:800;color:var(--g900);">3</div><div style="font-size:.6rem;color:var(--g500);">Trophies</div></div>
+  </div>
+  <div style="padding:0 18px 10px;"><div style="font-family:var(--fh);font-size:.8rem;font-weight:700;color:var(--g900);margin-bottom:8px;">About</div><div style="font-size:.78rem;color:var(--g500);line-height:1.6;">Competitive player, been playing since age 8. Available weekends and Tuesday evenings. Looking for singles practice partners in Central Scotland.</div></div>
+  <div style="padding:0 18px 16px;display:flex;gap:10px;">
+    <button class="btn bt" onclick="nav('s-match-sent')" style="flex:1;">Request Match 🎾</button>
+    <button class="btn bg" style="flex:1;">Message 💬</button>
+  </div>
+</div>
+
+<!-- MATCH SENT -->
+<div class="sc" id="s-match-sent">
+  <div class="suc" style="min-height:100%;padding-top:60px;">
+    <div class="suc-ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="suc-t">Match Request Sent! 🎾</div>
+    <div class="suc-s">Sarah will be notified. You'll both receive a push notification when she responds.</div>
+    <div class="suc-cd">
+      <div class="scd-r"><div class="scd-lb">Opponent</div><div class="scd-v">Siobhan Murphy (WTN 15.8)</div></div>
+      <div class="scd-r"><div class="scd-lb">Format</div><div class="scd-v">Singles • Best of 3</div></div>
+      <div class="scd-r"><div class="scd-lb">Location</div><div class="scd-v">Dunblane SC, Stirlingshire</div></div>
+      <div class="scd-r"><div class="scd-lb">Status</div><div class="scd-v" style="color:#F59E0B;">⏳ Awaiting Response</div></div>
+    </div>
+    <button class="btn bg" onclick="goHome()">← Journey Menu</button>
+  </div>
+</div>
+
+
+<!-- ===== CLUB SELECTOR (TA-162) ===== -->
+<div class="sc" id="s-clubs" style="background:var(--off);">
+  <div style="background:linear-gradient(135deg,var(--navy),var(--navy3));padding:18px 18px 14px;">
+    <button class="bk" onclick="back()" style="background:rgba(255,255,255,.1);color:#fff;margin-bottom:12px;">←</button>
+    <div style="font-family:var(--fh);font-size:1rem;font-weight:800;color:#fff;margin-bottom:4px;">Select a Club</div>
+    <div style="font-size:.72rem;color:rgba(255,255,255,.4);">Registered clubs near you</div>
+  </div>
+  <div style="padding:10px 18px 6px;font-size:.7rem;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.08em;">Stirlingshire &amp; Central Scotland</div>
+  <div class="club-card" onclick="nav('s-courts')">
+    <div class="club-ic">🎾</div>
+    <div class="club-i">
+      <div class="club-n">Dunblane Sports Club</div>
+      <div class="club-loc">📍 High Street, Dunblane · Stirlingshire</div>
+      <div class="club-m"><span class="bdg bdg-t" style="font-size:.58rem;">6 Courts</span><span class="bdg bdg-g" style="font-size:.58rem;">Member</span><span class="bdg bdg-l" style="font-size:.58rem;">Indoor Available</span></div>
+    </div>
+    <div style="font-size:.7rem;font-weight:700;color:var(--teal);">→</div>
+  </div>
+  <div class="club-card" onclick="nav('s-courts')">
+    <div class="club-ic">🏟</div>
+    <div class="club-i">
+      <div class="club-n">Grange LTC</div>
+      <div class="club-loc">📍 Stockbridge, Edinburgh · Midlothian</div>
+      <div class="club-m"><span class="bdg bdg-t" style="font-size:.58rem;">8 Courts</span><span class="bdg bdg-n" style="font-size:.58rem;">Guest</span><span class="bdg bdg-l" style="font-size:.58rem;">Grass &amp; Hard</span></div>
+    </div>
+    <div style="font-size:.7rem;font-weight:700;color:var(--teal);">→</div>
+  </div>
+  <div class="club-card" onclick="nav('s-courts')">
+    <div class="club-ic">🎾</div>
+    <div class="club-i">
+      <div class="club-n">Hamilton LTC</div>
+      <div class="club-loc">📍 Burnbank Road, Hamilton · South Lanarkshire</div>
+      <div class="club-m"><span class="bdg bdg-t" style="font-size:.58rem;">4 Courts</span><span class="bdg bdg-n" style="font-size:.58rem;">Guest £8</span></div>
+    </div>
+    <div style="font-size:.7rem;font-weight:700;color:var(--teal);">→</div>
+  </div>
+  <div class="club-card" onclick="nav('s-courts')">
+    <div class="club-ic">🏅</div>
+    <div class="club-i">
+      <div class="club-n">West of Scotland LTC</div>
+      <div class="club-loc">📍 Bearsden, Glasgow · Lanarkshire</div>
+      <div class="club-m"><span class="bdg bdg-t" style="font-size:.58rem;">10 Courts</span><span class="bdg bdg-n" style="font-size:.58rem;">Guest £10</span><span class="bdg bdg-l" style="font-size:.58rem;">Floodlit</span></div>
+    </div>
+    <div style="font-size:.7rem;font-weight:700;color:var(--teal);">→</div>
+  </div>
+  <div class="club-card" onclick="nav('s-courts')">
+    <div class="club-ic">🎾</div>
+    <div class="club-i">
+      <div class="club-n">Murrayfield LTC</div>
+      <div class="club-loc">📍 Murrayfield, Edinburgh · Midlothian</div>
+      <div class="club-m"><span class="bdg bdg-t" style="font-size:.58rem;">5 Courts</span><span class="bdg bdg-g" style="font-size:.58rem;">Member</span></div>
+    </div>
+    <div style="font-size:.7rem;font-weight:700;color:var(--teal);">→</div>
+  </div>
+  <div style="height:14px"></div>
+</div>
+
+<!-- ===== COURT BOOKINGS (TA-162) ===== -->
+<div class="sc" id="s-courts" style="background:var(--off);">
+  <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">Book a Court</div></div><span class="bdg bdg-t">Dunblane SC, Stirlingshire</span></div>
+  <div style="padding:12px 18px 6px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;">
+    <div style="flex-shrink:0;padding:6px 14px;border-radius:50px;background:var(--teal);color:#fff;font-size:.75rem;font-weight:600;">Today</div>
+    <div style="flex-shrink:0;padding:6px 14px;border-radius:50px;border:1.5px solid var(--g100);background:var(--white);font-size:.75rem;font-weight:600;color:var(--g500);">Tue 1 Jul</div>
+    <div style="flex-shrink:0;padding:6px 14px;border-radius:50px;border:1.5px solid var(--g100);background:var(--white);font-size:.75rem;font-weight:600;color:var(--g500);">Wed 2 Jul</div>
+    <div style="flex-shrink:0;padding:6px 14px;border-radius:50px;border:1.5px solid var(--g100);background:var(--white);font-size:.75rem;font-weight:600;color:var(--g500);">Thu 3 Jul</div>
+  </div>
+  <div style="padding:10px 18px 6px;"><div style="display:flex;gap:8px;"><div style="font-size:.7rem;font-weight:600;color:var(--g500);">Time</div><div style="flex:1;text-align:center;font-size:.7rem;font-weight:600;color:var(--g500);">Court 1</div><div style="flex:1;text-align:center;font-size:.7rem;font-weight:600;color:var(--g500);">Court 2</div><div style="flex:1;text-align:center;font-size:.7rem;font-weight:600;color:var(--g500);">Court 3</div></div></div>
+  <div class="crt-grid">
+    <div class="crt-row"><div class="crt-time">4:00 PM</div><div class="crt-slot tk">Booked</div><div class="crt-slot av" onclick="nav('s-court-booked')">Free</div><div class="crt-slot av" onclick="nav('s-court-booked')">Free</div></div>
+    <div class="crt-row"><div class="crt-time">4:30 PM</div><div class="crt-slot av" onclick="nav('s-court-booked')">Free</div><div class="crt-slot tk">Booked</div><div class="crt-slot av" onclick="nav('s-court-booked')">Free</div></div>
+    <div class="crt-row"><div class="crt-time">5:00 PM</div><div class="crt-slot av" onclick="nav('s-court-booked')">Free</div><div class="crt-slot av" onclick="nav('s-court-booked')">Free</div><div class="crt-slot tk">Squad</div></div>
+    <div class="crt-row"><div class="crt-time">5:30 PM</div><div class="crt-slot tk">Booked</div><div class="crt-slot tk">Booked</div><div class="crt-slot tk">Squad</div></div>
+    <div class="crt-row"><div class="crt-time">6:00 PM</div><div class="crt-slot tk">Squad</div><div class="crt-slot av" onclick="nav('s-court-booked')">Free</div><div class="crt-slot av" onclick="nav('s-court-booked')">Free</div></div>
+    <div class="crt-row"><div class="crt-time">6:30 PM</div><div class="crt-slot av" onclick="nav('s-court-booked')">Free</div><div class="crt-slot av" onclick="nav('s-court-booked')">Free</div><div class="crt-slot tk">Booked</div></div>
+    <div class="crt-row"><div class="crt-time">7:00 PM</div><div class="crt-slot av sel">Selected</div><div class="crt-slot tk">Booked</div><div class="crt-slot av" onclick="nav('s-court-booked')">Free</div></div>
+    <div class="crt-row"><div class="crt-time">7:30 PM</div><div class="crt-slot av" onclick="nav('s-court-booked')">Free</div><div class="crt-slot av" onclick="nav('s-court-booked')">Free</div><div class="crt-slot tk">Booked</div></div>
+  </div>
+  <div style="padding:14px 18px 20px;"><button class="btn bt" onclick="nav('s-court-booked')">Confirm Booking — £6.50</button></div>
+</div>
+
+<div class="sc" id="s-court-booked">
+  <div class="suc" style="min-height:100%;padding-top:60px;">
+    <div class="suc-ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="suc-t">Court Booked! 🎾</div>
+    <div class="suc-s">You'll receive a push notification 30 minutes before your slot.</div>
+    <div class="suc-cd">
+      <div class="scd-r"><div class="scd-lb">Club</div><div class="scd-v">Dunblane Sports Club, Stirlingshire</div></div>
+      <div class="scd-r"><div class="scd-lb">Court</div><div class="scd-v">Court 1 (Hard)</div></div>
+      <div class="scd-r"><div class="scd-lb">Date</div><div class="scd-v">Mon 30 June, 7:00–7:30 PM</div></div>
+      <div class="scd-r"><div class="scd-lb">Cost</div><div class="scd-v">£6.50 (member rate)</div></div>
+      <div class="scd-r"><div class="scd-lb">Ref</div><div class="scd-v"><span class="ref">DNBL-4829K</span></div></div>
+    </div>
+    <button class="btn bg" onclick="goHome()">← Journey Menu</button>
+  </div>
+</div>
+
+<!-- ===== COMPETE: TOURNAMENTS (TA-157) ===== -->
+<div class="sc" id="s-tournaments" style="background:var(--off);">
+  <div style="background:linear-gradient(135deg,var(--navy),var(--navy3));padding:18px 18px 14px;">
+    <div style="font-family:var(--fh);font-size:1rem;font-weight:800;color:#fff;margin-bottom:4px;">Compete</div>
+    <div style="font-size:.72rem;color:rgba(255,255,255,.4);">Tournaments · Leagues · BUCS</div>
+  </div>
+  <div class="chips"><div class="chip on">Tournaments</div><div class="chip" onclick="nav('s-leagues')">Leagues</div><div class="chip" onclick="nav('s-bucs')">BUCS</div></div>
+  <div style="padding:10px 18px 4px;display:flex;align-items:center;justify-content:space-between;"><div style="font-size:.72rem;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.08em;">LTA Registered Events</div><div class="dbs">🏛 LTA Live</div></div>
+  <div class="tc" onclick="nav('s-tournament')">
+    <div class="tc-t">
+      <div style="width:38px;height:38px;background:rgba(0,176,155,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">🏆</div>
+      <div class="tc-i"><div class="tc-n">Scottish Open 2025</div><div class="tc-m">🗓 12–13 Jul · Dunblane SC, Stirlingshire · Grade 4</div><div class="tc-m">👤 Singles &amp; Doubles</div></div>
+    </div>
+    <div class="tc-b"><div class="tc-p">Entry fee: £28 · 48 players</div><div class="gb g3">Open</div></div>
+  </div>
+  <div class="tc" onclick="nav('s-tournament')">
+    <div class="tc-t">
+      <div style="width:38px;height:38px;background:rgba(168,204,56,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">🥇</div>
+      <div class="tc-i"><div class="tc-n">Kingston Junior Open</div><div class="tc-m">🗓 19–20 Jul · Hamilton LTC, South Lanarkshire · Grade 5</div><div class="tc-m">👤 U18 Singles</div></div>
+    </div>
+    <div class="tc-b"><div class="tc-p">Entry fee: £18 · 32 players</div><div class="gb g4">Entries Open</div></div>
+  </div>
+  <div class="tc">
+    <div class="tc-t">
+      <div style="width:38px;height:38px;background:rgba(234,179,8,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">🎾</div>
+      <div class="tc-i"><div class="tc-n">Central Scotland Club Champs</div><div class="tc-m">🗓 26–27 Jul · Multiple venues · Grade 5</div><div class="tc-m">👤 Open Singles</div></div>
+    </div>
+    <div class="tc-b"><div class="tc-p">Entry fee: £22 · 64 players</div><div class="gb g5" style="background:#dc2626;color:#fff;font-weight:800;animation:pulse-red 1.5s infinite;">⚠ Closing Soon</div></div>
+  </div>
+  <div style="height:10px"></div>
+</div>
+
+<div class="sc" id="s-tournament" style="background:var(--off);">
+  <div style="background:linear-gradient(135deg,var(--navy),var(--navy3));padding:18px 18px 20px;">
+    <button class="bk" onclick="back()" style="background:rgba(255,255,255,.1);color:#fff;margin-bottom:12px;">←</button>
+    <div style="font-family:var(--fh);font-size:1.1rem;font-weight:800;color:#fff;">Scottish Open 2025</div>
+    <div style="font-size:.72rem;color:rgba(255,255,255,.45);margin-top:4px;">Dunblane SC, Stirlingshire · 12–13 July · Grade 4</div>
+    <div style="display:flex;gap:6px;margin-top:10px;"><span class="bdg bdg-t">LTA Registered</span><span class="bdg bdg-l">Grade 4</span><span class="bdg bdg-o">48 Entered</span></div>
+  </div>
+  <div class="ir"><div class="ir-l">Format</div><div class="ir-v">Singles • Draw of 32</div></div>
+  <div class="ir"><div class="ir-l">Prize</div><div class="ir-v">Trophy + LTA Ranking Points</div></div>
+  <div class="ir"><div class="ir-l">Surface</div><div class="ir-v">Hard Court (Indoor)</div></div>
+  <div class="ir"><div class="ir-l">Ball</div><div class="ir-v">Wilson US Open</div></div>
+  <div class="ir"><div class="ir-l">WTN Range</div><div class="ir-v">12.0 – 20.0</div></div>
+  <div class="ir"><div class="ir-l">Entry Fee</div><div class="ir-v">£28.00</div></div>
+  <div style="padding:14px 18px;"><div style="font-family:var(--fh);font-size:.82rem;font-weight:700;color:var(--g900);margin-bottom:8px;">Schedule</div><div style="font-size:.78rem;color:var(--g500);line-height:1.7;">Sat 12 Jul — R1 &amp; R2 from 9:00 AM<br/>Sun 13 Jul — QF, SF &amp; Final from 10:00 AM</div></div>
+  <div style="padding:0 18px 20px;"><button class="btn bt" onclick="nav('s-entered')">Enter Tournament — £28.00</button></div>
+</div>
+
+<div class="sc" id="s-entered">
+  <div class="suc" style="min-height:100%;padding-top:60px;">
+    <div class="suc-ic lime"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="suc-t">Entry Confirmed! 🏆</div>
+    <div class="suc-s">Good luck at the Scottish Open 2025. You'll receive your draw and schedule via push notification.</div>
+    <div class="suc-cd">
+      <div class="scd-r"><div class="scd-lb">Tournament</div><div class="scd-v">Scottish Open 2025</div></div>
+      <div class="scd-r"><div class="scd-lb">Your WTN</div><div class="scd-v">16.4</div></div>
+      <div class="scd-r"><div class="scd-lb">Seeding</div><div class="scd-v">Draw pending</div></div>
+      <div class="scd-r"><div class="scd-lb">Entry No.</div><div class="scd-v"><span class="ref">SCOT25-0041</span></div></div>
+    </div>
+    <button class="btn bg" onclick="goHome()">← Journey Menu</button>
+  </div>
+</div>
+
+<!-- ===== LEAGUES (TA-163) ===== -->
+<div class="sc" id="s-leagues" style="background:var(--off);">
+  <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">League Tracker</div></div><span class="bdg bdg-t">Live</span></div>
+  <div class="chips"><div class="chip on">My Leagues</div><div class="chip">Fixtures</div><div class="chip">Results</div><div class="chip">Standings</div></div>
+  <div class="sec-h"><div class="sec-ht">Scottish Men's Division 2</div><div class="sec-lk">2024/25</div></div>
+  <div style="padding:0 18px;margin-bottom:12px;background:var(--white);border:1px solid var(--g100);border-radius:14px;overflow:hidden;margin:0 18px 12px;">
+    <div style="display:flex;padding:8px 12px;background:var(--g50);border-bottom:1px solid var(--g100);">
+      <div style="width:20px;font-size:.65rem;font-weight:700;color:var(--g500);">#</div>
+      <div style="flex:1;font-size:.65rem;font-weight:700;color:var(--g500);">Team</div>
+      <div style="width:24px;text-align:center;font-size:.65rem;font-weight:700;color:var(--g500);">P</div>
+      <div style="width:24px;text-align:center;font-size:.65rem;font-weight:700;color:var(--teal);">W</div>
+      <div style="width:24px;text-align:center;font-size:.65rem;font-weight:700;color:#EF4444;">L</div>
+      <div style="width:28px;text-align:center;font-size:.65rem;font-weight:700;color:var(--g500);">Pts</div>
+    </div>
+    <div class="lg-row"><div class="lg-pos">1</div><div class="lg-n">Grange LTC, Midlothian A</div><div class="lg-s"><div class="lgs-g">8</div><div class="lgs-w">7</div><div class="lgs-l">1</div><div style="color:var(--g900);font-weight:700;font-size:.75rem;">21</div></div></div>
+    <div class="lg-row"><div class="lg-pos">2</div><div class="lg-n">West of Scotland LTC, Lanarkshire B</div><div class="lg-s"><div class="lgs-g">8</div><div class="lgs-w">6</div><div class="lgs-l">2</div><div style="color:var(--g900);font-weight:700;font-size:.75rem;">18</div></div></div>
+    <div class="lg-row" style="background:rgba(0,176,155,.04);"><div class="lg-pos my">3</div><div class="lg-n my">Dunblane SC, Stirlingshire A ★</div><div class="lg-s"><div class="lgs-g">7</div><div class="lgs-w" style="color:var(--teal);">5</div><div class="lgs-l">2</div><div style="color:var(--teal);font-weight:700;font-size:.75rem;">15</div></div></div>
+    <div class="lg-row"><div class="lg-pos">4</div><div class="lg-n">Hamilton LTC, South Lanarkshire A</div><div class="lg-s"><div class="lgs-g">7</div><div class="lgs-w">4</div><div class="lgs-l">3</div><div style="color:var(--g900);font-weight:700;font-size:.75rem;">12</div></div></div>
+    <div class="lg-row"><div class="lg-pos">5</div><div class="lg-n">Murrayfield LTC, Midlothian</div><div class="lg-s"><div class="lgs-g">8</div><div class="lgs-w">2</div><div class="lgs-l">6</div><div style="color:var(--g900);font-weight:700;font-size:.75rem;">6</div></div></div>
+  </div>
+  <div class="sec-h"><div class="sec-ht">My Recent Results</div></div>
+  <div class="mr"><div class="mr-r mr-w">W</div><div class="mr-i"><div class="mr-o">Dunblane SC, Stirlingshire A vs Hamilton LTC, South Lanarkshire</div><div class="mr-s">6-4, 7-5 · Home · 28 Jun</div></div></div>
+  <div class="mr"><div class="mr-r mr-w">W</div><div class="mr-i"><div class="mr-o">Dunblane SC, Stirlingshire A vs Roehampton</div><div class="mr-s">6-2, 6-3 · Away · 21 Jun</div></div></div>
+  <div class="mr"><div class="mr-r mr-l">L</div><div class="mr-i"><div class="mr-o">Dunblane SC, Stirlingshire A vs Grange LTC A</div><div class="mr-s">3-6, 5-7 · Home · 14 Jun</div></div></div>
+  <div class="sec-h"><div class="sec-ht">Next Fixture</div></div>
+  <div class="sess" style="margin:0 18px 18px;"><div class="sess-ic">🏅</div><div class="sess-i"><div class="sess-t">vs West of Scotland LTC, Lanarkshire B</div><div class="sess-s">Sat 5 Jul · 2:00 PM · Lanarkshire (Away)</div></div><div class="bdg bdg-o">Upcoming</div></div>
+</div>
+
+<!-- ===== BUCS (TA-164) ===== -->
+<div class="sc" id="s-bucs" style="background:var(--off);">
+  <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">BUCS Tennis</div></div><span class="bdg bdg-n">Uni Sport</span></div>
+  <div style="background:linear-gradient(135deg,#1a3a6b,#0a1628);margin:10px 18px;border-radius:14px;padding:16px;color:#fff;">
+    <div style="font-size:.65rem;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;">British University &amp; College Sport</div>
+    <div style="font-family:var(--fh);font-size:1rem;font-weight:800;margin-bottom:2px;">University of Stirling</div>
+    <div style="font-size:.72rem;color:rgba(255,255,255,.4);">BUCS Tennis — Mixed Team · Div 1 South</div>
+    <div style="display:flex;gap:8px;margin-top:10px;"><span class="bdg" style="background:rgba(168,204,56,.15);color:var(--lime);">2nd in Division</span><span class="bdg" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);">6 Fixtures</span></div>
+  </div>
+  <div class="sec-h"><div class="sec-ht">Upcoming BUCS Fixtures</div></div>
+  <div class="sess"><div class="sess-ic">🎓</div><div class="sess-i"><div class="sess-t">Univ of Surrey vs Imperial</div><div class="sess-s">Wed 2 Jul · 2:00 PM · Oriam Sports Centre, Midlothian</div></div><div class="bdg bdg-t">Home</div></div>
+  <div class="sess"><div class="sess-ic">🎓</div><div class="sess-i"><div class="sess-t">Univ of Surrey vs King's</div><div class="sess-s">Wed 9 Jul · 2:00 PM · Away</div></div><div class="bdg bdg-g">Away</div></div>
+  <div class="sec-h"><div class="sec-ht">Live Stream 📺</div></div>
+  <div style="margin:0 18px 10px;background:var(--navy);border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px;cursor:pointer;">
+    <div style="width:44px;height:44px;background:rgba(0,176,155,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">📺</div>
+    <div><div style="font-family:var(--fh);font-size:.85rem;font-weight:700;color:#fff;">BUCS Live — Live Now</div><div style="font-size:.7rem;color:rgba(255,255,255,.4);margin-top:3px;">UCL vs Bath · BUCS Finals Day</div></div>
+    <div class="bdg bdg-r" style="flex-shrink:0;margin-left:auto;">● LIVE</div>
+  </div>
+  <div style="height:10px"></div>
+</div>
+
+<!-- ===== COACHES (existing journeys reimplemented) ===== -->
+<div class="sc" id="s-coaches" style="background:var(--off);">
+  <div style="background:linear-gradient(135deg,var(--navy),var(--navy3));padding:18px 18px 14px;">
+    <div style="font-family:var(--fh);font-size:1rem;font-weight:800;color:#fff;margin-bottom:10px;">Find a Coach</div>
+    <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:10px;padding:9px 12px;">
+      <span style="color:rgba(255,255,255,.4);">🔍</span><span style="font-size:.82rem;color:rgba(255,255,255,.35);">Search coaches…</span>
+    </div>
+  </div>
+  <div class="chips"><div class="chip on">All</div><div class="chip">LTA Licensed</div><div class="chip">Scotland</div><div class="chip">Juniors</div></div>
+  <div class="cc" onclick="nav('s-coach')">
+    <div class="av av-t" style="width:50px;height:50px;font-size:1rem;flex-shrink:0;">EM</div>
+    <div class="cc-i">
+      <div class="cc-n">Euan McGinn <span class="bdg bdg-t" style="font-size:.58rem;">LTA Level 3</span></div>
+      <div class="cc-q">Dunblane SC, Stirlingshire · Specialises in Junior &amp; Senior Performance</div>
+      <div class="cc-st">★★★★★ 4.9 (47 reviews)</div>
+      <div class="cc-pr">£55/hr individual · £22/hr group</div>
+    </div>
+  </div>
+  <div class="cc" onclick="nav('s-coach')">
+    <div class="av av-n" style="width:50px;height:50px;font-size:1rem;flex-shrink:0;">LB</div>
+    <div class="cc-i">
+      <div class="cc-n">Liam Brennan <span class="bdg bdg-l" style="font-size:.58rem;">LTA Level 4</span></div>
+      <div class="cc-q">Grange LTC, Midlothian · Former ATP Tour competitor</div>
+      <div class="cc-st">★★★★★ 5.0 (28 reviews)</div>
+      <div class="cc-pr">£80/hr individual · £30/hr group</div>
+    </div>
+  </div>
+  <div class="cc">
+    <div class="av av-p" style="width:50px;height:50px;font-size:1rem;flex-shrink:0;">CR</div>
+    <div class="cc-i">
+      <div class="cc-n">Catriona Reid <span class="bdg bdg-t" style="font-size:.58rem;">LTA Level 3</span></div>
+      <div class="cc-q">Hamilton LTC, South Lanarkshire · Junior specialist, U10–U18</div>
+      <div class="cc-st">★★★★☆ 4.7 (33 reviews)</div>
+      <div class="cc-pr">£45/hr individual · £18/hr group</div>
+    </div>
+  </div>
+  <div style="height:10px"></div>
+</div>
+
+<div class="sc" id="s-coach" style="background:var(--off);">
+  <div class="ph">
+    <button class="bk" onclick="back()" style="background:rgba(255,255,255,.1);color:#fff;align-self:flex-start;">←</button>
+    <div class="av av-t" style="width:72px;height:72px;font-size:1.6rem;">EM</div>
+    <div class="ph-n">Euan McGinn</div>
+    <div class="ph-s">Head Coach · Dunblane Sports Club, Stirlingshire</div>
+    <div class="ph-bds"><span class="bdg bdg-t">LTA Level 3</span><span class="bdg bdg-l">DBS Checked</span><span class="bdg bdg-g">First Aid</span></div>
+    <div style="display:flex;gap:12px;margin-top:10px;position:relative;z-index:1;">
+      <div style="text-align:center;"><div style="font-family:var(--fh);font-size:1.1rem;font-weight:800;color:#fff;">4.9</div><div style="font-size:.6rem;color:rgba(255,255,255,.4);">Rating</div></div>
+      <div style="text-align:center;"><div style="font-family:var(--fh);font-size:1.1rem;font-weight:800;color:var(--lime);">47</div><div style="font-size:.6rem;color:rgba(255,255,255,.4);">Reviews</div></div>
+      <div style="text-align:center;"><div style="font-family:var(--fh);font-size:1.1rem;font-weight:800;color:#fff;">8yr</div><div style="font-size:.6rem;color:rgba(255,255,255,.4);">Experience</div></div>
+    </div>
+  </div>
+  <div style="padding:14px 18px 10px;"><div style="font-family:var(--fh);font-size:.82rem;font-weight:700;color:var(--g900);margin-bottom:6px;">About Euan</div><div style="font-size:.78rem;color:var(--g500);line-height:1.6;">LTA Level 3 coach with 8 years experience coaching juniors and adults from club level to county. Specialises in technical groundstroke development and match tactics.</div></div>
+  <div class="ir"><div class="ir-l">Rate</div><div class="ir-v">£55/hr individual · £22/hr group</div></div>
+  <div class="ir"><div class="ir-l">Location</div><div class="ir-v">Dunblane SC, Stirlingshire (+ home visits)</div></div>
+  <div class="ir"><div class="ir-l">Availability</div><div class="ir-v">Mon–Sat from 5 PM; Sundays all day</div></div>
+  <div style="padding:0 18px 8px;margin-top:10px;"><div style="font-family:var(--fh);font-size:.82rem;font-weight:700;color:var(--g900);margin-bottom:8px;">Available Slots</div></div>
+  <div style="padding:0 18px;display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;">
+    <div style="padding:8px 12px;border-radius:9px;border:1.5px solid var(--teal);background:rgba(0,176,155,.06);font-size:.73rem;font-weight:600;color:var(--teal);cursor:pointer;">Mon 5:00 PM</div>
+    <div style="padding:8px 12px;border-radius:9px;border:1.5px solid var(--g100);font-size:.73rem;font-weight:600;color:var(--g500);">Tue 6:00 PM</div>
+    <div style="padding:8px 12px;border-radius:9px;border:1.5px solid var(--g100);font-size:.73rem;font-weight:600;color:var(--g500);">Thu 5:00 PM</div>
+    <div style="padding:8px 12px;border-radius:9px;border:1.5px solid var(--g100);font-size:.73rem;font-weight:600;color:var(--g500);">Sat 10:00 AM</div>
+  </div>
+  <div style="padding:0 18px 20px;"><button class="btn bt" onclick="nav('s-booked')">Book Session — Mon 5:00 PM</button></div>
+</div>
+
+<div class="sc" id="s-booked">
+  <div class="suc" style="min-height:100%;padding-top:60px;">
+    <div class="suc-ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="suc-t">Session Booked! 🎾</div>
+    <div class="suc-s">Euan has been notified. You'll receive a push reminder 1 hour before the session.</div>
+    <div class="suc-cd">
+      <div class="scd-r"><div class="scd-lb">Coach</div><div class="scd-v">Euan McGinn (LTA L3)</div></div>
+      <div class="scd-r"><div class="scd-lb">Date</div><div class="scd-v">Mon 30 Jun · 5:00–6:00 PM</div></div>
+      <div class="scd-r"><div class="scd-lb">Location</div><div class="scd-v">Dunblane SC, Stirlingshire, Court 1</div></div>
+      <div class="scd-r"><div class="scd-lb">Cost</div><div class="scd-v">£55.00</div></div>
+      <div class="scd-r"><div class="scd-lb">Ref</div><div class="scd-v"><span class="ref">EM-30JUN-001</span></div></div>
+    </div>
+    <button class="btn bg" onclick="goHome()">← Journey Menu</button>
+  </div>
+</div>
+
+<!-- ===== PERFORMANCE: RPE (TA-152) ===== -->
+<div class="sc" id="s-rpe" style="background:var(--off);">
+  <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">Session RPE</div></div><span class="bdg bdg-t">TA-152</span></div>
+  <div style="padding:20px 18px 10px;text-align:center;">
+    <div style="font-size:.78rem;color:var(--g500);margin-bottom:4px;">Rate of Perceived Exertion</div>
+    <div style="font-size:.82rem;font-weight:600;color:var(--g700);margin-bottom:18px;">Squad Training — Mon 30 Jun</div>
+  </div>
+  <div class="rpe-wrap">
+    <div class="rpe-num" id="rpe-display">7</div>
+    <div class="rpe-emoji" id="rpe-emoji">😤</div>
+    <div class="rpe-lbl" id="rpe-label">Hard</div>
+    <input type="range" class="rpe-slider" min="1" max="10" value="7" oninput="updateRPE(this.value)" id="rpe-slider"/>
+    <div class="rpe-scale"><span>1 Rest</span><span>5 Moderate</span><span>10 Max</span></div>
+  </div>
+  <div style="margin:16px 18px;background:var(--white);border-radius:14px;border:1px solid var(--g100);padding:14px;">
+    <div style="font-size:.75rem;font-weight:600;color:var(--g700);margin-bottom:8px;">Session Notes (optional)</div>
+    <div style="font-size:.8rem;color:var(--g500);line-height:1.6;font-style:italic;">"Good serve practice. Backhand still inconsistent under pressure."</div>
+  </div>
+  <div style="padding:4px 18px;font-size:.72rem;color:var(--g500);text-align:center;">Your coach will review and confirm your RPE rating</div>
+  <div style="padding:14px 18px 20px;"><button class="btn bt" onclick="nav('s-rpe-done')">Submit RPE Rating →</button></div>
+</div>
+
+<div class="sc" id="s-rpe-done">
+  <div class="suc" style="min-height:100%;padding-top:60px;">
+    <div class="suc-ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="suc-t">RPE Logged! 📈</div>
+    <div class="suc-s">Euan has been notified to review your rating. She'll confirm or adjust after your session debrief.</div>
+    <div class="suc-cd">
+      <div class="scd-r"><div class="scd-lb">Session</div><div class="scd-v">Squad Training · Mon 30 Jun</div></div>
+      <div class="scd-r"><div class="scd-lb">Your RPE</div><div class="scd-v" style="color:var(--teal);font-family:var(--fh);font-weight:800;font-size:1.1rem;">7 / 10</div></div>
+      <div class="scd-r"><div class="scd-lb">Coach</div><div class="scd-v" style="color:#F59E0B;">⏳ Pending Euan's confirmation</div></div>
+      <div class="scd-r"><div class="scd-lb">Trend</div><div class="scd-v">↑ Avg 6.4 this week</div></div>
+    </div>
+    <button class="btn bt" onclick="nav('s-wellness')">View Wellness Dashboard →</button>
+    <div style="height:8px"></div>
+    <button class="btn bg" onclick="goHome()">← Journey Menu</button>
+  </div>
+</div>
+
+<!-- ===== WELLNESS (TA-182) ===== -->
+<div class="sc" id="s-wellness" style="background:var(--off);">
+  <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">Wellness Monitor</div></div><span class="bdg bdg-t">Today</span></div>
+  <div style="padding:12px 18px 6px;font-size:.72rem;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.08em;">Mon 30 June · Week 26</div>
+  <div class="well-grid" style="margin-bottom:12px;">
+    <div class="well-c"><div class="well-ic">⚡</div><div class="well-nm" style="color:var(--teal);">7.2</div><div class="well-lb">Energy Level</div><div class="well-bar"><div class="well-fill wf-t" style="width:72%;"></div></div></div>
+    <div class="well-c"><div class="well-ic">🥱</div><div class="well-nm" style="color:#EF4444;">6.8</div><div class="well-lb">Fatigue</div><div class="well-bar"><div class="well-fill wf-r" style="width:68%;"></div></div></div>
+    <div class="well-c"><div class="well-ic">😴</div><div class="well-nm" style="color:#7C3AED;">7h 30m</div><div class="well-lb">Sleep Quality</div><div class="well-bar"><div class="well-fill wf-p" style="width:75%;"></div></div></div>
+    <div class="well-c"><div class="well-ic">💪</div><div class="well-nm" style="color:var(--limed);">3 / 10</div><div class="well-lb">Muscle Soreness</div><div class="well-bar"><div class="well-fill wf-l" style="width:30%;"></div></div></div>
+  </div>
+  <div class="sec-h"><div class="sec-ht">RPE This Week</div><span class="dbs">Supersets TA-175</span></div>
+  <div style="margin:0 18px 12px;background:var(--white);border-radius:14px;border:1px solid var(--g100);padding:14px;">
+    <div style="display:flex;align-items:flex-end;gap:8px;height:60px;margin-bottom:8px;">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="flex:1;background:var(--g100);width:100%;border-radius:3px;display:flex;flex-direction:column;justify-content:flex-end;"><div style="background:var(--teal);height:50%;border-radius:3px;"></div></div><div style="font-size:.58rem;color:var(--g500);">M</div></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="flex:1;background:var(--g100);width:100%;border-radius:3px;display:flex;flex-direction:column;justify-content:flex-end;"><div style="background:var(--g300);height:20%;border-radius:3px;"></div></div><div style="font-size:.58rem;color:var(--g500);">T</div></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="flex:1;background:var(--g100);width:100%;border-radius:3px;display:flex;flex-direction:column;justify-content:flex-end;"><div style="background:var(--lime);height:80%;border-radius:3px;"></div></div><div style="font-size:.58rem;color:var(--g500);">W</div></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="flex:1;background:var(--g100);width:100%;border-radius:3px;display:flex;flex-direction:column;justify-content:flex-end;"><div style="background:var(--teal);height:60%;border-radius:3px;"></div></div><div style="font-size:.58rem;color:var(--g500);">T</div></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="flex:1;background:var(--g100);width:100%;border-radius:3px;display:flex;flex-direction:column;justify-content:flex-end;"><div style="background:var(--g300);height:30%;border-radius:3px;"></div></div><div style="font-size:.58rem;color:var(--g500);">F</div></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="flex:1;background:var(--g100);width:100%;border-radius:3px;display:flex;flex-direction:column;justify-content:flex-end;"><div style="background:#EF4444;height:90%;border-radius:3px;"></div></div><div style="font-size:.58rem;color:var(--g500);">S</div></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div style="flex:1;background:var(--g100);width:100%;border-radius:3px;display:flex;flex-direction:column;justify-content:flex-end;"><div style="background:var(--g300);height:10%;border-radius:3px;"></div></div><div style="font-size:.58rem;color:var(--g500);">S</div></div>
+    </div>
+    <div style="font-size:.7rem;color:var(--g500);">Weekly load: <strong style="color:var(--g900);">64 RPE pts</strong> · Avg: <strong style="color:var(--teal);">6.4/session</strong></div>
+  </div>
+  <div style="padding:0 18px 18px;"><button class="btn bt" onclick="nav('s-rpe')">Log Today's RPE →</button></div>
+</div>
+
+<!-- ===== TRAINING DIARY (TA-181) ===== -->
+<div class="sc" id="s-training" style="background:var(--off);">
+  <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">Training Diary</div></div><span class="bdg bdg-l">Supersets</span></div>
+  <div style="padding:12px 18px 8px;"><div style="font-family:var(--fh);font-size:.8rem;font-weight:700;color:var(--g900);">Week 26 · Plan</div></div>
+  <div class="wk-grid" style="margin-bottom:14px;">
+    <div class="wk-day"><div class="wk-dl">M</div><div class="wk-dn tod">30</div><div class="wk-dot ct"></div></div>
+    <div class="wk-day"><div class="wk-dl">T</div><div class="wk-dn">1</div></div>
+    <div class="wk-day"><div class="wk-dl">W</div><div class="wk-dn">2</div><div class="wk-dot sc"></div></div>
+    <div class="wk-day"><div class="wk-dl">T</div><div class="wk-dn">3</div><div class="wk-dot ct"></div></div>
+    <div class="wk-day"><div class="wk-dl">F</div><div class="wk-dn">4</div></div>
+    <div class="wk-day"><div class="wk-dl">S</div><div class="wk-dn">5</div><div class="wk-dot rs"></div></div>
+    <div class="wk-day"><div class="wk-dl">S</div><div class="wk-dn">6</div></div>
+  </div>
+  <div style="padding:0 18px 6px;"><div style="font-size:.72rem;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.08em;">Today — Monday 30 June</div></div>
+  <div class="tr-sess"><div class="tr-ic" style="background:rgba(0,176,155,.1);">🎾</div><div class="tr-i"><div class="tr-t">Court — Squad Group A</div><div class="tr-s">6:00–7:30 PM · Serve practice + match play</div></div><div class="tr-badge"><span class="bdg bdg-t">On Court</span></div></div>
+  <div style="padding:10px 18px 6px;"><div style="font-size:.72rem;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.08em;">Wednesday 2 July</div></div>
+  <div class="tr-sess"><div class="tr-ic" style="background:rgba(168,204,56,.1);">💪</div><div class="tr-i"><div class="tr-t">S&amp;C — Upper Body &amp; Core</div><div class="tr-s">7:30–8:30 AM · Gym · Rotational power focus</div></div><div class="tr-badge"><span class="bdg bdg-l">S&amp;C</span></div></div>
+  <div style="padding:10px 18px 6px;"><div style="font-size:.72rem;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.08em;">Thursday 3 July</div></div>
+  <div class="tr-sess"><div class="tr-ic" style="background:rgba(0,176,155,.1);">🎾</div><div class="tr-i"><div class="tr-t">Individual Session — Coach Euan</div><div class="tr-s">5:00–6:00 PM · Backhand technique focus</div></div><div class="tr-badge"><span class="bdg bdg-t">On Court</span></div></div>
+  <div style="padding:10px 18px 6px;"><div style="font-size:.72rem;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.08em;">Saturday 5 July</div></div>
+  <div class="tr-sess"><div class="tr-ic" style="background:rgba(234,179,8,.1);">🏅</div><div class="tr-i"><div class="tr-t">Scottish League — Division 2</div><div class="tr-s">2:00 PM · vs West of Scotland LTC, Lanarkshire · Away</div></div><div class="tr-badge"><span class="bdg bdg-o">Match</span></div></div>
+  <div style="padding:14px 18px;"><div style="background:rgba(0,176,155,.06);border:1px solid rgba(0,176,155,.15);border-radius:12px;padding:12px;">
+    <div style="font-size:.72rem;font-weight:700;color:var(--teal);margin-bottom:4px;">🏋️ Coach Euan's Note</div>
+    <div style="font-size:.75rem;color:var(--g700);line-height:1.6;">"Focus on backhand return of serve this week. Keep your weekly load under 70 RPE points — match on Saturday is priority."</div>
+  </div></div>
+</div>
+
+<!-- ===== PRO TENNIS HUB (TA-158,160,161) ===== -->
+<div class="sc" id="s-protennis" style="background:var(--navy);">
+  <div style="padding:18px 18px 14px;">
+    <button class="bk" onclick="back()" style="background:rgba(255,255,255,.08);color:#fff;margin-bottom:12px;">←</button>
+    <div style="font-family:var(--fh);font-size:1rem;font-weight:800;color:#fff;margin-bottom:3px;">Pro Tennis</div>
+    <div style="font-size:.72rem;color:rgba(255,255,255,.4);">ATP · WTA · SwingVision · Resources</div>
+  </div>
+  <div class="pro-card" onclick="nav('s-atp')">
+    <div class="pro-card-ic">🎾</div>
+    <div class="pro-card-t">ATP Tour</div>
+    <div class="pro-card-s">Live rankings · Schedule · Match results</div>
+    <div style="margin-top:10px;display:flex;gap:6px;"><span class="bdg" style="background:rgba(0,176,155,.15);color:var(--teall);font-size:.6rem;">LIVE DATA</span></div>
+  </div>
+  <div class="pro-card" onclick="nav('s-wta')">
+    <div class="pro-card-ic">🏸</div>
+    <div class="pro-card-t">WTA Tour</div>
+    <div class="pro-card-s">Women's rankings · Calendar · Results</div>
+    <div style="margin-top:10px;display:flex;gap:6px;"><span class="bdg" style="background:rgba(168,204,56,.15);color:var(--lime);font-size:.6rem;">LIVE DATA</span></div>
+  </div>
+  <div class="pro-card" onclick="nav('s-swingvision')">
+    <div class="pro-card-ic">📹</div>
+    <div class="pro-card-t">SwingVision Analysis</div>
+    <div class="pro-card-s">AI match video · Shot tracking · Stats</div>
+    <div style="margin-top:10px;display:flex;gap:6px;"><span class="bdg" style="background:rgba(0,176,155,.15);color:var(--teall);font-size:.6rem;">TA-158 INTEGRATION</span></div>
+  </div>
+  <div class="pro-card" style="border-color:rgba(255,255,255,.04);">
+    <div class="pro-card-ic">🎾</div>
+    <div class="pro-card-t">Fuzzy Yellow Balls</div>
+    <div class="pro-card-s">Lessons, drills &amp; coaching resources</div>
+    <div style="margin-top:10px;"><span class="bdg" style="background:rgba(255,255,255,.06);color:rgba(255,255,255,.35);font-size:.6rem;">TA-159 · Coming Soon</span></div>
+  </div>
+  <div style="height:14px"></div>
+</div>
+
+<!-- ATP RANKINGS (TA-161) -->
+<div class="sc" id="s-atp" style="background:var(--off);">
+  <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">ATP Rankings</div></div><span class="bdg bdg-t">Live</span></div>
+  <div class="chips"><div class="chip on">Singles</div><div class="chip">Doubles</div><div class="chip">Race</div></div>
+  <div style="padding:8px 18px 4px;font-size:.7rem;font-weight:600;color:var(--g500);">Updated: 30 June 2025</div>
+  <div class="rk-row"><div class="rk-pos top">1</div><div style="width:32px;height:32px;background:rgba(0,176,155,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇮🇹</div><div class="rk-n"><div class="rk-na">Jannik Sinner</div><div class="rk-nat">Italy · Age 23</div></div><div class="rk-pts">11,830</div></div>
+  <div class="rk-row"><div class="rk-pos top">2</div><div style="width:32px;height:32px;background:rgba(168,204,56,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇩🇪</div><div class="rk-n"><div class="rk-na">Alexander Zverev</div><div class="rk-nat">Germany · Age 28</div></div><div class="rk-pts">8,640</div></div>
+  <div class="rk-row"><div class="rk-pos top">3</div><div style="width:32px;height:32px;background:rgba(0,176,155,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇷🇸</div><div class="rk-n"><div class="rk-na">Novak Djokovic</div><div class="rk-nat">Serbia · Age 37</div></div><div class="rk-pts">7,220</div></div>
+  <div class="rk-row"><div class="rk-pos">4</div><div style="width:32px;height:32px;background:rgba(168,204,56,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇪🇸</div><div class="rk-n"><div class="rk-na">Carlos Alcaraz</div><div class="rk-nat">Spain · Age 22</div></div><div class="rk-pts">7,100</div></div>
+  <div class="rk-row"><div class="rk-pos">5</div><div style="width:32px;height:32px;background:rgba(0,176,155,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇷🇺</div><div class="rk-n"><div class="rk-na">Daniil Medvedev</div><div class="rk-nat">Russia · Age 29</div></div><div class="rk-pts">6,580</div></div>
+  <div class="rk-row"><div class="rk-pos">6</div><div style="width:32px;height:32px;background:rgba(168,204,56,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇬🇧</div><div class="rk-n"><div class="rk-na">Jack Draper</div><div class="rk-nat">Great Britain · Age 23</div></div><div class="rk-pts">3,920</div></div>
+  <div class="sec-h"><div class="sec-ht">Upcoming Tournaments</div></div>
+  <div class="sess"><div class="sess-ic">🏆</div><div class="sess-i"><div class="sess-t">Wimbledon 2025</div><div class="sess-s">30 Jun – 13 Jul · All England Club · Grass</div></div><div class="bdg bdg-r">LIVE</div></div>
+  <div class="sess"><div class="sess-ic">🏆</div><div class="sess-i"><div class="sess-t">US Open 2025</div><div class="sess-s">25 Aug – 7 Sep · New York · Hard</div></div><div class="bdg bdg-g">Upcoming</div></div>
+  <div style="height:10px"></div>
+</div>
+
+<!-- WTA CALENDAR (TA-160) -->
+<div class="sc" id="s-wta" style="background:var(--off);">
+  <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">WTA Tour</div></div><span class="bdg bdg-l">Live</span></div>
+  <div class="chips"><div class="chip on">Rankings</div><div class="chip">Calendar</div><div class="chip">Results</div></div>
+  <div style="padding:8px 18px 4px;font-size:.7rem;font-weight:600;color:var(--g500);">Updated: 30 June 2025</div>
+  <div class="rk-row"><div class="rk-pos top">1</div><div style="width:32px;height:32px;background:rgba(0,176,155,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇧🇾</div><div class="rk-n"><div class="rk-na">Aryna Sabalenka</div><div class="rk-nat">Belarus · Age 27</div></div><div class="rk-pts">10,245</div></div>
+  <div class="rk-row"><div class="rk-pos top">2</div><div style="width:32px;height:32px;background:rgba(168,204,56,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇵🇱</div><div class="rk-n"><div class="rk-na">Iga Swiatek</div><div class="rk-nat">Poland · Age 24</div></div><div class="rk-pts">9,110</div></div>
+  <div class="rk-row"><div class="rk-pos top">3</div><div style="width:32px;height:32px;background:rgba(0,176,155,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇺🇸</div><div class="rk-n"><div class="rk-na">Coco Gauff</div><div class="rk-nat">USA · Age 21</div></div><div class="rk-pts">7,060</div></div>
+  <div class="rk-row"><div class="rk-pos">4</div><div style="width:32px;height:32px;background:rgba(168,204,56,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇬🇧</div><div class="rk-n"><div class="rk-na">Emma Raducanu</div><div class="rk-nat">Great Britain · Age 22</div></div><div class="rk-pts">4,240</div></div>
+  <div class="rk-row"><div class="rk-pos">5</div><div style="width:32px;height:32px;background:rgba(0,176,155,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;">🇷🇴</div><div class="rk-n"><div class="rk-na">Simona Halep</div><div class="rk-nat">Romania · Age 33</div></div><div class="rk-pts">3,870</div></div>
+  <div class="sec-h"><div class="sec-ht">Current Tournament</div></div>
+  <div class="sess"><div class="sess-ic">🏆</div><div class="sess-i"><div class="sess-t">Wimbledon 2025</div><div class="sess-s">30 Jun – 13 Jul · All England Club · Grass</div></div><div class="bdg bdg-r">LIVE</div></div>
+  <div style="height:10px"></div>
+</div>
+
+<!-- SWINGVISION (TA-158) -->
+<div class="sc" id="s-swingvision" style="background:var(--off);">
+  <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">SwingVision</div></div><span class="bdg bdg-t">Linked ✓</span></div>
+  <div style="margin:12px 18px;background:var(--navy);border-radius:14px;padding:16px;">
+    <div style="font-size:.65rem;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;">Last Match Analysis</div>
+    <div style="font-family:var(--fh);font-size:.95rem;font-weight:800;color:#fff;">vs. Oliver Hewson</div>
+    <div style="font-size:.72rem;color:rgba(255,255,255,.4);margin-top:2px;">Friendly · Dunblane SC, Stirlingshire · 28 Jun 2025</div>
+    <div style="display:flex;gap:6px;margin-top:8px;"><span class="bdg bdg-t">6-3, 6-4</span><span class="bdg" style="background:rgba(168,204,56,.15);color:var(--lime);">Win</span><span class="bdg" style="background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);">1h 12m</span></div>
+  </div>
+  <div class="sv-stat" style="margin-bottom:12px;">
+    <div class="sv-c"><div class="sv-n">127</div><div class="sv-l">km/h Avg Serve</div><div class="sv-bar"><div class="sv-f" style="width:72%;"></div></div></div>
+    <div class="sv-c"><div class="sv-n">68%</div><div class="sv-l">1st Serve In</div><div class="sv-bar"><div class="sv-f" style="width:68%;"></div></div></div>
+    <div class="sv-c"><div class="sv-n">82%</div><div class="sv-l">Forehand Win %</div><div class="sv-bar"><div class="sv-f" style="width:82%;"></div></div></div>
+    <div class="sv-c"><div class="sv-n">58%</div><div class="sv-l">Backhand Win %</div><div class="sv-bar"><div class="sv-f" style="width:58%;"></div></div></div>
+    <div class="sv-c"><div class="sv-n">4</div><div class="sv-l">Aces</div><div class="sv-bar"><div class="sv-f" style="width:40%;"></div></div></div>
+    <div class="sv-c"><div class="sv-n">2</div><div class="sv-l">Double Faults</div><div class="sv-bar"><div class="sv-f" style="width:20%;"></div></div></div>
+  </div>
+  <div style="padding:0 18px;"><div style="background:rgba(0,176,155,.06);border:1px solid rgba(0,176,155,.15);border-radius:12px;padding:12px;">
+    <div style="font-size:.72rem;font-weight:700;color:var(--teal);margin-bottom:4px;">🤖 AI Coaching Tip</div>
+    <div style="font-size:.75rem;color:var(--g700);line-height:1.6;">Your backhand win rate is 24% below your forehand. Consider more backhand cross-court drills. Your 1st serve % dipped after the 5th game — focus on serve consistency in long matches.</div>
+  </div></div>
+  <div style="height:14px"></div>
+</div>
+
+<!-- ===== COMMUNITY / NETWORKING (TA-165, TA-167) ===== -->
+<div class="sc" id="s-network" style="background:var(--off);">
+  <div style="background:linear-gradient(135deg,var(--navy),var(--navy3));padding:18px 18px 14px;">
+    <div style="font-family:var(--fh);font-size:1rem;font-weight:800;color:#fff;margin-bottom:3px;">Community</div>
+    <div style="font-size:.72rem;color:rgba(255,255,255,.4);">Tennis network · Posts · Connections</div>
+  </div>
+  <div class="chips"><div class="chip on">Feed</div><div class="chip">My Network</div><div class="chip">Groups</div></div>
+  <div class="np">
+    <div class="np-h"><div class="av av-t" style="width:36px;height:36px;font-size:.75rem;">EM</div><div><div class="np-n">Euan McGinn</div><div class="np-r">LTA Level 3 Coach · Surrey</div></div><div style="font-size:.65rem;color:var(--g500);margin-left:auto;">2h ago</div></div>
+    <div class="np-t">Great squad session today! Callum's serve is really coming along 🎾 Remember — consistency before power. See you Thursday! <span style="color:var(--teal);">#10isConnect #TennisCoaching</span></div>
+    <div class="np-act"><div class="np-a">❤️ 12</div><div class="np-a">💬 3</div><div class="np-a">📤 Share</div></div>
+  </div>
+  <div class="np">
+    <div class="np-h"><div class="av av-n" style="width:36px;height:36px;font-size:.75rem;">SM</div><div><div class="np-n">Siobhan Murphy</div><div class="np-r">Player · WTN 15.8 · Grange LTC, Midlothian</div></div><div style="font-size:.65rem;color:var(--g500);margin-left:auto;">5h ago</div></div>
+    <div class="np-t">Anyone up for a doubles game this weekend? Looking for mixed doubles partners in Central Scotland. WTN 14-18 preferred 🙋‍♀️</div>
+    <div class="np-act"><div class="np-a">❤️ 8</div><div class="np-a">💬 7 replies</div><div class="np-a">📤 Share</div></div>
+  </div>
+  <div class="np">
+    <div class="np-h"><div class="av av-l" style="width:36px;height:36px;font-size:.75rem;color:var(--navy);">SL</div><div><div class="np-n">Dunblane SC, Stirlingshire</div><div class="np-r">Club · Est. 1922 · 280 members</div></div><div style="font-size:.65rem;color:var(--g500);margin-left:auto;">1d ago</div></div>
+    <div class="np-t">🏆 Congratulations to all who entered the Scottish Open draw! 48 players confirmed. Check your fixture notifications. Courts re-surfaced for the tournament — conditions will be excellent!</div>
+    <div class="np-act"><div class="np-a">❤️ 34</div><div class="np-a">💬 12</div><div class="np-a">📤 Share</div></div>
+  </div>
+  <div style="padding:0 18px 18px;"><button class="btn bt" onclick="nav('s-notifs')">View Notifications 🔔</button></div>
+</div>
+
+<!-- PUSH NOTIFICATIONS (TA-167) -->
+<div class="sc" id="s-notifs" style="background:var(--off);">
+  <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">Notifications</div></div><span class="bdg bdg-r">3 New</span></div>
+  <div style="padding:10px 18px 4px;font-size:.7rem;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.08em;">Today</div>
+  <div class="ni unread">
+    <div class="ni-ic" style="background:rgba(0,176,155,.1);">🎾</div>
+    <div class="ni-i"><div class="ni-t"><strong>Court Reminder</strong> — Your court booking at Dunblane SC, Stirlingshire starts in 30 minutes. Court 1, 7:00 PM.</div><div class="ni-tm">30 mins ago</div></div>
+    <div class="ni-dot"></div>
+  </div>
+  <div class="ni unread">
+    <div class="ni-ic" style="background:rgba(168,204,56,.1);">🏆</div>
+    <div class="ni-i"><div class="ni-t"><strong>Tournament Draw Published</strong> — Scottish Open 2025 draw is live. Your first match: vs. Angus MacDonald on Sat 12 Jul at 10:00 AM.</div><div class="ni-tm">2h ago</div></div>
+    <div class="ni-dot"></div>
+  </div>
+  <div class="ni unread">
+    <div class="ni-ic" style="background:rgba(0,176,155,.1);">📈</div>
+    <div class="ni-i"><div class="ni-t"><strong>RPE Confirmed</strong> — Euan confirmed your session RPE at 7/10. Great effort in squad training!</div><div class="ni-tm">4h ago</div></div>
+    <div class="ni-dot"></div>
+  </div>
+  <div style="padding:10px 18px 4px;font-size:.7rem;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.08em;">Yesterday</div>
+  <div class="ni">
+    <div class="ni-ic" style="background:rgba(234,179,8,.1);">🏅</div>
+    <div class="ni-i"><div class="ni-t"><strong>Match Request</strong> — Siobhan Murphy accepted your match request for Fri 4 Jul at 6:00 PM.</div><div class="ni-tm">Yesterday, 8:42 PM</div></div>
+  </div>
+  <div class="ni">
+    <div class="ni-ic" style="background:rgba(168,204,56,.1);">👥</div>
+    <div class="ni-i"><div class="ni-t"><strong>New Connection</strong> — Oliver Hewson connected with you on 10isConnect.</div><div class="ni-tm">Yesterday, 3:15 PM</div></div>
+  </div>
+  <div class="ni">
+    <div class="ni-ic" style="background:rgba(0,176,155,.1);">📅</div>
+    <div class="ni-i"><div class="ni-t"><strong>Session Reminder</strong> — Individual session with Euan McGinn tomorrow at 5:00 PM on Court 1.</div><div class="ni-tm">Yesterday, 9:00 AM</div></div>
+  </div>
+  <div style="height:10px"></div>
+</div>
+
+<!-- PROFILE (TA-155, TA-156 security) -->
+<div class="sc" id="s-profile" style="background:var(--off);">
+  <div class="ph">
+    <div class="av av-t" style="width:72px;height:72px;font-size:1.6rem;margin-top:8px;">CF</div>
+    <div class="ph-n">Callum Fraser</div>
+    <div class="ph-s">Dunblane Sports Club, Stirlingshire</div>
+    <div class="ph-w"><div class="ph-wn">16.4</div><div class="ph-wl">World Tennis Number</div></div>
+    <div class="ph-bds"><span class="bdg bdg-t">LTA Verified</span><span class="bdg bdg-l">🔒 Secure</span><span class="bdg bdg-g">RH</span></div>
+  </div>
+  <div style="margin:12px 18px;"><div class="str"><div class="stb"><div class="stb-n">12</div><div class="stb-l">Matches</div></div><div class="stb"><div class="stb-n" style="color:var(--teal);">8</div><div class="stb-l">Wins</div></div><div class="stb"><div class="stb-n">67%</div><div class="stb-l">Win Rate</div></div><div class="stb"><div class="stb-n">3</div><div class="stb-l">Trophies</div></div></div></div>
+  <div class="ir"><div class="ir-l">Lead Coach</div><div class="ir-v">Euan McGinn</div></div>
+  <div class="ir"><div class="ir-l">LTA No.</div><div class="ir-v">LTA-5719230 ✓</div></div>
+  <div class="ir"><div class="ir-l">Club</div><div class="ir-v">Dunblane SC, Stirlingshire</div></div>
+  <div class="ir"><div class="ir-l">Account</div><div class="ir-v" style="display:flex;align-items:center;gap:6px;">🔒 Secure <span class="bdg bdg-t" style="font-size:.55rem;">2FA On</span></div></div>
+  <div class="ir"><div class="ir-l">Privacy</div><div class="ir-v">GDPR Compliant · Data owned by you</div></div>
+  <div style="padding:14px 18px;display:flex;flex-direction:column;gap:8px;">
+    <button class="btn bg">Edit Profile</button>
+    <button class="btn bg" onclick="goHome()">← Journey Menu</button>
+  </div>
+</div>
+
+<!-- ===== COACH VIEW ===== -->
+<!-- COACH REGISTRATION (TA-166) -->
+<div class="sc" id="s-coach-reg" style="background:var(--off);">
+  <div style="background:linear-gradient(135deg,var(--navy),var(--navy3));padding:20px 18px 24px;color:#fff;">
+    <div style="font-family:var(--fh);font-size:1.05rem;font-weight:800;margin-bottom:3px;">Coach Registration</div>
+    <div style="font-size:.72rem;color:rgba(255,255,255,.45);">TA-166 · LTA verification flow</div>
+  </div>
+  <div style="padding-top:18px;">
+    <div class="form-group"><div class="form-lbl">Full Name</div><input class="form-inp filled" value="Euan McGinn" readonly/></div>
+    <div class="form-group"><div class="form-lbl">LTA Coach License Number</div><input class="form-inp filled" value="LTA-COACH-71834" readonly/><div style="font-size:.67rem;color:var(--teal);margin-top:5px;">✓ Verified with LTA coaching register</div></div>
+    <div class="form-group"><div class="form-lbl">Coaching Level</div><div class="form-sel"><div class="form-sel-opt">Level 1</div><div class="form-sel-opt">Level 2</div><div class="form-sel-opt on">Level 3</div><div class="form-sel-opt">Level 4+</div></div></div>
+    <div class="form-group"><div class="form-lbl">DBS Check Reference</div><input class="form-inp filled" value="DBS-2024-48920183" readonly/><div style="font-size:.67rem;color:var(--teal);margin-top:5px;">✓ Enhanced DBS verified · Valid until Dec 2026</div></div>
+    <div class="form-group"><div class="form-lbl">Home Club</div><input class="form-inp filled" value="Dunblane Sports Club, Stirlingshire" readonly/></div>
+    <div class="form-group"><div class="form-lbl">Specialisation</div><div class="form-sel"><div class="form-sel-opt on">Juniors</div><div class="form-sel-opt on">Adults</div><div class="form-sel-opt">Performance</div></div></div>
+    <div style="padding:4px 18px 20px;"><button class="btn bt" onclick="nav('s-coach-dashboard')">Register as Coach →</button></div>
+  </div>
+</div>
+
+<!-- COACH DASHBOARD -->
+<div class="sc" id="s-coach-dashboard" style="background:var(--off);">
+  <div style="background:linear-gradient(135deg,var(--navy),var(--navy3));padding:18px 18px 20px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <div><div style="font-size:.72rem;color:rgba(255,255,255,.45);">Coach Dashboard</div><div style="font-family:var(--fh);font-size:1.05rem;font-weight:800;color:#fff;">Euan McGinn 🎓</div></div>
+      <div class="av av-t" style="width:40px;height:40px;font-size:.85rem;">EM</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <div style="flex:1;background:rgba(255,255,255,.06);border-radius:10px;padding:10px;text-align:center;"><div style="font-family:var(--fh);font-size:1.3rem;font-weight:800;color:var(--lime);">8</div><div style="font-size:.6rem;color:rgba(255,255,255,.4);">Players</div></div>
+      <div style="flex:1;background:rgba(255,255,255,.06);border-radius:10px;padding:10px;text-align:center;"><div style="font-family:var(--fh);font-size:1.3rem;font-weight:800;color:var(--teall);">3</div><div style="font-size:.6rem;color:rgba(255,255,255,.4);">Sessions Today</div></div>
+      <div style="flex:1;background:rgba(255,255,255,.06);border-radius:10px;padding:10px;text-align:center;"><div style="font-family:var(--fh);font-size:1.3rem;font-weight:800;color:var(--white);">2</div><div style="font-size:.6rem;color:rgba(255,255,255,.4);">RPE Pending</div></div>
+    </div>
+  </div>
+  <div class="sec-h"><div class="sec-ht">Today's Sessions</div><div class="sec-lk">Full Schedule →</div></div>
+  <div class="sess"><div class="sess-ic">🎾</div><div class="sess-i"><div class="sess-t">Squad Group A</div><div class="sess-s">6:00–7:30 PM · Court 3 · 6 players</div></div><div class="bdg bdg-t">Now</div></div>
+  <div class="sess"><div class="sess-ic">👤</div><div class="sess-i"><div class="sess-t">Individual — Callum Fraser</div><div class="sess-s">Tomorrow · 5:00 PM · Court 1</div></div><div class="bdg bdg-g">Thu</div></div>
+  <div class="sec-h"><div class="sec-ht">Coach Tools</div></div>
+  <div style="padding:0 18px 4px;display:flex;gap:8px;">
+    <button class="btn bt" onclick="nav('s-video-lib')" style="flex:1;font-size:.75rem;padding:10px;">📹 Video Library</button>
+    <button class="btn bg" onclick="nav('s-voice')" style="flex:1;font-size:.75rem;padding:10px;">🎙 Voice Note</button>
+  </div>
+  <div class="sec-h"><div class="sec-ht">My Players</div><div class="sec-lk">View All →</div></div>
+  <div class="cd-player" onclick="nav('s-voice')">
+    <div class="av av-t" style="width:40px;height:40px;font-size:.85rem;">CF</div>
+    <div class="cd-i"><div class="cd-n">Callum Fraser</div><div class="cd-s">WTN 16.4 · RPE Pending ⏳</div></div>
+    <div class="cd-r"><button class="btn bt" style="padding:6px 12px;font-size:.7rem;width:auto;" onclick="nav('s-voice')">Voice Note 🎙</button></div>
+  </div>
+  <div class="cd-player">
+    <div class="av av-n" style="width:40px;height:40px;font-size:.85rem;">SM</div>
+    <div class="cd-i"><div class="cd-n">Siobhan Murphy</div><div class="cd-s">WTN 15.8 · RPE ✓ 6/10</div></div>
+    <div class="cd-r"><span class="bdg bdg-t">Done</span></div>
+  </div>
+  <div class="cd-player">
+    <div class="av av-l" style="width:40px;height:40px;font-size:.85rem;color:var(--navy);">OH</div>
+    <div class="cd-i"><div class="cd-n">Oliver Hewson</div><div class="cd-s">WTN 16.1 · RPE Pending ⏳</div></div>
+    <div class="cd-r"><span class="bdg bdg-o">Pending</span></div>
+  </div>
+  <div style="height:10px"></div>
+</div>
+
+<!-- VOICE NOTES (TA-153) -->
+<div class="sc" id="s-voice" style="background:var(--off);">
+  <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">Voice Note</div></div><span class="bdg bdg-t">TA-153</span></div>
+  <div style="padding:16px 18px;background:rgba(0,176,155,.04);border-bottom:1px solid var(--g100);margin-bottom:4px;">
+    <div style="font-size:.72rem;color:var(--g500);">Recording note for</div>
+    <div style="font-size:.9rem;font-weight:700;color:var(--g900);">Callum Fraser · Squad Session · 30 Jun</div>
+  </div>
+  <div style="padding:28px 18px;text-align:center;">
+    <div class="voice-btn rec" id="vbtn" onclick="toggleVoice()">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="#fff" stroke-width="2" fill="none"/><line x1="12" y1="19" x2="12" y2="23" stroke="#fff" stroke-width="2"/><line x1="8" y1="23" x2="16" y2="23" stroke="#fff" stroke-width="2"/></svg>
+    </div>
+    <div class="wave-bars" id="wavebars"><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div></div>
+    <div style="font-size:.8rem;font-weight:600;color:var(--g700);" id="vrec-lbl">Recording… 0:08</div>
+    <div style="font-size:.72rem;color:var(--g500);margin-top:6px;">Tap to stop</div>
+  </div>
+  <div style="padding:0 18px 14px;"><button class="btn bt" onclick="nav('s-assessment')">Stop &amp; Assess Player →</button></div>
+  <div style="padding:0 18px 6px;font-family:var(--fh);font-size:.8rem;font-weight:700;color:var(--g900);">Previous Notes</div>
+  <div style="margin:0 18px 10px;background:var(--white);border-radius:12px;border:1px solid var(--g100);padding:12px;">
+    <div style="font-size:.68rem;color:var(--g500);margin-bottom:5px;">28 Jun · 0:32</div>
+    <div style="font-size:.78rem;color:var(--g700);line-height:1.6;font-style:italic;">"Alex, good work today on the serve. Focus on your toss height — you're dropping it on second serve under pressure. Next session let's drill the return of serve."</div>
+    <div style="display:flex;gap:8px;margin-top:8px;"><span class="bdg bdg-t">✓ Transcribed</span><span class="bdg bdg-g">Shared with Alex</span></div>
+  </div>
+  <div style="height:10px"></div>
+</div>
+
+
+<!-- ===== SESSION ASSESSMENT (Focus / Competitive / Athletic) ===== -->
+<div class="sc" id="s-assessment" style="background:var(--off);">
+  <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">Session Assessment</div></div><span class="bdg bdg-t">TA-152</span></div>
+  <div style="padding:14px 18px 6px;background:rgba(0,176,155,.04);border-bottom:1px solid var(--g100);">
+    <div style="font-size:.72rem;color:var(--g500);">Assessing</div>
+    <div style="font-size:.88rem;font-weight:700;color:var(--g900);">Callum Fraser · Squad Session · 30 Jun</div>
+  </div>
+  <div style="padding:16px 18px 8px;">
+    <div style="font-size:.75rem;color:var(--g500);line-height:1.6;margin-bottom:14px;">Rate Alex's performance across three dimensions before submitting your voice note.</div>
+
+    <!-- FOCUS -->
+    <div class="asm-block">
+      <div class="asm-hd">
+        <div class="asm-ic">🧠</div>
+        <div>
+          <div class="asm-title">Focus</div>
+          <div class="asm-sub">Concentration &amp; mental engagement during session</div>
+        </div>
+        <div class="asm-val" id="focus-val">3</div>
+      </div>
+      <div class="asm-stars" id="focus-stars">
+        <span class="star on" onclick="setRating('focus',1)">★</span>
+        <span class="star on" onclick="setRating('focus',2)">★</span>
+        <span class="star on" onclick="setRating('focus',3)">★</span>
+        <span class="star" onclick="setRating('focus',4)">★</span>
+        <span class="star" onclick="setRating('focus',5)">★</span>
+      </div>
+      <div class="asm-scale"><span>1 Distracted</span><span>3 Good</span><span>5 Elite</span></div>
+    </div>
+
+    <!-- COMPETITIVE -->
+    <div class="asm-block">
+      <div class="asm-hd">
+        <div class="asm-ic">🏆</div>
+        <div>
+          <div class="asm-title">Competitive</div>
+          <div class="asm-sub">Fight &amp; determination under pressure</div>
+        </div>
+        <div class="asm-val" id="competitive-val">4</div>
+      </div>
+      <div class="asm-stars" id="competitive-stars">
+        <span class="star on" onclick="setRating('competitive',1)">★</span>
+        <span class="star on" onclick="setRating('competitive',2)">★</span>
+        <span class="star on" onclick="setRating('competitive',3)">★</span>
+        <span class="star on" onclick="setRating('competitive',4)">★</span>
+        <span class="star" onclick="setRating('competitive',5)">★</span>
+      </div>
+      <div class="asm-scale"><span>1 Passive</span><span>3 Solid</span><span>5 Elite</span></div>
+    </div>
+
+    <!-- ATHLETIC -->
+    <div class="asm-block">
+      <div class="asm-hd">
+        <div class="asm-ic">💪</div>
+        <div>
+          <div class="asm-title">Athletic</div>
+          <div class="asm-sub">Movement, speed &amp; physical execution</div>
+        </div>
+        <div class="asm-val" id="athletic-val">4</div>
+      </div>
+      <div class="asm-stars" id="athletic-stars">
+        <span class="star on" onclick="setRating('athletic',1)">★</span>
+        <span class="star on" onclick="setRating('athletic',2)">★</span>
+        <span class="star on" onclick="setRating('athletic',3)">★</span>
+        <span class="star on" onclick="setRating('athletic',4)">★</span>
+        <span class="star" onclick="setRating('athletic',5)">★</span>
+      </div>
+      <div class="asm-scale"><span>1 Sluggish</span><span>3 Active</span><span>5 Elite</span></div>
+    </div>
+
+    <div style="margin-top:16px;background:var(--g50);border:1px solid var(--g100);border-radius:12px;padding:12px;">
+      <div style="font-size:.68rem;font-weight:700;color:var(--g500);margin-bottom:4px;">SUMMARY</div>
+      <div style="display:flex;gap:16px;">
+        <div style="text-align:center;"><div style="font-family:var(--fh);font-size:1.4rem;font-weight:800;color:var(--teal);" id="sum-focus">3</div><div style="font-size:.6rem;color:var(--g500);">Focus</div></div>
+        <div style="text-align:center;"><div style="font-family:var(--fh);font-size:1.4rem;font-weight:800;color:var(--lime);" id="sum-competitive">4</div><div style="font-size:.6rem;color:var(--g500);">Competitive</div></div>
+        <div style="text-align:center;"><div style="font-family:var(--fh);font-size:1.4rem;font-weight:800;color:#7C3AED;" id="sum-athletic">4</div><div style="font-size:.6rem;color:var(--g500);">Athletic</div></div>
+        <div style="text-align:center;flex:1;"><div style="font-family:var(--fh);font-size:1.4rem;font-weight:800;color:var(--g900);" id="sum-avg">3.7</div><div style="font-size:.6rem;color:var(--g500);">Overall Avg</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:8px 18px 20px;"><button class="btn bt" onclick="nav('s-voice-done')">Confirm &amp; Preview Note →</button></div>
+</div>
+
+<!-- VOICE DONE (TA-153) -->
+<div class="sc" id="s-voice-done" style="background:var(--off);">
+  <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">Transcription</div></div><span class="bdg bdg-l">AI</span></div>
+  <div style="padding:16px 18px;">
+    <div style="background:rgba(0,176,155,.06);border:1px solid rgba(0,176,155,.15);border-radius:14px;padding:14px;margin-bottom:14px;">
+      <div style="font-size:.68rem;font-weight:700;color:var(--teal);margin-bottom:8px;">🤖 AI TRANSCRIPTION — 0:08</div>
+      <div style="font-size:.85rem;color:var(--g900);line-height:1.7;font-style:italic;">"Alex, brilliant session today. Your serve consistency improved a lot — 68 percent first serve in. Work on the backhand cross-court return. See you Thursday for individual session."</div>
+    </div>
+    <div style="margin-bottom:14px;">
+      <div style="font-size:.75rem;font-weight:600;color:var(--g700);margin-bottom:6px;">Edit Transcription</div>
+      <div style="background:var(--white);border:1.5px solid var(--g100);border-radius:10px;padding:12px;font-size:.82rem;color:var(--g700);line-height:1.7;">Alex, brilliant session today. Your serve consistency improved a lot — 68% first serve in. Work on the backhand cross-court return. See you Thursday for individual session.</div>
+    </div>
+    <button class="btn bt" style="margin-bottom:10px;">Share with Alex 📤</button>
+    <button class="btn bg" onclick="goHome()">← Journey Menu</button>
+  </div>
+</div>
+
+
+<!-- ===== VIDEO LIBRARY (Coach) ===== -->
+<div class="sc" id="s-video-lib" style="background:var(--off);">
+  <div style="background:linear-gradient(135deg,var(--navy),var(--navy3));padding:18px 18px 14px;">
+    <button class="bk" onclick="back()" style="background:rgba(255,255,255,.1);color:#fff;margin-bottom:12px;">←</button>
+    <div style="font-family:var(--fh);font-size:1rem;font-weight:800;color:#fff;margin-bottom:4px;">Video Library</div>
+    <div style="font-size:.72rem;color:rgba(255,255,255,.4);">Coaching resources to share with players</div>
+    <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:10px;padding:9px 12px;margin-top:10px;">
+      <span style="color:rgba(255,255,255,.4);">🔍</span>
+      <span style="font-size:.82rem;color:rgba(255,255,255,.35);">Search videos, drills, techniques…</span>
+    </div>
+  </div>
+
+  <div style="padding:10px 18px 4px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;">
+    <div style="flex-shrink:0;padding:6px 14px;border-radius:50px;background:var(--teal);color:#fff;font-size:.72rem;font-weight:600;">All</div>
+    <div style="flex-shrink:0;padding:6px 14px;border-radius:50px;border:1.5px solid var(--g100);background:var(--white);font-size:.72rem;font-weight:600;color:var(--g500);">Serve</div>
+    <div style="flex-shrink:0;padding:6px 14px;border-radius:50px;border:1.5px solid var(--g100);background:var(--white);font-size:.72rem;font-weight:600;color:var(--g500);">Backhand</div>
+    <div style="flex-shrink:0;padding:6px 14px;border-radius:50px;border:1.5px solid var(--g100);background:var(--white);font-size:.72rem;font-weight:600;color:var(--g500);">Forehand</div>
+    <div style="flex-shrink:0;padding:6px 14px;border-radius:50px;border:1.5px solid var(--g100);background:var(--white);font-size:.72rem;font-weight:600;color:var(--g500);">Footwork</div>
+    <div style="flex-shrink:0;padding:6px 14px;border-radius:50px;border:1.5px solid var(--g100);background:var(--white);font-size:.72rem;font-weight:600;color:var(--g500);">Tactics</div>
+  </div>
+
+  <div style="padding:10px 18px 4px;font-size:.7rem;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.08em;">📌 Pinned for Callum Fraser</div>
+  <div class="vid-card" onclick="nav('s-video-play')">
+    <div class="vid-thumb" style="background:linear-gradient(135deg,#1a3a6b,#0a2244);">
+      <div class="vid-play">▶</div>
+      <div class="vid-dur">4:32</div>
+      <div class="vid-cat">Serve</div>
+    </div>
+    <div class="vid-i">
+      <div class="vid-t">Second Serve Toss Consistency</div>
+      <div class="vid-s">LTA Academy · Intermediate · 4:32</div>
+      <div class="vid-tags"><span class="bdg bdg-t" style="font-size:.58rem;">Serve</span><span class="bdg bdg-g" style="font-size:.58rem;">Pinned</span></div>
+    </div>
+  </div>
+
+  <div style="padding:10px 18px 4px;font-size:.7rem;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.08em;">🎾 Serve Improvement</div>
+  <div class="vid-card" onclick="nav('s-video-play')">
+    <div class="vid-thumb" style="background:linear-gradient(135deg,#064e3b,#065f46);">
+      <div class="vid-play">▶</div>
+      <div class="vid-dur">6:14</div>
+      <div class="vid-cat">Serve</div>
+    </div>
+    <div class="vid-i">
+      <div class="vid-t">Kick Serve Mechanics — Step by Step</div>
+      <div class="vid-s">Tennis Insight · Advanced · 6:14</div>
+      <div class="vid-tags"><span class="bdg bdg-t" style="font-size:.58rem;">Serve</span><span class="bdg bdg-o" style="font-size:.58rem;">Advanced</span></div>
+    </div>
+  </div>
+  <div class="vid-card" onclick="nav('s-video-play')">
+    <div class="vid-thumb" style="background:linear-gradient(135deg,#312e81,#4338ca);">
+      <div class="vid-play">▶</div>
+      <div class="vid-dur">3:48</div>
+      <div class="vid-cat">Serve</div>
+    </div>
+    <div class="vid-i">
+      <div class="vid-t">First Serve Percentage Drills</div>
+      <div class="vid-s">LTA Academy · Club Level · 3:48</div>
+      <div class="vid-tags"><span class="bdg bdg-t" style="font-size:.58rem;">Serve</span><span class="bdg bdg-g" style="font-size:.58rem;">Drill</span></div>
+    </div>
+  </div>
+
+  <div style="padding:10px 18px 4px;font-size:.7rem;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.08em;">💪 Performance Improvement</div>
+  <div class="vid-card" onclick="nav('s-video-play')">
+    <div class="vid-thumb" style="background:linear-gradient(135deg,#7c2d12,#9a3412);">
+      <div class="vid-play">▶</div>
+      <div class="vid-dur">5:22</div>
+      <div class="vid-cat">Backhand</div>
+    </div>
+    <div class="vid-i">
+      <div class="vid-t">Backhand Cross-Court Return</div>
+      <div class="vid-s">Fuzzy Yellow Balls · Intermediate · 5:22</div>
+      <div class="vid-tags"><span class="bdg bdg-l" style="font-size:.58rem;">Backhand</span><span class="bdg bdg-g" style="font-size:.58rem;">Return</span></div>
+    </div>
+  </div>
+  <div class="vid-card" onclick="nav('s-video-play')">
+    <div class="vid-thumb" style="background:linear-gradient(135deg,#1e3a5f,#1a5276);">
+      <div class="vid-play">▶</div>
+      <div class="vid-dur">8:05</div>
+      <div class="vid-cat">Footwork</div>
+    </div>
+    <div class="vid-i">
+      <div class="vid-t">Split Step &amp; Court Coverage</div>
+      <div class="vid-s">Tennis Insight · All Levels · 8:05</div>
+      <div class="vid-tags"><span class="bdg bdg-n" style="font-size:.58rem;">Footwork</span><span class="bdg bdg-g" style="font-size:.58rem;">Drill</span></div>
+    </div>
+  </div>
+  <div class="vid-card" onclick="nav('s-video-play')">
+    <div class="vid-thumb" style="background:linear-gradient(135deg,#134e4a,#0f766e);">
+      <div class="vid-play">▶</div>
+      <div class="vid-dur">7:18</div>
+      <div class="vid-cat">Tactics</div>
+    </div>
+    <div class="vid-i">
+      <div class="vid-t">Serve &amp; Volley Tactics</div>
+      <div class="vid-s">LTA Academy · Advanced · 7:18</div>
+      <div class="vid-tags"><span class="bdg bdg-n" style="font-size:.58rem;">Tactics</span><span class="bdg bdg-o" style="font-size:.58rem;">Advanced</span></div>
+    </div>
+  </div>
+  <div style="height:14px"></div>
+</div>
+
+<!-- VIDEO PLAYER -->
+<div class="sc" id="s-video-play" style="background:var(--navy);">
+  <div style="padding:14px 18px;">
+    <button class="bk" onclick="back()" style="background:rgba(255,255,255,.1);color:#fff;">←</button>
+  </div>
+  <div style="background:#000;margin:0 18px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a3a6b,#0a2244);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div style="width:56px;height:56px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;cursor:pointer;border:2px solid rgba(255,255,255,.3);">▶</div>
+      <div style="font-size:.7rem;color:rgba(255,255,255,.5);margin-top:10px;">Second Serve Toss Consistency</div>
+    </div>
+  </div>
+  <div style="padding:14px 18px 10px;">
+    <div style="font-family:var(--fh);font-size:.95rem;font-weight:800;color:#fff;">Second Serve Toss Consistency</div>
+    <div style="font-size:.72rem;color:rgba(255,255,255,.4);margin-top:3px;">LTA Academy · Serve · 4:32</div>
+    <div style="display:flex;gap:6px;margin-top:8px;"><span class="bdg bdg-t">Serve</span><span class="bdg" style="background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);">Intermediate</span></div>
+  </div>
+  <div style="padding:0 18px 12px;font-size:.8rem;color:rgba(255,255,255,.55);line-height:1.7;">Covers ball toss height, position and consistency for a reliable second serve under pressure. Ideal for club to county level players struggling with double faults.</div>
+  <div style="padding:0 18px;display:flex;gap:10px;margin-bottom:14px;">
+    <button class="btn bt" style="flex:1;font-size:.78rem;" onclick="back()">📤 Share with Alex</button>
+    <button class="btn bg" style="flex:1;font-size:.78rem;border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.6);background:rgba(255,255,255,.05);">📌 Pin to Player</button>
+  </div>
+</div>
+
+<!-- PADEL (TA-176) -->
+<div class="sc" id="s-padel" style="background:var(--off);">
+  <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">Padel</div></div><span class="bdg bdg-l">Coming Soon</span></div>
+  <div class="padel-hero">
+    <div style="font-size:3rem;margin-bottom:12px;">🏸</div>
+    <div style="font-family:var(--fh);font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:8px;">Padel is Coming<br/>to 10isConnect</div>
+    <div style="font-size:.8rem;color:rgba(255,255,255,.5);line-height:1.6;margin-bottom:18px;">The fastest growing racket sport in the world. We're building the same connected experience for Padel — courts, clubs, players, tournaments.</div>
+    <div style="display:flex;gap:8px;justify-content:center;"><span class="bdg" style="background:rgba(168,204,56,.15);color:var(--lime);">MVP Phase 2</span><span class="bdg" style="background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);">Q4 2025</span></div>
+  </div>
+  <div style="padding:20px 18px;">
+    <div style="font-family:var(--fh);font-size:.9rem;font-weight:700;color:var(--g900);margin-bottom:12px;">What's coming for Padel</div>
+    <div class="sess"><div class="sess-ic">🔍</div><div class="sess-i"><div class="sess-t">Find Padel Partners</div><div class="sess-s">Match by skill level and location</div></div></div>
+    <div class="sess"><div class="sess-ic">🏟</div><div class="sess-i"><div class="sess-t">Padel Court Booking</div><div class="sess-s">Book padel courts at registered venues</div></div></div>
+    <div class="sess"><div class="sess-ic">🏆</div><div class="sess-i"><div class="sess-t">Padel Tournaments</div><div class="sess-s">LPT-registered events and rankings</div></div></div>
+    <div style="margin-top:14px;"><button class="btn bt">Notify Me When Ready 🔔</button></div>
+  </div>
+</div>
+
+  </div><!-- end p-vp -->
+
+  <!-- BOTTOM NAV -->
+  <div class="bnav">
+    <div class="bn on" id="bn-home" onclick="navTab('s-home','bn-home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      <span class="bn-lbl">Home</span>
+    </div>
+    <div class="bn" id="bn-disc" onclick="navTab('s-discover','bn-disc')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span class="bn-lbl">Discover</span>
+    </div>
+    <div class="bn" id="bn-comp" onclick="navTab('s-tournaments','bn-comp')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      <span class="bn-lbl">Compete</span>
+    </div>
+    <div class="bn" id="bn-coach" onclick="navTab('s-coaches','bn-coach')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span class="bn-lbl">Coaches</span>
+    </div>
+    <div class="bn" id="bn-prof" onclick="navTab('s-profile','bn-prof')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="bn-lbl">Profile</span>
+    </div>
+  </div>
+  <div class="hi"></div>
+</div><!-- end phone -->
+</div><!-- end demo-outer -->
+
+<script>
+const stack=[];
+let cur='s-journey';
+
+function getEl(id){return document.getElementById(id);}
+
+function nav(to){
+  if(to===cur)return;
+  const from=getEl(cur);
+  const toEl=getEl(to);
+  if(!toEl)return;
+  stack.push(cur);
+  from.classList.add('exit');
+  toEl.style.transform='translateX(100%)';
+  toEl.classList.add('active');
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      toEl.style.transform='translateX(0)';
+      toEl.style.transition='transform .3s cubic-bezier(.4,0,.2,1)';
+    });
+  });
+  setTimeout(()=>{
+    from.classList.remove('active','exit');
+    from.style.transform='';
+    toEl.style.transition='';
+    cur=to;
+  },320);
+}
+
+function back(){
+  if(!stack.length)return;
+  const prev=stack.pop();
+  const from=getEl(cur);
+  const toEl=getEl(prev);
+  if(!toEl)return;
+  from.style.transition='transform .28s cubic-bezier(.4,0,.2,1)';
+  from.style.transform='translateX(100%)';
+  toEl.classList.add('active');
+  toEl.style.transform='translateX(-28%)';
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      toEl.style.transition='transform .28s cubic-bezier(.4,0,.2,1)';
+      toEl.style.transform='translateX(0)';
+    });
+  });
+  setTimeout(()=>{
+    from.classList.remove('active');
+    from.style.transform='';
+    from.style.transition='';
+    toEl.style.transition='';
+    cur=prev;
+  },300);
+}
+
+function goHome(){
+  const from=getEl(cur);
+  from.classList.remove('active');
+  from.style.transform='';
+  const jEl=getEl('s-journey');
+  jEl.classList.add('active');
+  stack.length=0;
+  cur='s-journey';
+  // reset sidebar
+  document.querySelectorAll('.dsb-j').forEach((el,i)=>{el.classList.toggle('on',i===0);});
+}
+
+function navTab(sid,bid){
+  stack.length=0;
+  const from=getEl(cur);
+  from.classList.remove('active');
+  from.style.transform='';
+  const toEl=getEl(sid);
+  toEl.classList.add('active');
+  cur=sid;
+  document.querySelectorAll('.bn').forEach(b=>b.classList.remove('on'));
+  const bn=getEl(bid);
+  if(bn)bn.classList.add('on');
+}
+
+function startJourney(sid){
+  goHome();
+  setTimeout(()=>nav(sid),10);
+}
+
+function setDJ(jid){
+  document.querySelectorAll('.dsb-j').forEach(el=>{
+    el.classList.toggle('on',el.dataset.j===jid);
+  });
+  if(!jid)document.querySelector('.dsb-j').classList.add('on');
+}
+
+// RPE slider
+function updateRPE(v){
+  const n=parseInt(v);
+  getEl('rpe-display').textContent=n;
+  const emojis=['','😴','🥱','😊','🙂','😐','😤','😤','🥵','🔥','💀'];
+  const labels=['','Very Easy','Easy','Light','Moderate','Somewhat Hard','Hard','Very Hard','Very Hard','Extremely Hard','Maximum Effort'];
+  getEl('rpe-emoji').textContent=emojis[n];
+  getEl('rpe-label').textContent=labels[n];
+  const pct=(n-1)/9;
+  const r=Math.round(pct*220);
+  const g=Math.round((1-pct)*176);
+  const b=pct>0.5?0:155;
+  getEl('rpe-slider').style.background=`linear-gradient(to right,rgb(${r},${g+20},${b}) ${pct*100}%,#e2e8f0 ${pct*100}%)`;
+}
+updateRPE(7);
+
+// Voice toggle mock
+let voiceRec=false;
+function toggleVoice(){
+  voiceRec=!voiceRec;
+  const btn=getEl('vbtn');
+  btn.classList.toggle('rec',voiceRec);
+}
+
+// Sidebar journey links — update bottom nav when using sidebar
+document.querySelectorAll('.dsb-j[data-j]').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('.dsb-j').forEach(e=>e.classList.remove('on'));
+    el.classList.add('on');
+  });
+});
+
+// Session assessment star ratings
+const ratings = {focus:3, competitive:4, athletic:4};
+function setRating(dim, val){
+  ratings[dim]=val;
+  const stars=document.querySelectorAll('#'+dim+'-stars .star');
+  stars.forEach((s,i)=>s.classList.toggle('on',i<val));
+  document.getElementById(dim+'-val').textContent=val;
+  document.getElementById('sum-'+dim).textContent=val;
+  const avg=((ratings.focus+ratings.competitive+ratings.athletic)/3).toFixed(1);
+  document.getElementById('sum-avg').textContent=avg;
+}
+
+</script>
+</body>
+</html>

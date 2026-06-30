@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>10isConnect — Coach View</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+
+:root{
+  --navy:#0A1628;--navy2:#0d1e38;--navy3:#122347;
+  --teal:#00B09B;--teall:#00c4ad;--lime:#A8CC38;--limed:#8aaa20;
+  --white:#fff;--off:#F7F8FA;
+  --g50:#f8fafc;--g100:#f1f5f9;--g200:#e2e8f0;--g300:#cbd5e1;
+  --g500:#64748b;--g700:#334155;--g900:#0f172a;
+  --fh:'Poppins',sans-serif;--fb:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--fb);background:#f0f4f8;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:20px 16px 40px;}
+/* PAGE HEADER */
+.ph-banner{text-align:center;margin-bottom:20px;}
+.ph-banner h1{font-family:var(--fh);font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.ph-banner p{font-size:.75rem;color:var(--g500);}
+.ph-banner .tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
+.tag{padding:3px 10px;border-radius:50px;font-size:.65rem;font-weight:600;}
+.tag-t{background:rgba(0,176,155,.12);color:var(--teal);}
+.tag-l{background:rgba(168,204,56,.12);color:var(--limed);}
+.tag-n{background:rgba(10,22,40,.08);color:var(--navy);}
+
+/* PHONE */
+.phone{position:relative;width:390px;height:780px;background:var(--navy);border-radius:48px;overflow:hidden;box-shadow:0 30px 80px rgba(10,22,40,.35),0 0 0 1px rgba(255,255,255,.05);display:flex;flex-direction:column;}
+.p-notch{width:120px;height:30px;background:var(--navy);border-radius:0 0 18px 18px;position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:100;}
+.p-status{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 4px;font-size:.62rem;font-weight:600;color:rgba(255,255,255,.5);z-index:99;flex-shrink:0;}
+.p-vp{flex:1;position:relative;overflow:hidden;background:var(--off);}
+/* SCREENS */
+.sc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--off);transform:translateX(100%);scrollbar-width:none;}
+.sc::-webkit-scrollbar{display:none;}
+.sc.active{transform:translateX(0);}
+/* BOTTOM NAV */
+.bnav{display:flex;background:var(--white);border-top:1px solid var(--g100);padding:8px 0 4px;flex-shrink:0;z-index:50;}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;transition:.2s;}
+.bn svg{width:20px;height:20px;stroke:var(--g500);}
+.bn-lbl{font-size:.55rem;font-weight:600;color:var(--g500);}
+.bn.on svg{stroke:var(--teal);}
+.bn.on .bn-lbl{color:var(--teal);}
+.hi{height:10px;background:var(--white);flex-shrink:0;}
+/* COMPONENTS */
+.ah{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 10px;background:var(--white);border-bottom:1px solid var(--g100);}
+.ah-l{display:flex;align-items:center;gap:10px;}
+.ah-t{font-family:var(--fh);font-size:.88rem;font-weight:700;color:var(--g900);}
+.bk{width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;background:var(--g100);color:var(--g700);}
+.btn{display:block;width:100%;padding:13px;border-radius:13px;font-family:var(--fh);font-size:.82rem;font-weight:700;text-align:center;cursor:pointer;border:1.5px solid transparent;transition:.2s;}
+.bt{background:var(--teal);color:#fff;}
+.bg{background:var(--white);border-color:var(--g200);color:var(--g700);}
+.bdg{display:inline-flex;align-items:center;padding:3px 9px;border-radius:50px;font-size:.62rem;font-weight:700;white-space:nowrap;}
+.bdg-t{background:rgba(0,176,155,.1);color:var(--teal);}
+.bdg-l{background:rgba(168,204,56,.1);color:var(--limed);}
+.bdg-g{background:rgba(34,197,94,.1);color:#16a34a;}
+.bdg-o{background:rgba(234,179,8,.1);color:#b45309;}
+.bdg-r{background:rgba(239,68,68,.1);color:#dc2626;}
+.bdg-n{background:rgba(99,102,241,.1);color:#4f46e5;}
+.wtn-c{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 16px;color:#fff;}
+.wtn-lbl{font-size:.65rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px;}
+.wtn-num{font-family:var(--fh);font-size:2.2rem;font-weight:800;color:var(--teall);line-height:1;}
+.wtn-tr{font-size:.68rem;color:rgba(255,255,255,.5);margin-top:2px;}
+.wtn-st{display:flex;gap:16px;margin-top:10px;}
+.ws{text-align:center;}
+.ws-n{font-family:var(--fh);font-size:1rem;font-weight:800;color:#fff;}
+.ws-l{font-size:.58rem;color:rgba(255,255,255,.35);}
+.sec-h{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 8px;}
+.sec-ht{font-family:var(--fh);font-size:.82rem;font-weight:700;color:var(--g900);}
+.sec-lk{font-size:.7rem;font-weight:600;color:var(--teal);cursor:pointer;}
+.dbs{font-size:.62rem;font-weight:600;color:var(--g500);}
+.sess{display:flex;align-items:center;gap:10px;padding:11px 18px;background:var(--white);border-bottom:1px solid var(--g100);cursor:pointer;}
+.sess-ic{width:36px;height:36px;background:var(--g50);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.sess-i{flex:1;}
+.sess-t{font-size:.78rem;font-weight:600;color:var(--g900);}
+.sess-s{font-size:.67rem;color:var(--g500);margin-top:2px;}
+.chips{display:flex;gap:6px;padding:10px 18px;overflow-x:auto;scrollbar-width:none;}
+.chip{padding:6px 14px;border-radius:50px;font-size:.72rem;font-weight:600;white-space:nowrap;cursor:pointer;border:1.5px solid var(--g200);color:var(--g500);background:var(--white);}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+.pc{display:flex;align-items:center;gap:10px;padding:11px 18px;background:var(--white);border-bottom:1px solid var(--g100);cursor:pointer;}
+.pc-i{flex:1;}
+.pc-n{font-size:.82rem;font-weight:700;color:var(--g900);}
+.pc-m{display:flex;align-items:center;gap:5px;font-size:.67rem;color:var(--g500);margin-top:3px;flex-wrap:wrap;}
+.dot{width:3px;height:3px;background:var(--g300);border-radius:50%;flex-shrink:0;}
+.mr{display:flex;align-items:center;gap:10px;padding:10px 18px;background:var(--white);border-bottom:1px solid var(--g100);}
+.mr-r{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;flex-shrink:0;}
+.mr-w{background:rgba(0,176,155,.1);color:var(--teal);}
+.mr-l{background:rgba(239,68,68,.1);color:#dc2626;}
+.mr-i{flex:1;}
+.mr-o{font-size:.78rem;font-weight:600;color:var(--g900);}
+.mr-s{font-size:.65rem;color:var(--g500);margin-top:2px;}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:800;}
+.av-t{background:linear-gradient(135deg,var(--teal),var(--teall));color:#fff;}
+.av-n{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;}
+.av-l{background:linear-gradient(135deg,var(--lime),var(--limed));color:var(--navy);}
+.av-p{background:linear-gradient(135deg,#ec4899,#f43f5e);color:#fff;}
+.cc{display:flex;align-items:flex-start;gap:10px;padding:12px 18px;background:var(--white);border-bottom:1px solid var(--g100);cursor:pointer;}
+.cc-i{flex:1;}
+.cc-n{font-size:.82rem;font-weight:700;color:var(--g900);display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.cc-q{font-size:.68rem;color:var(--g500);margin-top:2px;}
+.cc-st{font-size:.67rem;color:#f59e0b;margin-top:3px;}
+.cc-pr{font-size:.67rem;color:var(--teal);font-weight:600;margin-top:2px;}
+.ph-hero{background:linear-gradient(160deg,var(--navy),#122347);padding:18px 18px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.ph-n{font-family:var(--fh);font-size:1.05rem;font-weight:800;color:#fff;margin-top:8px;}
+.ph-s{font-size:.72rem;color:rgba(255,255,255,.45);margin-top:2px;}
+.ph-w{background:rgba(255,255,255,.06);border-radius:10px;padding:8px 16px;margin-top:10px;text-align:center;}
+.ph-wn{font-family:var(--fh);font-size:1.6rem;font-weight:800;color:var(--teall);}
+.ph-wl{font-size:.6rem;color:rgba(255,255,255,.4);}
+.ph-bds{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;justify-content:center;}
+.ir{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid var(--g100);}
+.ir-l{font-size:.72rem;color:var(--g500);}
+.ir-v{font-size:.78rem;font-weight:600;color:var(--g900);text-align:right;}
+.suc{background:linear-gradient(160deg,var(--navy),#122347);display:flex;flex-direction:column;align-items:center;padding:40px 20px 30px;text-align:center;gap:12px;}
+.suc-ic{width:64px;height:64px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.suc-ic.lime{background:var(--lime);}
+.suc-t{font-family:var(--fh);font-size:1.2rem;font-weight:800;color:#fff;}
+.suc-s{font-size:.8rem;color:rgba(255,255,255,.5);line-height:1.6;}
+.suc-cd{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;width:100%;text-align:left;}
+.scd-r{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);}
+.scd-r:last-child{border:none;}
+.scd-lb{font-size:.68rem;color:rgba(255,255,255,.4);}
+.scd-v{font-size:.75rem;font-weight:600;color:#fff;text-align:right;}
+.ref{font-family:monospace;font-size:.72rem;background:rgba(255,255,255,.06);padding:2px 7px;border-radius:5px;}
+.form-group{padding:0 18px 12px;}
+.form-lbl{font-size:.72rem;font-weight:600;color:var(--g700);margin-bottom:5px;}
+.form-inp{width:100%;padding:11px 14px;border-radius:10px;border:1.5px solid var(--g200);font-size:.82rem;color:var(--g900);background:var(--white);outline:none;}
+.form-inp.filled{background:var(--g50);color:var(--g700);}
+.form-sel{display:flex;gap:6px;flex-wrap:wrap;}
+.form-sel-opt{padding:6px 13px;border-radius:50px;border:1.5px solid var(--g200);font-size:.72rem;font-weight:600;color:var(--g500);cursor:pointer;}
+.form-sel-opt.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+.ob-step{display:flex;gap:6px;justify-content:center;}
+.ob-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);}
+.ob-dot.on{background:var(--teal);}
+.jcard:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.2);}
+.jcard{transition:.2s;}
+/* Court grid */
+.crt-grid{padding:0 18px;}
+.crt-row{display:flex;gap:6px;margin-bottom:6px;align-items:center;}
+.crt-time{width:52px;font-size:.65rem;color:var(--g500);flex-shrink:0;}
+.crt-slot{flex:1;padding:8px 4px;text-align:center;border-radius:8px;font-size:.65rem;font-weight:600;cursor:pointer;}
+.crt-slot.av{background:rgba(0,176,155,.08);color:var(--teal);border:1px solid rgba(0,176,155,.2);}
+.crt-slot.tk{background:var(--g100);color:var(--g300);cursor:default;}
+.crt-slot.sel{background:var(--teal);color:#fff;}
+/* Wellness */
+.well-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 18px 4px;}
+.well-c{background:var(--white);border:1px solid var(--g100);border-radius:14px;padding:12px;text-align:center;}
+.well-ic{font-size:1.2rem;margin-bottom:4px;}
+.well-nm{font-family:var(--fh);font-size:1.1rem;font-weight:800;}
+.well-lb{font-size:.62rem;color:var(--g500);margin-top:2px;}
+.well-bar{height:4px;background:var(--g100);border-radius:2px;margin-top:6px;overflow:hidden;}
+.well-fill{height:100%;border-radius:2px;}
+.wf-t{background:var(--teal);}
+.wf-r{background:#EF4444;}
+.wf-p{background:#7C3AED;}
+.wf-l{background:var(--lime);}
+/* League */
+.lg-row{display:flex;align-items:center;padding:9px 12px;border-bottom:1px solid var(--g100);}
+.lg-pos{width:20px;font-size:.72rem;font-weight:700;color:var(--g500);}
+.lg-pos.top{color:var(--teal);}
+.lg-pos.my{color:var(--navy);}
+.lg-n{flex:1;font-size:.75rem;font-weight:600;color:var(--g900);}
+.lg-n.my{color:var(--teal);}
+.lg-s{display:flex;gap:4px;align-items:center;}
+.lgs-g,.lgs-w,.lgs-l{width:24px;text-align:center;font-size:.7rem;font-weight:600;}
+.lgs-g{color:var(--g500);}
+.lgs-w{color:var(--teal);}
+.lgs-l{color:#EF4444;}
+/* Tournament */
+.tc{padding:12px 18px;background:var(--white);border-bottom:1px solid var(--g100);cursor:pointer;}
+.tc-t{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;}
+.tc-i{flex:1;}
+.tc-n{font-size:.82rem;font-weight:700;color:var(--g900);}
+.tc-m{font-size:.67rem;color:var(--g500);margin-top:2px;}
+.tc-b{display:flex;align-items:center;justify-content:space-between;}
+.tc-p{font-size:.68rem;color:var(--g500);}
+.gb{padding:4px 10px;border-radius:50px;font-size:.62rem;font-weight:700;}
+.g3{background:rgba(0,176,155,.1);color:var(--teal);}
+.g4{background:rgba(168,204,56,.1);color:var(--limed);}
+.g5{background:rgba(239,68,68,.1);color:#dc2626;}
+/* RPE */
+.rpe-wrap{padding:10px 24px 14px;text-align:center;}
+.rpe-num{font-family:var(--fh);font-size:4rem;font-weight:900;color:var(--teal);line-height:1;}
+.rpe-emoji{font-size:2rem;margin:6px 0;}
+.rpe-lbl{font-size:.85rem;font-weight:700;color:var(--g700);margin-bottom:12px;}
+.rpe-slider{width:100%;accent-color:var(--teal);height:6px;cursor:pointer;-webkit-appearance:none;background:var(--g200);border-radius:3px;outline:none;}
+.rpe-slider::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--teal);cursor:pointer;box-shadow:0 2px 6px rgba(0,176,155,.4);}
+.rpe-scale{display:flex;justify-content:space-between;font-size:.6rem;color:var(--g500);margin-top:6px;}
+/* Rankings */
+.rk-row{display:flex;align-items:center;gap:8px;padding:10px 18px;border-bottom:1px solid var(--g100);}
+.rk-pos{width:20px;font-size:.75rem;font-weight:800;color:var(--g300);}
+.rk-pos.top{color:var(--teal);}
+.rk-n{flex:1;}
+.rk-na{font-size:.78rem;font-weight:700;color:var(--g900);}
+.rk-nat{font-size:.63rem;color:var(--g500);margin-top:1px;}
+.rk-pts{font-family:var(--fh);font-size:.8rem;font-weight:700;color:var(--g700);}
+/* Pro tennis card */
+.pro-card{margin:0 18px 10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:14px 16px;cursor:pointer;transition:.2s;}
+.pro-card:hover{background:rgba(255,255,255,.07);}
+.pro-card-ic{font-size:1.5rem;margin-bottom:6px;}
+.pro-card-t{font-family:var(--fh);font-size:.88rem;font-weight:700;color:#fff;}
+.pro-card-s{font-size:.7rem;color:rgba(255,255,255,.4);margin-top:3px;}
+/* SwingVision */
+.sv-stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 18px 12px;}
+.sv-c{background:var(--white);border:1px solid var(--g100);border-radius:12px;padding:10px;text-align:center;}
+.sv-n{font-family:var(--fh);font-size:1rem;font-weight:800;color:var(--g900);}
+.sv-l{font-size:.58rem;color:var(--g500);margin-top:2px;}
+.sv-bar{height:3px;background:var(--g100);border-radius:2px;margin-top:6px;overflow:hidden;}
+.sv-f{height:100%;background:var(--teal);border-radius:2px;}
+/* Notification */
+.ni{display:flex;align-items:flex-start;gap:10px;padding:12px 18px;background:var(--white);border-bottom:1px solid var(--g100);}
+.ni.unread{background:#f0faf9;}
+.ni-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.ni-i{flex:1;}
+.ni-t{font-size:.73rem;color:var(--g700);line-height:1.5;}
+.ni-tm{font-size:.62rem;color:var(--g500);margin-top:4px;}
+.ni-dot{width:8px;height:8px;background:var(--teal);border-radius:50%;flex-shrink:0;margin-top:4px;}
+/* Network post */
+.np{padding:14px 18px;background:var(--white);border-bottom:1px solid var(--g100);}
+.np-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.np-n{font-size:.78rem;font-weight:700;color:var(--g900);}
+.np-r{font-size:.63rem;color:var(--g500);}
+.np-t{font-size:.78rem;color:var(--g700);line-height:1.6;margin-bottom:8px;}
+.np-act{display:flex;gap:14px;}
+.np-a{font-size:.68rem;color:var(--g500);font-weight:600;cursor:pointer;}
+/* Training */
+.tr-sess{display:flex;align-items:center;gap:10px;padding:11px 18px;background:var(--white);border-bottom:1px solid var(--g100);}
+.tr-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.tr-i{flex:1;}
+.tr-t{font-size:.78rem;font-weight:600;color:var(--g900);}
+.tr-s{font-size:.67rem;color:var(--g500);margin-top:2px;}
+.tr-badge{margin-left:auto;}
+/* Week grid */
+.wk-grid{display:flex;gap:4px;padding:0 18px;}
+.wk-day{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.wk-dl{font-size:.58rem;font-weight:600;color:var(--g500);}
+.wk-dn{font-size:.75rem;font-weight:700;color:var(--g900);width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;}
+.wk-dn.tod{background:var(--teal);color:#fff;}
+.wk-dot{width:5px;height:5px;border-radius:50%;}
+.wk-dot.ct{background:var(--teal);}
+.wk-dot.sc{background:var(--lime);}
+.wk-dot.rs{background:#f59e0b;}
+/* voice */
+.voice-btn{width:72px;height:72px;border-radius:50%;background:var(--teal);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 0 0 12px rgba(0,176,155,.1);}
+.voice-btn.rec{animation:pulse-r 1.2s infinite;}
+@keyframes pulse-r{0%,100%{box-shadow:0 0 0 12px rgba(0,176,155,.1);}50%{box-shadow:0 0 0 18px rgba(0,176,155,.2);}}
+.wave-bars{display:flex;align-items:center;justify-content:center;gap:3px;height:30px;margin-bottom:8px;}
+.wb{width:3px;background:var(--teal);border-radius:2px;animation:wb .9s ease-in-out infinite;}
+.wb:nth-child(1){animation-delay:0s;height:10px;}
+.wb:nth-child(2){animation-delay:.1s;height:20px;}
+.wb:nth-child(3){animation-delay:.2s;height:28px;}
+.wb:nth-child(4){animation-delay:.3s;height:22px;}
+.wb:nth-child(5){animation-delay:.2s;height:28px;}
+.wb:nth-child(6){animation-delay:.1s;height:18px;}
+.wb:nth-child(7){animation-delay:0s;height:10px;}
+@keyframes wb{0%,100%{transform:scaleY(1);}50%{transform:scaleY(.4);}}
+/* Stat bar */
+.str{display:flex;gap:0;background:var(--white);border:1px solid var(--g100);border-radius:14px;overflow:hidden;}
+.stb{flex:1;text-align:center;padding:12px;border-right:1px solid var(--g100);}
+.stb:last-child{border:none;}
+.stb-n{font-family:var(--fh);font-size:1.1rem;font-weight:800;color:var(--g900);}
+.stb-l{font-size:.58rem;color:var(--g500);}
+/* Coach dashboard */
+.cd-player{display:flex;align-items:center;gap:10px;padding:11px 18px;background:var(--white);border-bottom:1px solid var(--g100);}
+.cd-i{flex:1;}
+.cd-n{font-size:.82rem;font-weight:700;color:var(--g900);}
+.cd-s{font-size:.68rem;color:var(--g500);margin-top:2px;}
+.cd-r{margin-left:auto;}
+/* qa */
+.qa{display:flex;gap:8px;padding:0 18px 4px;overflow-x:auto;scrollbar-width:none;}
+.qa-b{flex:1;min-width:60px;background:var(--white);border:1px solid var(--g100);border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;}
+.qa-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin:0 auto 5px;}
+.qa-lb{font-size:.6rem;font-weight:600;color:var(--g700);}
+
+</style>
+</head>
+<body>
+<div class="ph-banner">
+  <h1>10isConnect · Coach View</h1>
+  <p>Registration · Dashboard · Voice Notes + AI Transcription</p>
+  <div class="tags"><span class="tag tag-t">TA-153</span><span class="tag tag-l">TA-166</span><span class="tag tag-n">Coach View</span><span class="tag tag-n">4 Screens</span></div>
+</div>
+<div class="phone">
+  <div class="p-notch"></div>
+  <div class="p-status"><span>9:41</span><span>●●● ⚡ 100%</span></div>
+  <div class="p-vp">
+
+    <div class="sc" id="s-coach-reg" style="background:var(--off);">
+      <div style="background:linear-gradient(135deg,var(--navy),#122347);padding:20px 18px 24px;color:#fff;">
+        <div style="font-size:.65rem;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;">Coach View — TA-166</div>
+        <div style="font-family:var(--fh);font-size:1.05rem;font-weight:800;">Coach Registration</div>
+        <div style="font-size:.72rem;color:rgba(255,255,255,.5);margin-top:3px;">LTA verification flow</div>
+      </div>
+      <div style="padding-top:18px;">
+        <div class="form-group"><div class="form-lbl">Full Name</div><input class="form-inp filled" value="Priya Rajan" readonly/></div>
+        <div class="form-group">
+          <div class="form-lbl">LTA Coach License Number</div>
+          <input class="form-inp filled" value="LTA-COACH-48291" readonly/>
+          <div style="font-size:.67rem;color:var(--teal);margin-top:5px;">✓ Verified with LTA coaching register</div>
+        </div>
+        <div class="form-group"><div class="form-lbl">Coaching Level</div>
+          <div class="form-sel"><div class="form-sel-opt">Level 1</div><div class="form-sel-opt">Level 2</div><div class="form-sel-opt on">Level 3</div><div class="form-sel-opt">Level 4+</div></div>
+        </div>
+        <div class="form-group">
+          <div class="form-lbl">DBS Check Reference</div>
+          <input class="form-inp filled" value="DBS-2024-48920183" readonly/>
+          <div style="font-size:.67rem;color:var(--teal);margin-top:5px;">✓ Enhanced DBS verified · Valid until Dec 2026</div>
+        </div>
+        <div class="form-group"><div class="form-lbl">Home Club</div><input class="form-inp filled" value="Surrey Lawn Tennis Club" readonly/></div>
+        <div style="padding:4px 18px 20px;"><button class="btn bt" onclick="nav('s-coach-dash')">Register as Coach →</button></div>
+      </div>
+    </div>
+    <div class="sc" id="s-coach-dash" style="background:var(--off);">
+      <div style="background:linear-gradient(135deg,var(--navy),#122347);padding:18px 18px 20px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <div><div style="font-size:.72rem;color:rgba(255,255,255,.45);">Coach Dashboard</div><div style="font-family:var(--fh);font-size:1.05rem;font-weight:800;color:#fff;">Priya Rajan 🎓</div></div>
+          <div class="av av-t" style="width:40px;height:40px;font-size:.85rem;">PR</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <div style="flex:1;background:rgba(255,255,255,.06);border-radius:10px;padding:10px;text-align:center;"><div style="font-family:var(--fh);font-size:1.3rem;font-weight:800;color:var(--lime);">8</div><div style="font-size:.6rem;color:rgba(255,255,255,.4);">Players</div></div>
+          <div style="flex:1;background:rgba(255,255,255,.06);border-radius:10px;padding:10px;text-align:center;"><div style="font-family:var(--fh);font-size:1.3rem;font-weight:800;color:var(--teall);">3</div><div style="font-size:.6rem;color:rgba(255,255,255,.4);">Sessions Today</div></div>
+          <div style="flex:1;background:rgba(255,255,255,.06);border-radius:10px;padding:10px;text-align:center;"><div style="font-family:var(--fh);font-size:1.3rem;font-weight:800;color:#fff;">2</div><div style="font-size:.6rem;color:rgba(255,255,255,.4);">RPE Pending</div></div>
+        </div>
+      </div>
+      <div class="sec-h"><div class="sec-ht">Today's Sessions</div></div>
+      <div class="sess"><div class="sess-ic">🎾</div><div class="sess-i"><div class="sess-t">Squad Group A</div><div class="sess-s">6:00–7:30 PM · Court 3 · 6 players</div></div><div class="bdg bdg-t">Now</div></div>
+      <div class="sess"><div class="sess-ic">👤</div><div class="sess-i"><div class="sess-t">Individual — Alex Thompson</div><div class="sess-s">Tomorrow · 5:00 PM · Court 1</div></div><div class="bdg bdg-g">Thu</div></div>
+      <div class="sec-h"><div class="sec-ht">My Players</div><div class="sec-lk">View All →</div></div>
+      <div class="cd-player" onclick="nav('s-voice')">
+        <div class="av av-t" style="width:40px;height:40px;font-size:.85rem;">AT</div>
+        <div class="cd-i"><div class="cd-n">Alex Thompson</div><div class="cd-s">WTN 16.4 · RPE Pending ⏳</div></div>
+        <div class="cd-r"><button class="btn bt" style="padding:6px 12px;font-size:.7rem;width:auto;" onclick="event.stopPropagation();nav('s-voice')">Voice Note 🎙</button></div>
+      </div>
+      <div class="cd-player">
+        <div class="av av-n" style="width:40px;height:40px;font-size:.85rem;">SJ</div>
+        <div class="cd-i"><div class="cd-n">Sarah Jones</div><div class="cd-s">WTN 15.8 · RPE ✓ 6/10</div></div>
+        <div class="cd-r"><span class="bdg bdg-t">Done</span></div>
+      </div>
+      <div class="cd-player">
+        <div class="av av-l" style="width:40px;height:40px;font-size:.85rem;color:var(--navy);">RM</div>
+        <div class="cd-i"><div class="cd-n">Raj Mehta</div><div class="cd-s">WTN 16.1 · RPE Pending ⏳</div></div>
+        <div class="cd-r"><span class="bdg bdg-o">Pending</span></div>
+      </div>
+      <div style="height:10px"></div>
+    </div>
+    <div class="sc" id="s-voice" style="background:var(--off);">
+      <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">Voice Note</div></div><span class="bdg bdg-t">TA-153</span></div>
+      <div style="padding:16px 18px;background:rgba(0,176,155,.04);border-bottom:1px solid var(--g100);">
+        <div style="font-size:.72rem;color:var(--g500);">Recording note for</div>
+        <div style="font-size:.9rem;font-weight:700;color:var(--g900);">Alex Thompson · Squad Session · 30 Jun</div>
+      </div>
+      <div style="padding:28px 18px;text-align:center;">
+        <div class="voice-btn rec"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="#fff" stroke-width="2" fill="none"/><line x1="12" y1="19" x2="12" y2="23" stroke="#fff" stroke-width="2"/><line x1="8" y1="23" x2="16" y2="23" stroke="#fff" stroke-width="2"/></svg></div>
+        <div class="wave-bars"><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div><div class="wb"></div></div>
+        <div style="font-size:.8rem;font-weight:600;color:var(--g700);">Recording… 0:08</div>
+        <div style="font-size:.72rem;color:var(--g500);margin-top:4px;">Tap Stop to transcribe</div>
+      </div>
+      <div style="padding:0 18px 14px;"><button class="btn bt" onclick="nav('s-voice-done')">Stop &amp; Transcribe →</button></div>
+      <div style="padding:0 18px 8px;"><div style="font-family:var(--fh);font-size:.8rem;font-weight:700;color:var(--g900);">Previous Notes</div></div>
+      <div style="margin:0 18px 14px;background:var(--white);border-radius:12px;border:1px solid var(--g100);padding:12px;">
+        <div style="font-size:.68rem;color:var(--g500);margin-bottom:5px;">28 Jun · 0:32</div>
+        <div style="font-size:.78rem;color:var(--g700);line-height:1.6;font-style:italic;">"Alex, good work today on the serve. Focus on your toss height on second serve under pressure. Next session — return of serve drills."</div>
+        <div style="display:flex;gap:8px;margin-top:8px;"><span class="bdg bdg-t">✓ Transcribed</span><span class="bdg bdg-g">Shared with Alex</span></div>
+      </div>
+    </div>
+    <div class="sc" id="s-voice-done" style="background:var(--off);">
+      <div class="ah"><div class="ah-l"><button class="bk" onclick="back()">←</button><div class="ah-t">AI Transcription</div></div><span class="bdg bdg-l">TA-153</span></div>
+      <div style="padding:16px 18px;">
+        <div style="background:rgba(0,176,155,.06);border:1px solid rgba(0,176,155,.15);border-radius:14px;padding:14px;margin-bottom:14px;">
+          <div style="font-size:.68rem;font-weight:700;color:var(--teal);margin-bottom:8px;">🤖 AI TRANSCRIPTION — 0:08</div>
+          <div style="font-size:.85rem;color:var(--g900);line-height:1.7;font-style:italic;">"Alex, brilliant session today. Your serve consistency improved a lot — 68 percent first serve in. Work on the backhand cross-court return. See you Thursday for individual session."</div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <div style="font-size:.75rem;font-weight:600;color:var(--g700);margin-bottom:6px;">Review &amp; Edit</div>
+          <div style="background:var(--white);border:1.5px solid var(--g100);border-radius:10px;padding:12px;font-size:.82rem;color:var(--g700);line-height:1.7;">Alex, brilliant session today. Your serve consistency improved a lot — 68% first serve in. Work on the backhand cross-court return. See you Thursday.</div>
+        </div>
+        <button class="btn bt" style="margin-bottom:10px;">Share with Alex 📤</button>
+        <button class="btn bg" onclick="back()">← Back to Dashboard</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hi"></div>
+</div>
+<script>
+
+const stack=[];
+let cur='';
+
+function init(startId){
+  cur=startId;
+  const el=document.getElementById(startId);
+  if(el){el.classList.add('active');el.style.transform='translateX(0)';}
+}
+
+function nav(to){
+  if(to===cur)return;
+  const from=document.getElementById(cur);
+  const toEl=document.getElementById(to);
+  if(!toEl)return;
+  stack.push(cur);
+  if(from){from.style.transition='transform .28s ease';from.style.transform='translateX(-28%)';}
+  toEl.style.transform='translateX(100%)';
+  toEl.classList.add('active');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    toEl.style.transition='transform .28s ease';
+    toEl.style.transform='translateX(0)';
+  }));
+  setTimeout(()=>{
+    if(from){from.classList.remove('active');from.style.transform='';from.style.transition='';}
+    toEl.style.transition='';
+    cur=to;
+  },300);
+}
+
+function back(){
+  if(!stack.length)return;
+  const prev=stack.pop();
+  const from=document.getElementById(cur);
+  const toEl=document.getElementById(prev);
+  if(!toEl)return;
+  if(from){from.style.transition='transform .28s ease';from.style.transform='translateX(100%)';}
+  toEl.classList.add('active');
+  toEl.style.transform='translateX(-28%)';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    toEl.style.transition='transform .28s ease';
+    toEl.style.transform='translateX(0)';
+  }));
+  setTimeout(()=>{
+    if(from){from.classList.remove('active');from.style.transform='';from.style.transition='';}
+    toEl.style.transition='';
+    cur=prev;
+  },300);
+}
+
+function updateRPE(v){
+  const n=parseInt(v);
+  document.getElementById('rpe-display').textContent=n;
+  const emojis=['','😴','🥱','😊','🙂','😐','😤','😤','🥵','🔥','💀'];
+  const labels=['','Very Easy','Easy','Light','Moderate','Somewhat Hard','Hard','Very Hard','Very Hard','Extremely Hard','Maximum Effort'];
+  document.getElementById('rpe-emoji').textContent=emojis[n];
+  document.getElementById('rpe-label').textContent=labels[n];
+}
+
+
+window.addEventListener('load',()=>init('s-coach-reg'));
+</script>
+</body>
+</html>
